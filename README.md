@@ -4,7 +4,7 @@
 
 <p align="center"><b>One phone app for every tool your team uses.</b></p>
 
-<p align="center"><a href="../../releases/download/demo/demo.mp4"><img src="assets/cover.webp" width="720" alt="Watch the Apiário video"></a></p>
+https://github.com/user-attachments/assets/932e27ff-9c52-4aca-aa83-5d978b1ad12e
 
 - **Every tool, one touch away.** The home is a honeycomb. Each cell opens a web tool inside the app, with one sign-in for all of them.
 - **What a web page cannot do alone.** Notices you answer without opening the app, meetings recorded with the screen locked, calls, widgets, and sharing from any other app.
