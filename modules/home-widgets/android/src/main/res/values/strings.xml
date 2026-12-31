@@ -1,0 +1,12 @@
+<resources>
+  <string name="widget_polen_name">Pólen</string>
+  <string name="widget_polen_about">Mostra um widget que você pediu ao Pólen, com os dados do dia.</string>
+  <string name="widget_apps_name">Colmeia de apps</string>
+  <string name="widget_apps_about">Abre cada app e mostra quantos avisos esperam por você.</string>
+  <string name="widget_ask_name">Pergunte ao Pólen</string>
+  <string name="widget_ask_about">Começa uma conversa com o Pólen, escrevendo ou ditando.</string>
+  <string name="widget_record_name">Gravar reunião</string>
+  <string name="widget_record_about">Começa a gravar a reunião no ZumZum com um toque.</string>
+  <string name="widget_notices_name">Precisa de você</string>
+  <string name="widget_notices_about">Mostra os avisos mais novos dos apps, com um toque para abrir.</string>
+</resources>

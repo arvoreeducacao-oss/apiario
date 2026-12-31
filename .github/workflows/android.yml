@@ -1,0 +1,57 @@
+name: Android
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/android.yml"
+      - "app.config.ts"
+      - "config/**"
+      - "modules/**/android/**"
+      - "modules/**/expo-module.config.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GOOGLE_SERVICES_JSON: ./google-services.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: pnpm install --frozen-lockfile
+      - name: Make the Android project
+        run: |
+          jq -n --arg app "$(npx expo config --json | jq -r .android.package)" '{
+            project_info: { project_number: "1", project_id: "check" },
+            client: [{
+              client_info: { mobilesdk_app_id: "1:1:android:1", android_client_info: { package_name: $app } },
+              api_key: [{ current_key: "check" }]
+            }]
+          }' > google-services.json
+          npx expo prebuild --platform android --no-install
+      - name: Compile the Kotlin of the modules and merge the manifest
+        working-directory: android
+        run: |
+          tasks=(:app:processDebugMainManifest)
+          for module in ../modules/*/android; do
+            tasks+=(":$(basename "$(dirname "$module")"):compileDebugKotlin")
+          done
+          ./gradlew --console=plain --continue -PreactNativeArchitectures=arm64-v8a "${tasks[@]}"

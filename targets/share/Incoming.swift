@@ -1,0 +1,137 @@
+import Foundation
+import UniformTypeIdentifiers
+
+struct Outcome {
+  let kept: Bool
+  let tooLarge: [String]
+  let tooMany: Bool
+}
+
+struct Incoming {
+  private static let mostFiles = 10
+  private static let largestFile = 30 * 1024 * 1024
+  private static let largestPhoto = 100 * 1024 * 1024
+
+  private enum Taken {
+    case kept(SharedFile)
+    case tooLarge(String)
+    case unread
+  }
+
+  let providers: [NSItemProvider]
+
+  init(_ items: [Any]) {
+    providers = items.compactMap { $0 as? NSExtensionItem }.flatMap { $0.attachments ?? [] }
+  }
+
+  func keep(in inbox: SharedInbox) async throws -> Outcome {
+    let folder = try inbox.newFolder()
+    var texts: [String] = []
+    var files: [SharedFile] = []
+    var tooLarge: [String] = []
+    var seen = 0
+
+    for provider in providers {
+      if let text = await Self.text(of: provider) {
+        if !texts.contains(where: { $0.contains(text) }) {
+          texts.append(text)
+        }
+        continue
+      }
+      seen += 1
+      guard seen <= Self.mostFiles else {
+        continue
+      }
+      switch await Self.take(provider, to: SharedInbox.file(in: folder, at: files.count)) {
+      case .kept(let file): files.append(file)
+      case .tooLarge(let name): tooLarge.append(name)
+      case .unread: break
+      }
+    }
+
+    let batch = SharedBatch(text: texts.joined(separator: "\n"), files: files)
+    let useful = !batch.text.isEmpty || !files.isEmpty
+    if useful {
+      try inbox.keep(batch, in: folder)
+    } else {
+      try? FileManager.default.removeItem(at: folder)
+    }
+    return Outcome(kept: useful, tooLarge: tooLarge, tooMany: seen > Self.mostFiles)
+  }
+
+  private static func text(of provider: NSItemProvider) async -> String? {
+    guard !provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) else {
+      return nil
+    }
+    for type in [UTType.url, UTType.plainText] where provider.hasItemConformingToTypeIdentifier(type.identifier) {
+      let item = try? await provider.loadItem(forTypeIdentifier: type.identifier)
+      let text = (item as? URL)?.absoluteString
+        ?? item as? String
+        ?? (item as? Data).flatMap { String(data: $0, encoding: .utf8) }
+      if let text = text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
+        return text
+      }
+    }
+    return nil
+  }
+
+  private static func take(_ provider: NSItemProvider, to target: URL) async -> Taken {
+    guard let type = fileType(of: provider) else {
+      return .unread
+    }
+    let most = type.conforms(to: .image) ? largestPhoto : largestFile
+    let suggested = provider.suggestedName
+    let taken: Taken = await withCheckedContinuation { done in
+      provider.loadFileRepresentation(forTypeIdentifier: type.identifier) { source, _ in
+        done.resume(returning: copy(source, named: suggested, as: type, to: target, most: most))
+      }
+    }
+    guard case .kept(let file) = taken, Pictures.needsJpeg(file), let size = Pictures.turnIntoJpeg(target) else {
+      return taken
+    }
+    let name = (file.name as NSString).deletingPathExtension
+    return .kept(SharedFile(name: "\(name).jpg", mime: "image/jpeg", size: size))
+  }
+
+  private static func fileType(of provider: NSItemProvider) -> UTType? {
+    let types = provider.registeredTypeIdentifiers.compactMap { UTType($0) }
+    return types.first { $0.conforms(to: .image) }
+      ?? types.first { $0.conforms(to: .data) && !$0.conforms(to: .url) }
+  }
+
+  private static func copy(
+    _ source: URL?,
+    named suggested: String?,
+    as type: UTType,
+    to target: URL,
+    most: Int
+  ) -> Taken {
+    guard let source, let size = size(of: source) else {
+      return .unread
+    }
+    let name = name(for: source, suggested: suggested, type: type)
+    guard size <= most else {
+      return .tooLarge(name)
+    }
+    do {
+      try FileManager.default.copyItem(at: source, to: target)
+    } catch {
+      return .unread
+    }
+    let known = UTType(filenameExtension: (name as NSString).pathExtension)?.preferredMIMEType
+    return .kept(SharedFile(name: name, mime: type.preferredMIMEType ?? known ?? "application/octet-stream", size: size))
+  }
+
+  private static func name(for source: URL, suggested: String?, type: UTType) -> String {
+    let name = suggested.flatMap { $0.isEmpty ? nil : $0 } ?? source.lastPathComponent
+    guard (name as NSString).pathExtension.isEmpty else {
+      return name
+    }
+    let ending = source.pathExtension.isEmpty ? type.preferredFilenameExtension : source.pathExtension
+    return ending.map { "\(name).\($0)" } ?? name
+  }
+
+  static func size(of file: URL) -> Int? {
+    (try? FileManager.default.attributesOfItem(atPath: file.path)[.size] as? NSNumber)?.intValue
+  }
+}

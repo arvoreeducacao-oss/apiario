@@ -1,0 +1,64 @@
+name: iOS
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ios.yml"
+      - "app.config.ts"
+      - "config/**"
+      - "modules/**/ios/**"
+      - "modules/**/expo-module.config.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "targets/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Make the iOS project
+        run: |
+          npx expo prebuild --platform ios --no-install
+          pod install --project-directory=ios --silent
+      - name: Compile the app and its extensions for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -workspace ios/Apiario.xcworkspace \
+            -scheme Apiario \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/build" \
+            ARCHS=arm64 \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM= \
+            PROVISIONING_PROFILE_SPECIFIER= \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            > "$RUNNER_TEMP/build.log" 2>&1 || {
+              grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -40
+              tail -30 "$RUNNER_TEMP/build.log"
+              exit 1
+            }
+      - run: tar -czf "$RUNNER_TEMP/app.tgz" -C "$RUNNER_TEMP/build/Build/Products/Release-iphonesimulator" Apiario.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulator-app
+          path: ${{ runner.temp }}/app.tgz
+          retention-days: 3

@@ -1,0 +1,96 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <receiver
+      android:name=".NoticeReceiver"
+      android:exported="true"
+      android:permission="com.google.android.c2dm.permission.SEND">
+      <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+      </intent-filter>
+    </receiver>
+
+    <receiver
+      android:name="${widgetPackage}.PolenWidget"
+      android:exported="false"
+      android:label="@string/widget_polen_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_polen" />
+    </receiver>
+
+    <receiver
+      android:name="${widgetPackage}.AppsWidget"
+      android:exported="false"
+      android:label="@string/widget_apps_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_apps" />
+    </receiver>
+
+    <receiver
+      android:name="${widgetPackage}.AskWidget"
+      android:exported="false"
+      android:label="@string/widget_ask_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_ask" />
+    </receiver>
+
+    <receiver
+      android:name="${widgetPackage}.RecordWidget"
+      android:exported="false"
+      android:label="@string/widget_record_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_record" />
+    </receiver>
+
+    <receiver
+      android:name="${widgetPackage}.NoticesWidget"
+      android:exported="false"
+      android:label="@string/widget_notices_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_notices" />
+    </receiver>
+
+    <receiver
+      android:name=".PinnedReceiver"
+      android:exported="false" />
+
+    <activity
+      android:name=".OpenActivity"
+      android:excludeFromRecents="true"
+      android:exported="false"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.NoDisplay" />
+
+    <activity
+      android:name=".ConfigureActivity"
+      android:excludeFromRecents="true"
+      android:exported="true"
+      android:noHistory="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.NoDisplay">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

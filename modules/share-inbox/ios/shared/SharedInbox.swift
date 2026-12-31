@@ -1,0 +1,1 @@
+../../../../targets/share/shared/SharedInbox.swift

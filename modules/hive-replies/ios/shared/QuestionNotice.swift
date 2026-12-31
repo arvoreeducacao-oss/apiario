@@ -1,0 +1,1 @@
+../../../../targets/notices/shared/QuestionNotice.swift

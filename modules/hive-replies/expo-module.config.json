@@ -1,0 +1,13 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["HiveRepliesModule", "HiveCallsModule", "ToolCallsModule"],
+    "appDelegateSubscribers": ["HiveAnswersSubscriber"]
+  },
+  "android": {
+    "modules": [
+      "app.apiario.replies.HiveRepliesModule",
+      "app.apiario.replies.calls.ToolCallsModule"
+    ]
+  }
+}

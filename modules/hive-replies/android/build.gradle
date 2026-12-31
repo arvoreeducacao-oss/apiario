@@ -1,0 +1,39 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.apiario'
+version = '1.0.0'
+
+def twilio = findProperty('apiario.twilio') == 'true'
+
+android {
+  namespace "app.apiario.replies"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    buildConfigField 'String', 'NOTICES', "\"${findProperty('apiario.notices') ?: ''}\""
+  }
+  buildFeatures {
+    buildConfig true
+  }
+  sourceSets.main.java.srcDir(twilio ? 'src/twilio/java' : 'src/plain/java')
+}
+
+def notificationsVersion = new groovy.json.JsonSlurper()
+  .parse(file("$rootDir/../node_modules/expo-notifications/package.json"))
+  .version
+
+dependencies {
+  implementation "host.exp.exponent:expo.modules.notifications:$notificationsVersion"
+  implementation project(':home-widgets')
+  implementation 'androidx.core:core-ktx:1.17.0'
+  implementation 'androidx.lifecycle:lifecycle-process:2.9.3'
+  implementation 'com.google.crypto.tink:tink-android:1.24.0'
+  implementation 'com.google.firebase:firebase-messaging:25.0.1'
+  implementation 'com.squareup.okhttp3:okhttp:4.9.2'
+  if (twilio) {
+    implementation 'com.twilio:voice-android:6.11.1'
+  }
+}

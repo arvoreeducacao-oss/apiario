@@ -1,0 +1,44 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'app.apiario'
+version = '1.0.0'
+
+def widgetPackage = findProperty('apiario.widgetPackage') ?: 'app.apiario.widgets'
+def widgetClasses = layout.buildDirectory.dir('generated/source/widgets')
+
+def placeWidgets = tasks.register('placeWidgets') {
+  inputs.property('widgetPackage', widgetPackage)
+  outputs.dir(widgetClasses)
+  doLast {
+    def lines = ["package $widgetPackage", '']
+    lines << 'internal class PolenWidget : app.apiario.widgets.PolenProvider()'
+    ['Apps', 'Ask', 'Record', 'Notices'].each {
+      lines << "internal class ${it}Widget : app.apiario.widgets.WidgetProvider(app.apiario.widgets.Kind.${it.toUpperCase()})"
+    }
+    widgetClasses.get().file('PlacedWidgets.kt').asFile.text = lines.join('\n') + '\n'
+  }
+}
+
+tasks.named('preBuild') { dependsOn placeWidgets }
+
+android {
+  namespace "app.apiario.widgets"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    buildConfigField 'String', 'WIDGET_PACKAGE', "\"$widgetPackage\""
+    manifestPlaceholders = [widgetPackage: widgetPackage]
+  }
+  buildFeatures {
+    buildConfig true
+  }
+  sourceSets.main.java.srcDir(widgetClasses.get().asFile)
+}
+
+dependencies {
+  implementation 'androidx.core:core-ktx:1.17.0'
+  implementation 'com.google.crypto.tink:tink-android:1.24.0'
+}

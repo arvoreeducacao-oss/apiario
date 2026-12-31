@@ -1,0 +1,38 @@
+{
+  "name": "Northwind",
+  "userAgent": "Apiario/1",
+  "app": {
+    "id": "example.northwind.apiario",
+    "slug": "apiario",
+    "scheme": "apiario"
+  },
+  "signIn": {
+    "domains": ["northwind.example"]
+  },
+  "notices": "https://notices.northwind.example",
+  "hives": "hive-*.northwind.example",
+  "privacyPage": "https://northwind.example/apiario/privacy",
+  "tools": [
+    { "id": "hive" },
+    { "id": "polen", "url": "https://polen.northwind.example" },
+    {
+      "id": "zumzum",
+      "url": "https://zumzum.northwind.example",
+      "otherHosts": ["meetings.northwind.example", "notes.northwind.example"]
+    },
+    {
+      "id": "favo",
+      "url": "https://favo.northwind.example",
+      "otherHosts": ["crm.northwind.example"]
+    },
+    { "id": "colmeia", "url": "https://colmeia.northwind.example" },
+    { "id": "propolis", "url": "https://propolis.northwind.example" },
+    { "id": "revoada", "url": "https://revoada.northwind.example" },
+    {
+      "id": "wiki",
+      "name": "Wiki",
+      "url": "https://wiki.northwind.example",
+      "color": "#7BC47F"
+    }
+  ]
+}

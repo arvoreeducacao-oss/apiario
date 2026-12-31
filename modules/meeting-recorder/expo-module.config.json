@@ -1,0 +1,8 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MeetingRecorderModule"],
+    "appDelegateSubscribers": ["RecordingCardSubscriber"]
+  },
+  "android": { "modules": ["app.apiario.meetingrecorder.MeetingRecorderModule"] }
+}
