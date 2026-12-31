@@ -82,7 +82,10 @@ const config: ExpoConfig = {
     appleTeamId: app.appleTeamId,
     supportsTablet: false,
     usesBroadcastPushNotifications: true,
-    entitlements: { "com.apple.security.application-groups": [APP_GROUP] },
+    entitlements: {
+      "com.apple.security.application-groups": [APP_GROUP],
+      "com.apple.developer.usernotifications.communication": true,
+    },
     privacyManifests: {
       NSPrivacyAccessedAPITypes: [
         {
