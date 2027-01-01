@@ -74,6 +74,7 @@ final class KeyCap: UIView {
     label.textAlignment = .center
     image.frame = bounds
     image.contentMode = .center
+    image.overrideUserInterfaceStyle = .light
     addSubview(label)
     addSubview(image)
     isAccessibilityElement = true
@@ -117,6 +118,7 @@ final class KeyCap: UIView {
       draw(symbol, saying: look.shift == .locked ? "Maiúsculas ligadas" : "Maiúscula")
       if look.shift != .off { rest = colors.letter }
     case .delete: draw("delete.left", saying: "Apagar")
+    case .emoji: draw("face.smiling", saying: "Emojis")
     case .space:
       if !style.isGlass { write(KeyGlyph(word: "espaço", size: 16), saying: "Espaço") }
       accessibilityLabel = "Espaço"

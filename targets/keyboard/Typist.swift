@@ -21,10 +21,13 @@ final class Typist: ObservableObject {
   @Published private(set) var plane = KeyPlane.letters
   @Published private(set) var enter = EnterKey.line
   @Published private(set) var dark = false
+  @Published private(set) var isPickingEmoji = false
+  @Published private(set) var takesEmojis = true
   @Published private(set) var written = ""
   @Published private(set) var suggestions: [Suggestion] = []
 
   let words = Words()
+  let emojis = EmojiMemory()
   private let proxy: () -> UITextDocumentProxy
   private var shiftAt = Date.distantPast
   private var spaceAt = Date.distantPast
@@ -42,6 +45,8 @@ final class Typist: ObservableObject {
     if dark != isDark { dark = isDark }
     let next = EnterKey(document.returnKeyType ?? .default)
     if enter != next { enter = next }
+    let takes = document.keyboardType != .asciiCapable
+    if takesEmojis != takes { takesEmojis = takes }
     settle()
   }
 
@@ -66,7 +71,10 @@ final class Typist: ObservableObject {
     case .enter:
       document.insertText("\n")
       plane = .letters
+    case .emoji:
+      isPickingEmoji = true
     case .plane(let next):
+      isPickingEmoji = false
       plane = next
     }
     if key != .shift { settle() }
@@ -100,6 +108,14 @@ final class Typist: ObservableObject {
     let whole = (apart ? " " : "") + text
     document.insertText(whole)
     written = whole
+    settle()
+  }
+
+  func write(emoji: String) {
+    forget()
+    fixed = nil
+    spacedByItself = false
+    proxy().insertText(emoji)
     settle()
   }
 

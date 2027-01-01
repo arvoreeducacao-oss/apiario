@@ -22,6 +22,7 @@ enum Key: Equatable {
   case delete
   case space
   case enter
+  case emoji
   case plane(KeyPlane)
 
   var isLetter: Bool {
@@ -31,7 +32,7 @@ enum Key: Equatable {
   var writes: Bool {
     switch self {
     case .letter, .delete, .space, .enter: true
-    case .shift, .plane: false
+    case .shift, .emoji, .plane: false
     }
   }
 }
@@ -45,7 +46,7 @@ struct KeyLayout {
   let keys: [PlacedKey]
   let globe: CGRect?
 
-  init(plane: KeyPlane, showsGlobe: Bool, size: CGSize, scale: CGFloat, style: KeyStyle = .current) {
+  init(plane: KeyPlane, showsGlobe: Bool, showsEmoji: Bool, size: CGSize, scale: CGFloat, style: KeyStyle = .current) {
     let gap = KeyStyle.gap
     let side = style.side
     let between = KeyStyle.between(isShort: size.height < 180)
@@ -86,14 +87,11 @@ struct KeyLayout {
 
     let foot = edge + width - side
     let change: Key = .plane(plane == .letters ? .numbers : .letters)
-    if showsGlobe {
-      let half = (foot - gap) / 2
-      place(change, side, 3, half)
-      globe = sharp(side + half + gap, 3, half)
-    } else {
-      place(change, side, 3, foot)
-      globe = nil
-    }
+    let half = (foot - gap) / 2
+    let beside = side + half + gap
+    place(change, side, 3, showsGlobe || showsEmoji ? half : foot)
+    if showsEmoji, !showsGlobe { place(.emoji, beside, 3, half) }
+    globe = showsGlobe ? sharp(beside, 3, half) : nil
     place(.space, side + foot + gap, 3, size.width - 2 * (side + foot + gap))
     place(.enter, size.width - side - foot, 3, foot)
     self.keys = keys

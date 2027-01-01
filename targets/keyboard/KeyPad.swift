@@ -24,8 +24,9 @@ final class KeyPadView: UIView {
   private let globe = UIButton(type: .system)
   private var plane = KeyPlane.letters
   private var showsGlobe = false
+  private var showsEmoji = false
   private var look = KeyLook()
-  private var layout = KeyLayout(plane: .letters, showsGlobe: false, size: .zero, scale: 1)
+  private var layout = KeyLayout(plane: .letters, showsGlobe: false, showsEmoji: false, size: .zero, scale: 1)
   private var caps: [KeyCap] = []
   private var drawn = CGSize.zero
   private var holds: [UITouch: Hold] = [:]
@@ -45,12 +46,16 @@ final class KeyPadView: UIView {
 
   required init?(coder: NSCoder) { nil }
 
-  func show(plane: KeyPlane, showsGlobe: Bool, look: KeyLook) {
-    guard plane != self.plane || showsGlobe != self.showsGlobe || look != self.look || caps.isEmpty else {
+  func show(plane: KeyPlane, showsGlobe: Bool, showsEmoji: Bool, look: KeyLook) {
+    guard
+      plane != self.plane || showsGlobe != self.showsGlobe || showsEmoji != self.showsEmoji
+        || look != self.look || caps.isEmpty
+    else {
       return
     }
     self.plane = plane
     self.showsGlobe = showsGlobe
+    self.showsEmoji = showsEmoji
     self.look = look
     draw()
   }
@@ -66,7 +71,8 @@ final class KeyPadView: UIView {
     }
     drawn = bounds.size
     layout = KeyLayout(
-      plane: plane, showsGlobe: showsGlobe, size: bounds.size, scale: max(traitCollection.displayScale, 1)
+      plane: plane, showsGlobe: showsGlobe, showsEmoji: showsEmoji, size: bounds.size,
+      scale: max(traitCollection.displayScale, 1)
     )
     caps.forEach { $0.removeFromSuperview() }
     caps = layout.keys.map { KeyCap($0, look: look) { [weak self] key in self?.onKey(key) } }
@@ -155,7 +161,7 @@ final class KeyPadView: UIView {
       onKey(key)
     case .space:
       holds[touch]?.timer = after(Self.cursorDelay) { [weak self] in self?.holdCursor(touch) }
-    case .enter:
+    case .enter, .emoji:
       break
     }
   }
@@ -171,6 +177,7 @@ final class KeyPadView: UIView {
       onKey(.letter(hold.alternates.isEmpty ? letter : hold.alternates[chosen]))
     case .space: onKey(.space)
     case .enter: onKey(.enter)
+    case .emoji: onKey(.emoji)
     case .shift, .delete, .plane: break
     }
   }
@@ -263,6 +270,7 @@ struct KeyPad: UIViewRepresentable {
     pad.show(
       plane: typist.plane,
       showsGlobe: showsGlobe,
+      showsEmoji: typist.takesEmojis,
       look: KeyLook(shift: typist.shift, enter: typist.enter, dark: typist.dark)
     )
   }

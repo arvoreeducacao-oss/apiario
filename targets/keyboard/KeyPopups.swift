@@ -80,6 +80,7 @@ final class KeyBalloon: UIView {
 final class AlternatesView: UIView {
   private static let inset: CGFloat = 10
   private static let tall: CGFloat = 68
+  private static let least: CGFloat = 44
   private static let lift: CGFloat = 5
 
   private let each: CGFloat
@@ -88,15 +89,17 @@ final class AlternatesView: UIView {
   private let colors: KeyColors
   private(set) var chosen = 0
 
-  init(_ options: [String], over key: CGRect, width: CGFloat, ceiling: CGFloat, dark: Bool) {
+  init(
+    _ options: [String], over key: CGRect, width: CGFloat, ceiling: CGFloat, dark: Bool, size: CGFloat = 21.75
+  ) {
     colors = KeyColors(dark: dark)
     each = key.width + 4
     slots = AlternateSlots(
       count: options.count, each: each, inset: Self.inset, over: key, width: width, margin: 4
     )
-    let bottom = key.minY - Self.lift
-    let top = max(bottom - Self.tall, ceiling)
-    let height = bottom - top
+    let isAbove = key.minY - Self.lift - ceiling >= Self.least
+    let top = isAbove ? max(key.minY - Self.lift - Self.tall, ceiling) : key.maxY + Self.lift
+    let height = isAbove ? key.minY - Self.lift - top : Self.tall
     let pad = height < Self.tall ? 4 : Self.inset
     labels = options.map { _ in UILabel() }
     super.init(frame: CGRect(
@@ -112,7 +115,7 @@ final class AlternatesView: UIView {
     for (slot, option) in slots.order.enumerated() {
       let label = labels[option]
       label.text = KeyGlyph.shown(options[option])
-      label.font = KeyFace(size: 21.75).font()
+      label.font = KeyFace(size: size).font()
       label.textAlignment = .center
       label.frame = CGRect(x: Self.inset + CGFloat(slot) * each, y: pad, width: each, height: height - 2 * pad)
       label.layer.cornerRadius = 8.5

@@ -12,9 +12,13 @@ struct KeyboardView: View {
       case .listening, .writing:
         ListeningView(dictation: dictation)
       case .idle, .stuck:
-        VStack(spacing: 0) {
-          bar
-          KeyPad(typist: typist, showsGlobe: showsGlobe, onGlobe: onGlobe)
+        if typist.isPickingEmoji {
+          EmojiPad(typist: typist).id(typist.dark)
+        } else {
+          VStack(spacing: 0) {
+            bar
+            KeyPad(typist: typist, showsGlobe: showsGlobe, onGlobe: onGlobe)
+          }
         }
       }
     }

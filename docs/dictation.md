@@ -10,7 +10,8 @@ On the iPhone, the app brings a keyboard that types and also writes what the per
 - iOS does not give a keyboard the touches that land on a transparent point. The whole keyboard has a background nobody can see, so the gaps between the keys and the gaps of the mark work too.
 - iOS puts its own globe and its own microphone under every keyboard. Right after a change of keyboard it also leaves 17 points above, until the keyboard opens again.
 - The bar on top has the mark of the notes tool and three suggestions. The mark starts the dictation. It sits where the keyboard of the system has Apple Intelligence, and it is not a microphone because iOS keeps its own right below. The suggestions come from the spell checker of the system, in `Words.swift`. By itself, the keyboard only fixes accents and the text replacements of the person. The delete key undoes the fix.
-- Nothing typed is stored or sent. Only the audio of a dictation leaves the phone, and the file is erased when the text arrives, when the person cancels and when the keyboard closes.
+- The key next to 123 opens the emojis, in `EmojiPad.swift`, with the measures of the iPhone panel. iOS does not let a keyboard open the one of the system. Holding an emoji offers its skin tones. The list in `EmojiList.swift` comes from `emoji-test.txt` of Unicode, without the ones an older iOS cannot draw. There is no search.
+- The keyboard sends nothing of what the person types, and keeps only the last emojis and their skin tones, on the phone. Only the audio of a dictation leaves the phone, and the file is erased when the text arrives, when the person cancels and when the keyboard closes.
 - iOS may refuse the microphone to a keyboard. The bar then shows the code of the error.
 
 ## The key
