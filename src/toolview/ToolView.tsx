@@ -19,6 +19,7 @@ import {
   takeHiveKey,
 } from "@/notices/hiveKey";
 import { giveShared, shareEventOf } from "@/share/shared";
+import { keepTalks, readTalks } from "@/share/talks";
 import { isLight } from "@/theme/luminance";
 import { colors } from "@/theme/theme";
 import { ToolIcon } from "@/tools/ToolIcon";
@@ -189,6 +190,9 @@ export function ToolView({
 
   const settle = useCallback(
     (next: Status) => {
+      if (next === "sign-in" || next === "refused") {
+        keepTalks(tool, []);
+      }
       setStatus(next);
       onBackground(tool, colors.bar);
       onReady(tool);
@@ -341,6 +345,15 @@ export function ToolView({
     return true;
   };
 
+  const handleTalks = (data: string, from: string): boolean => {
+    const talks = readTalks(data);
+    if (!talks || !isSameHost(from, source.uri)) {
+      return false;
+    }
+    keepTalks(tool, talks);
+    return true;
+  };
+
   const handlePolen = (data: string) => {
     const widget = readNewWidget(data);
     if (widget && addToHome(widget)) {
@@ -443,7 +456,11 @@ export function ToolView({
                     setWhole(edges.whole);
                   } else if (isPageHold(data)) {
                     onPageHold();
-                  } else if (handleBar(data, from) || handleShare(data, from)) {
+                  } else if (
+                    handleBar(data, from) ||
+                    handleShare(data, from) ||
+                    handleTalks(data, from)
+                  ) {
                     return;
                   } else if (tool === "hive") {
                     handleHive(data, new URL(source.uri).host);

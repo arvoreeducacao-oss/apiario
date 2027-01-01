@@ -2,25 +2,26 @@ package app.apiario.share
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.view.Gravity
-import android.view.accessibility.AccessibilityEvent
-import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.ProgressBar
-import android.widget.TextView
-import android.widget.Toast
+import androidx.core.view.WindowCompat
 import kotlin.concurrent.thread
 
-private const val PATIENCE_MS = 400L
+internal data class Target(val destination: Destination, val talk: Talk? = null)
 
 internal class ShareActivity : Activity() {
-  private val main = Handler(Looper.getMainLooper())
-  private val showPreparing = Runnable { showPreparing() }
+  private sealed interface Step {
+    data object Choosing : Step
+    data class Leaving(val target: Target) : Step
+    data class Stuck(val reason: String) : Step
+  }
+
+  private lateinit var drawer: Drawer
+  private lateinit var shelf: TalkShelf
+  private var step: Step = Step.Choosing
+  private var draft: Draft? = null
+  private var kind = SharedKind.TEXT
+  private var suggested: Talk? = null
+  private var kept = false
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -29,63 +30,109 @@ internal class ShareActivity : Activity() {
       finish()
       return
     }
-    main.postDelayed(showPreparing, PATIENCE_MS)
+    WindowCompat.setDecorFitsSystemWindows(window, false)
+    kind = incoming.guess(this)
+    shelf = TalkShelf(Destination.entries.flatMap { Talks.of(this, it.id) }, Talks.picked(this))
+    suggested = suggestion()
+    suggested?.let { talk -> targetOf(talk)?.let { step = Step.Leaving(it) } }
+    drawer = Drawer(this, close = { finish() }, choose = ::send, onAsked = { show() })
+    setContentView(drawer)
+    drawer.showWhat(kind, incoming.count, null)
+    show()
     thread(name = "share-inbox") {
-      val outcome = runCatching { incoming.keep(applicationContext) }.getOrNull()
-      runOnUiThread { if (!isFinishing && !isDestroyed) leave(outcome) }
+      val taken = runCatching { incoming.take(applicationContext) }.getOrNull()
+      runOnUiThread { if (isFinishing || isDestroyed) taken?.folder?.deleteRecursively() else read(taken) }
     }
   }
 
   override fun onDestroy() {
-    main.removeCallbacks(showPreparing)
+    if (!kept) draft?.folder?.deleteRecursively()
     super.onDestroy()
   }
 
-  private fun leave(outcome: Incoming.Outcome?) {
-    if (outcome?.kept == true) {
-      packageManager.getLaunchIntentForPackage(packageName)?.let {
-        startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-      }
+  private fun suggestion(): Talk? {
+    val key = intent.getStringExtra(Intent.EXTRA_SHORTCUT_ID) ?: return null
+    val tool = key.substringBefore(':')
+    return Talks.of(this, tool).find { it.key == key }
+  }
+
+  private fun targetOf(talk: Talk): Target? = Destination.of(talk.tool)?.takeIf { it.takes(kind) }?.let { Target(it, talk) }
+
+  private fun talks(asked: String): List<Target> = shelf.found(asked).mapNotNull(::targetOf)
+
+  private fun show() {
+    val now = step
+    val chosen = (now as? Step.Leaving)?.target
+    if (now is Step.Stuck) {
+      drawer.showStuck(now.reason)
+      return
     }
-    messageOf(outcome)?.let { Toast.makeText(applicationContext, it, Toast.LENGTH_LONG).show() }
+    val straight = suggested?.let(::targetOf)?.takeIf { it == chosen }
+    drawer.showReason(warning())
+    drawer.showPlaces(
+      talks = if (straight != null) listOf(straight) else talks(drawer.asked),
+      hasTalks = straight != null || talks("").isNotEmpty(),
+      destinations = if (straight != null) emptyList() else Destination.offered(kind),
+      searches = straight == null,
+      chosen = chosen,
+    )
+  }
+
+  private fun read(taken: Draft?) {
+    draft = taken
+    if (taken == null || taken.isEmpty) {
+      taken?.folder?.deleteRecursively()
+      stop(taken?.tooLarge?.takeIf { it.isNotEmpty() }?.let { getString(R.string.share_too_large, it.joinToString()) } ?: getString(R.string.share_nothing))
+      return
+    }
+    kind = SharedKind.of(taken.files.map { it.mime })
+    drawer.showWhat(kind, taken.files.size, taken)
+    val offered = Destination.offered(kind)
+    val chosen = (step as? Step.Leaving)?.target
+    when {
+      offered.isEmpty() -> stop(getString(R.string.share_nobody))
+      chosen != null && warning() == null && chosen.destination in offered -> leave(chosen)
+      chosen != null -> {
+        step = Step.Choosing
+        show()
+      }
+      offered.size == 1 && talks("").isEmpty() && warning() == null -> send(Target(offered.first()))
+      else -> show()
+    }
+  }
+
+  private fun stop(reason: String) {
+    step = Step.Stuck(reason)
+    show()
+  }
+
+  private fun send(target: Target) {
+    if (step != Step.Choosing) return
+    step = Step.Leaving(target)
+    show()
+    if (draft != null) leave(target)
+  }
+
+  private fun leave(target: Target) {
+    val draft = draft ?: return
+    val home = packageManager.getLaunchIntentForPackage(packageName)
+    if (home == null || runCatching { SharedInbox.keep(this, draft, target) }.isFailure) {
+      stop(getString(R.string.share_nothing))
+      return
+    }
+    kept = true
+    target.talk?.let { Talks.pick(this, it) }
+    startActivity(home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     finish()
   }
 
-  private fun messageOf(outcome: Incoming.Outcome?): String? = when {
-    outcome == null -> getString(R.string.share_nothing)
-    outcome.tooLarge.isNotEmpty() -> getString(R.string.share_too_large, outcome.tooLarge.joinToString())
-    outcome.unread.isNotEmpty() && outcome.kept -> getString(R.string.share_unread, outcome.unread.joinToString())
-    outcome.tooMany -> getString(R.string.share_too_many)
-    !outcome.kept -> getString(R.string.share_nothing)
-    else -> null
-  }
-
-  private fun showPreparing() {
-    val unit = resources.displayMetrics.density
-    val card = LinearLayout(this).apply {
-      orientation = LinearLayout.HORIZONTAL
-      gravity = Gravity.CENTER_VERTICAL
-      setPadding((20 * unit).toInt(), (16 * unit).toInt(), (24 * unit).toInt(), (16 * unit).toInt())
-      background = GradientDrawable().apply {
-        setColor(Color.parseColor("#1F1D18"))
-        cornerRadius = 20 * unit
-      }
-      addView(ProgressBar(context), LinearLayout.LayoutParams((28 * unit).toInt(), (28 * unit).toInt()))
-      addView(
-        TextView(context).apply {
-          setText(R.string.share_preparing)
-          setTextColor(Color.WHITE)
-          textSize = 16f
-          setPadding((14 * unit).toInt(), 0, 0, 0)
-        },
-      )
+  private fun warning(): String? {
+    val draft = draft ?: return null
+    return when {
+      draft.tooLarge.isNotEmpty() -> getString(R.string.share_too_large, draft.tooLarge.joinToString())
+      draft.unread.isNotEmpty() -> getString(R.string.share_unread, draft.unread.joinToString())
+      draft.tooMany -> getString(R.string.share_too_many)
+      else -> null
     }
-    setContentView(
-      FrameLayout(this).apply {
-        addView(card, FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
-      },
-    )
-    card.contentDescription = getString(R.string.share_preparing)
-    card.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED)
   }
 }

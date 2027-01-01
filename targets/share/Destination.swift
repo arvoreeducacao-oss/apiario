@@ -1,3 +1,5 @@
+import UniformTypeIdentifiers
+
 enum SharedKind {
   case sound
   case photo
@@ -14,12 +16,26 @@ enum SharedKind {
     }
   }
 
-  init(_ files: [SharedFile]) {
-    guard let first = files.first.map({ SharedKind(mime: $0.mime) }) else {
+  init(type: UTType) {
+    if type.conforms(to: .image) {
+      self = .photo
+    } else if type.conforms(to: .audio) {
+      self = .sound
+    } else {
+      self = type.conforms(to: .movie) ? .video : .file
+    }
+  }
+
+  init(of kinds: [SharedKind]) {
+    guard let first = kinds.first else {
       self = .text
       return
     }
-    self = files.allSatisfy { SharedKind(mime: $0.mime) == first } ? first : .file
+    self = kinds.allSatisfy { $0 == first } ? first : .file
+  }
+
+  init(_ files: [SharedFile]) {
+    self.init(of: files.map { SharedKind(mime: $0.mime) })
   }
 }
 
@@ -42,13 +58,20 @@ enum Destination: String, Identifiable {
     }
   }
 
-  var becomes: String {
+  var begins: String {
     switch self {
-    case .zumzum: "Nota com transcrição e resumo"
-    case .polen: "Conversa nova"
-    case .hive: "Chat novo"
-    case .revoada: "Mensagem numa conversa do time"
-    case .propolis: "Pedido novo"
+    case .zumzum: "nota nova"
+    case .polen: "conversa nova"
+    case .hive: "chat novo"
+    case .revoada: "outra conversa"
+    case .propolis: "pedido novo"
+    }
+  }
+
+  func says(_ state: Talk.State) -> String {
+    switch state {
+    case .waits: "espera você"
+    case .works: self == .propolis ? "em andamento" : "trabalhando"
     }
   }
 
@@ -58,8 +81,8 @@ enum Destination: String, Identifiable {
 
   private static func taking(_ kind: SharedKind) -> [Destination] {
     switch kind {
-    case .sound: [.zumzum, .polen, .revoada, .hive]
-    case .photo: [.polen, .hive, .revoada, .propolis]
+    case .sound: [.zumzum, .polen, .hive, .revoada]
+    case .photo: [.polen, .hive, .propolis, .revoada]
     case .video, .text, .file: [.polen, .hive, .revoada]
     }
   }

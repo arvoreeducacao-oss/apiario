@@ -39,17 +39,25 @@ On iOS 26 the app lends a page the tab bar of the system, with its Liquid Glass 
 
 ## Share with a tool
 
-The share sheet of both phones takes text, links, photos, audio, video and files to a tool. Nothing is sent or saved until the person says so on the page of that tool.
+The share sheet of both phones takes text, links, photos, audio, video and files to a tool: to a conversation that is already going, or to a new one. Nothing is sent or saved until the person says so on the page of that tool.
 
-| Shared | Tools that take it | Page that opens |
+| Shared | Tools that take it |
+|---|---|
+| Audio | ZumZum, Pólen, Hive, Revoada |
+| Photo | Pólen, Hive, Própolis, Revoada |
+| Text, link, video, any other file | Pólen, Hive, Revoada |
+
+| Tool | New | Already going |
 |---|---|---|
-| Audio | ZumZum, Pólen, Revoada, Hive | ZumZum `/share` |
-| Photo | Pólen, Hive, Revoada, Própolis | Própolis `/new?share=1` |
-| Text, link, video, any other file | Pólen, Hive, Revoada | Pólen `/?compose=share`, Hive `/phone/?new=share`, Revoada `/#share=<id>` |
+| ZumZum | `/share` | |
+| Pólen | `/?compose=share` | `/c/<talk>?compose=share` |
+| Hive | `/phone/?new=share` | `/phone/?open=<talk>&share=1` |
+| Própolis | `/new?share=1` | `/r/<talk>?share=1` |
+| Revoada | `/#share=<id>` | `/#share=<id>&to=<talk>` |
 
-- Only the tools of `company.json` show up. The page of each one is `sharePage`, in `src/tools/tools.ts`.
-- On Android each tool is its own target in the share sheet, an `activity-alias` in `modules/share-inbox`. `app.config.ts` hands the list of tools to Gradle, which turns off the others.
-- On iOS there is one target, the app, and `targets/share` asks where it goes. `Destination.swift` says which tool takes what. With a single tool to choose, it goes straight there.
+- Only the tools of `company.json` show up. The pages of each one are `sharePage` and `talkPage`, in `src/tools/tools.ts`.
+- The app is one target in the share sheet, and a drawer asks where it goes: the recent conversations of every tool that takes what was shared, a search, and a bar that starts something new. It is `targets/share` on iOS and `ShareActivity`, in `modules/share-inbox`, on Android. `Destination` says which tool takes what. With a single tool and no conversation to choose, it goes straight there.
+- The phone also shows some conversations in its own share sheet, and choosing one there skips the drawer. On iOS the app donates an `INSendMessageIntent`, and on Android it pushes a sharing shortcut. Both happen when a page tells its newest conversations and when the person shares into one.
 - `modules/share-inbox` keeps what was shared on the phone until the page takes it, for one hour at most.
 - Up to 10 files go at a time. A photo may have 100 MB, audio and video 96 MB, and any other file 30 MB. Photos a page cannot read, or above 5 MB, become a JPEG first. Each page still refuses what is too much for it.
 - Revoada takes the `id` after the `#` because a new address there would end a call. Only what comes after the `#` changes, so the page stays.
@@ -61,3 +69,22 @@ The page asks, and `src/share` answers in pieces:
 3. `{kind:"end"}` closes it. When nothing waits for that tool, `end` comes alone.
 
 Only the host of the tool the person chose is heard. Pólen asks with `polen-share-ready` and hears `polen-shared-content`, with the same pieces.
+
+## The recent conversations of a tool
+
+What the drawer lists comes from the pages. A page posts the conversations the person may share into, each time they change:
+
+```json
+{
+  "type": "tools-app-recents",
+  "items": [
+    { "id": "stand-plan", "title": "Stand plan", "at": 1767225600000, "state": "works" },
+    { "id": "REQ-4", "title": "Broken sign at the door", "note": "REQ-4" }
+  ]
+}
+```
+
+- `id` is what goes in the `talkPage` of the tool. `at` is the last time something happened there, in milliseconds. `state` is `works` or `waits`, and `note` is a short line for when there is no state.
+- Up to 30 are kept for each tool, only on the phone. The drawer shows the 8 newest of each, and the search looks at all of them. A conversation the person just shared into counts as new.
+- A state older than five minutes is not shown. On iOS the drawer also reads the board of the person's own Hive, with the key `modules/hive-replies` keeps, so the chats of the Hive are always current.
+- An empty list erases the conversations of that tool, here and in the share sheet of the phone. The app also erases them when the person leaves the tool, changes the Hive or signs out.

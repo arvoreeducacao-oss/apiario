@@ -9,10 +9,17 @@ import java.util.UUID
 
 internal data class SharedFile(val name: String, val mime: String, val size: Long)
 
-internal data class SharedBatch(val id: String, val tool: String, val text: String, val files: List<SharedFile>) {
+internal data class SharedBatch(
+  val id: String,
+  val tool: String,
+  val talk: String,
+  val text: String,
+  val files: List<SharedFile>,
+) {
   fun toMap() = mapOf(
     "id" to id,
     "tool" to tool,
+    "talk" to talk,
     "text" to text,
     "files" to files.map { mapOf("name" to it.name, "mime" to it.mime, "size" to it.size.toDouble()) },
   )
@@ -30,11 +37,17 @@ internal object SharedInbox {
 
   fun fileIn(folder: File, index: Int) = File(folder, index.toString())
 
-  fun keep(context: Context, folder: File, tool: String, text: String, files: List<SharedFile>) {
+  fun keep(context: Context, draft: Draft, target: Target) {
+    val (folder, text, files) = draft
     val listed = JSONArray(files.map { JSONObject().put("name", it.name).put("mime", it.mime).put("size", it.size) })
-    val draft = File(folder, "$CONTENT.new")
-    draft.writeText(JSONObject().put("tool", tool).put("text", text).put("files", listed).toString())
-    draft.renameTo(File(folder, CONTENT))
+    val content = JSONObject()
+      .put("tool", target.destination.id)
+      .put("talk", target.talk?.id.orEmpty())
+      .put("text", text)
+      .put("files", listed)
+    val written = File(folder, "$CONTENT.new")
+    written.writeText(content.toString())
+    written.renameTo(File(folder, CONTENT))
     folders(context).filter { it != folder }.forEach { it.deleteRecursively() }
   }
 
@@ -70,6 +83,7 @@ internal object SharedInbox {
     return SharedBatch(
       id,
       kept.optString("tool"),
+      kept.optString("talk"),
       kept.getString("text"),
       List(files.length()) { index ->
         files.getJSONObject(index).let { SharedFile(it.getString("name"), it.getString("mime"), it.getLong("size")) }

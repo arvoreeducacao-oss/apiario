@@ -20,18 +20,22 @@ type Part =
   | { kind: "chunk"; base64: string }
   | { kind: "end" };
 
-export type Shared = { id: string; tool: ToolId };
+export type Shared = { id: string; tool: ToolId; talk: string | null };
 
 const toolOf = ({ tool }: SharedBatch): ToolId => (isTool(tool) ? tool : FIRST_TOOL);
 
-export function shareAddress({ id, tool }: Shared, hiveAddress: string | null): string | null {
-  const { url, sharePage } = TOOLS[tool];
+export function shareAddress(
+  { id, tool, talk }: Shared,
+  hiveAddress: string | null,
+): string | null {
+  const { url, sharePage, talkPage } = TOOLS[tool];
   const home = tool === "hive" ? hiveAddress : url;
-  if (!home || !sharePage) {
+  const page = talk && talkPage ? talkPage : sharePage;
+  if (!home || !page) {
     return null;
   }
-  const mark = sharePage.includes("#") ? `=${id}` : "";
-  return `${new URL(home).origin}${sharePage}${mark}`;
+  const path = page.replace("{share}", id).replace("{talk}", encodeURIComponent(talk ?? ""));
+  return `${new URL(home).origin}${path}`;
 }
 
 export function openedByShare(): boolean {
@@ -45,7 +49,7 @@ export function onShared(open: (shared: Shared) => void): () => void {
     const batch = shareInbox?.waiting();
     if (batch && batch.id !== last) {
       last = batch.id;
-      open({ id: batch.id, tool: toolOf(batch) });
+      open({ id: batch.id, tool: toolOf(batch), talk: batch.talk || null });
     }
   };
 
@@ -66,6 +70,7 @@ export function forgetShared(): void {
   if (batch) {
     shareInbox?.remove(batch.id);
   }
+  shareInbox?.forgetTalks();
 }
 
 export function shareEventOf(data: string): string | null {
@@ -121,5 +126,8 @@ export async function giveShared(
     }
   }
   give({ kind: "end" });
+  if (batch.talk) {
+    shareInbox.offerTalk(tool, batch.talk);
+  }
   shareInbox.remove(batch.id);
 }
