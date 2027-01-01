@@ -129,7 +129,7 @@ export function readRecorderRequest(data: string): RecorderRequest | null {
 const forPage = ({
   id,
   meetingId,
-  title = null,
+  title,
   startedAt,
   recordedMs,
   closed,
@@ -137,7 +137,7 @@ const forPage = ({
 }: StoredRecording): PageRecording => ({
   id,
   meetingId,
-  title,
+  title: title ?? null,
   startedAt,
   recordedMs,
   closed,
