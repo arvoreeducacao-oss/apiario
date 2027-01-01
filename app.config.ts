@@ -87,7 +87,7 @@ const config: ExpoConfig = {
   slug: app.slug,
   scheme: app.scheme,
   owner: app.owner,
-  version: "1.8.1",
+  version: "1.8.2",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "dark",
