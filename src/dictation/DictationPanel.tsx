@@ -32,6 +32,15 @@ const NOTHING: DictationState = {
   signedIn: false,
 };
 
+async function bringKey(): Promise<boolean> {
+  try {
+    allowDictation(await zumzumToken());
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 type DictationPanelProps = { ref?: Ref<PanelHandle>; onClosed: () => void };
 
 export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
@@ -43,18 +52,17 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
 
   const look = useCallback(() => setState(dictation?.state() ?? NOTHING), []);
 
-  const signIn = useCallback(async () => {
+  const tryAgain = async () => {
     setOffline(false);
-    try {
-      allowDictation(await zumzumToken());
-    } catch {
-      setOffline(true);
-    }
+    setOffline(!(await bringKey()));
     look();
-  }, [look]);
+  };
 
   useEffect(() => {
-    void signIn();
+    void bringKey().then((brought) => {
+      setOffline(!brought);
+      look();
+    });
     void dictation?.allowMicrophone().then(look);
     const subscription = AppState.addEventListener("change", (next) => {
       if (next === "active") {
@@ -62,7 +70,7 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
       }
     });
     return () => subscription.remove();
-  }, [look, signIn]);
+  }, [look]);
 
   return (
     <Panel
@@ -96,7 +104,7 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
               label="O ZumZum não respondeu"
               detail={`Confira a internet e a VPN da ${company.name}.`}
               action="Tentar de novo"
-              onPress={() => void signIn()}
+              onPress={() => void tryAgain()}
             />
           ) : null}
         </SettingGroup>
