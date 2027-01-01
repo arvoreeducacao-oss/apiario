@@ -1,0 +1,130 @@
+import SwiftUI
+import UIKit
+
+@MainActor
+final class Dictation: ObservableObject {
+  enum Step: Equatable {
+    case idle
+    case listening
+    case writing
+    case stuck(String, again: Bool)
+  }
+
+  private static let shortest: TimeInterval = 0.4
+  static let bars = 12
+
+  @Published private(set) var step = Step.idle
+  @Published private(set) var seconds: TimeInterval = 0
+  @Published private(set) var levels = [Double](repeating: 0, count: bars)
+
+  private let ear = Ear()
+  private let hasOpenAccess: () -> Bool
+  private let write: (String) -> Void
+  private var work: Task<Void, Never>?
+  private var heard: TimeInterval = 0
+
+  init(hasOpenAccess: @escaping () -> Bool, write: @escaping (String) -> Void) {
+    self.hasOpenAccess = hasOpenAccess
+    self.write = write
+  }
+
+  func start() {
+    guard hasOpenAccess() else {
+      step = .stuck("Ligue o Acesso Total deste teclado nos Ajustes do iPhone.", again: false)
+      return
+    }
+    guard DictationStore.access.read() != nil else {
+      step = .stuck("Abra o Apiário e ligue o ditado nas Configurações.", again: false)
+      return
+    }
+    work?.cancel()
+    work = Task { await listen() }
+  }
+
+  func confirm() {
+    guard step == .listening else {
+      return
+    }
+    work?.cancel()
+    heard = ear.close()
+    guard heard >= Self.shortest else {
+      leave()
+      return
+    }
+    send()
+  }
+
+  func send() {
+    step = .writing
+    work?.cancel()
+    work = Task { await transcribe() }
+  }
+
+  func leave() {
+    work?.cancel()
+    work = nil
+    _ = ear.close()
+    ear.forget()
+    step = .idle
+  }
+
+  private func listen() async {
+    let allowed = Ear.permission == .undetermined ? await Ear.ask() : Ear.permission == .granted
+    guard !Task.isCancelled else {
+      return
+    }
+    guard allowed else {
+      step = .stuck("Libere o microfone do Apiário nos Ajustes do iPhone.", again: false)
+      return
+    }
+    do {
+      try ear.open { [weak self] in self?.confirm() }
+    } catch {
+      step = .stuck("O iPhone não deixou o teclado ouvir você (\((error as NSError).code)).", again: false)
+      return
+    }
+    seconds = 0
+    levels = [Double](repeating: 0, count: Self.bars)
+    step = .listening
+    UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    while !Task.isCancelled, step == .listening {
+      seconds = ear.seconds
+      levels = Array(levels.dropFirst()) + [ear.level]
+      try? await Task.sleep(nanoseconds: 80_000_000)
+    }
+  }
+
+  private func transcribe() async {
+    guard let access = DictationStore.access.read() else {
+      leave()
+      return
+    }
+    do {
+      let text = try await Scribe(access: access).write(ear.file, seconds: heard)
+      guard !Task.isCancelled else {
+        return
+      }
+      ear.forget()
+      step = .idle
+      if !text.isEmpty { write(text) }
+    } catch {
+      guard !Task.isCancelled else {
+        return
+      }
+      step = stuck(on: error)
+    }
+  }
+
+  private func stuck(on error: Error) -> Step {
+    switch error as? Scribe.Problem {
+    case .heardNothing:
+      ear.forget()
+      return .stuck("Não ouvi nada. Fale de novo.", again: false)
+    case .signedOut:
+      ear.forget()
+      return .stuck("Abra o Apiário para entrar de novo no ZumZum.", again: false)
+    case .unavailable, nil:
+      return .stuck("O texto não chegou. Confira a internet.", again: true)
+    }
+  }
+}

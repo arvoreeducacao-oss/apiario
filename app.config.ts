@@ -108,7 +108,7 @@ const config: ExpoConfig = {
       },
       ITSAppUsesNonExemptEncryption: false,
       NSMicrophoneUsageDescription:
-        "O microfone grava as reuniões no ZumZum, leva a sua voz às salas da Revoada e às ligações das ferramentas, e ouve você quando um chat do Hive liga.",
+        "O microfone grava as reuniões no ZumZum, escreve o que você dita, leva a sua voz às salas da Revoada e às ligações das ferramentas, e ouve você quando um chat do Hive liga.",
       NSCameraUsageDescription:
         "A câmera lê o QR code que conecta o seu Hive e mostra você nas salas da Revoada.",
       NSSpeechRecognitionUsageDescription:

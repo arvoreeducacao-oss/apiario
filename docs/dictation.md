@@ -1,0 +1,19 @@
+# Dictation
+
+On the iPhone, the app brings a keyboard that types and also writes what the person says, in any app. The audio goes to the notes tool, which answers with clean text, and the keyboard puts it where the cursor is.
+
+## The keyboard
+
+- It lives in `targets/keyboard`. The person adds it once in the settings of the iPhone, turns on full access and reaches it by the globe key. The setup is in Settings, Ditado, in `src/dictation/DictationPanel.tsx`.
+- It looks like the keyboard of the iPhone. The measures in `KeyStyle.swift`, `KeyPopups.swift` and the table in `KeyGlyph` come from screenshots of iOS 26, at 402 and 440 points wide. Before iOS 26 the keys follow the older look: gray action keys and words on the space and return keys.
+- The bar on top has three suggestions and the microphone. The suggestions come from the spell checker of the system, in `Words.swift`. By itself, the keyboard only fixes accents and the text replacements of the person. The delete key undoes the fix.
+- Nothing typed is stored or sent. Only the audio of a dictation leaves the phone, and the file is erased when the text arrives, when the person cancels and when the keyboard closes.
+- iOS may refuse the microphone to a keyboard. The bar then shows the code of the error.
+
+## The key
+
+`modules/dictation` gives the keyboard the address and the token of the notes tool, in the app group. The token stays in the keychain of the phone, like the one of the notices. Signing out erases it.
+
+## The server
+
+`POST /api/app/dictation` of the notes tool takes a form with `audio`, `ms` and `language`, and `Authorization: Bearer` with the token of the app. It answers `{ "text": "..." }`, 401 when the token is no longer good and 422 when nobody spoke.

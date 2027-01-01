@@ -54,6 +54,7 @@ type SettingsPanelProps = {
   onSignOut: () => Promise<void>;
   onArrange: () => void;
   onWidgets?: (() => void) | undefined;
+  onDictation?: (() => void) | undefined;
   onClosed: () => void;
 };
 
@@ -70,6 +71,7 @@ export function SettingsPanel({
   onSignOut,
   onArrange,
   onWidgets,
+  onDictation,
   onClosed,
 }: SettingsPanelProps) {
   const insets = useSafeAreaInsets();
@@ -150,6 +152,15 @@ export function SettingsPanel({
               detail="Apps, avisos e gravação direto na tela do celular"
               action="Abrir"
               onPress={onWidgets}
+            />
+          ) : null}
+          {onDictation ? (
+            <ActionRow
+              divided
+              label="Ditado"
+              detail={`Um teclado que escreve o que você fala, pelo ${TOOLS.zumzum.name}`}
+              action="Abrir"
+              onPress={onDictation}
             />
           ) : null}
         </SettingGroup>

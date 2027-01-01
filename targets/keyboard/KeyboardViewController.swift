@@ -1,0 +1,83 @@
+import SwiftUI
+import UIKit
+
+final class ClickingInputView: UIInputView, UIInputViewAudioFeedback {
+  var enableInputClicksWhenVisible: Bool { true }
+}
+
+final class KeyboardViewController: UIInputViewController {
+  private lazy var typist = Typist { [unowned self] in textDocumentProxy }
+  private lazy var dictation = Dictation(
+    hasOpenAccess: { [unowned self] in hasFullAccess },
+    write: { [unowned self] in typist.write($0) }
+  )
+  private var height: NSLayoutConstraint?
+  private var host: UIHostingController<KeyboardView>?
+
+  override func loadView() {
+    let keys = ClickingInputView(frame: .zero, inputViewStyle: .keyboard)
+    keys.allowsSelfSizing = true
+    inputView = keys
+  }
+
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    hasDictationKey = true
+    let host = UIHostingController(rootView: content(showsGlobe: false))
+    host.view.backgroundColor = .clear
+    host.safeAreaRegions = []
+    host.view.translatesAutoresizingMaskIntoConstraints = false
+    addChild(host)
+    view.addSubview(host.view)
+    let height = view.heightAnchor.constraint(equalToConstant: KeyStyle.bar + KeyStyle.height(width: 402, isShort: false))
+    height.priority = .init(999)
+    NSLayoutConstraint.activate([
+      host.view.topAnchor.constraint(equalTo: view.topAnchor),
+      host.view.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+      host.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+      host.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+      height,
+    ])
+    host.didMove(toParent: self)
+    requestSupplementaryLexicon { [weak self] lexicon in
+      DispatchQueue.main.async { self?.typist.words.learn(lexicon) }
+    }
+    self.host = host
+    self.height = height
+  }
+
+  override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+    if hasFullAccess { DictationStore.hasOpenAccess = true }
+    host?.rootView = content(showsGlobe: needsInputModeSwitchKey)
+    typist.refresh(style: traitCollection.userInterfaceStyle)
+  }
+
+  override func viewWillLayoutSubviews() {
+    super.viewWillLayoutSubviews()
+    let isShort = traitCollection.verticalSizeClass == .compact
+    let next = KeyStyle.bar + KeyStyle.height(width: view.bounds.width, isShort: isShort)
+    if height?.constant != next { height?.constant = next }
+  }
+
+  override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+    dictation.leave()
+  }
+
+  override func textDidChange(_ textInput: (any UITextInput)?) {
+    super.textDidChange(textInput)
+    typist.refresh(style: traitCollection.userInterfaceStyle)
+  }
+
+  override func traitCollectionDidChange(_ previous: UITraitCollection?) {
+    super.traitCollectionDidChange(previous)
+    typist.refresh(style: traitCollection.userInterfaceStyle)
+  }
+
+  private func content(showsGlobe: Bool) -> KeyboardView {
+    KeyboardView(dictation: dictation, typist: typist, showsGlobe: showsGlobe) { [weak self] view, event in
+      self?.handleInputModeList(from: view, with: event)
+    }
+  }
+}
