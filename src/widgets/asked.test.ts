@@ -3,6 +3,7 @@ import { toBase64Url, utf8 } from "@/bytes/bytes";
 import { askHive, readAsked } from "./asked";
 
 const page = (url: string) => `page/${toBase64Url(utf8(url))}`;
+const meeting = (title: string, url: string) => `record/start/${toBase64Url(utf8(JSON.stringify({ title, url })))}`;
 
 describe("what a widget asks the app to open", () => {
   it.each([
@@ -14,6 +15,12 @@ describe("what a widget asks the app to open", () => {
     ["ask/dictate", { kind: "ask", dictate: true }],
     ["record/start", { kind: "record", start: true }],
     ["record/open", { kind: "record", start: false }],
+    [
+      meeting("Planejamento", "https://zumzum.northwind.example/agenda/abc_20270104T120000Z"),
+      { kind: "record", start: true, meeting: { title: "Planejamento", eventId: "abc_20270104T120000Z" } },
+    ],
+    [meeting("Planejamento", "https://example.com/agenda/abc"), { kind: "record", start: true, meeting: { title: "Planejamento" } }],
+    ["record/start/broken", { kind: "record", start: true }],
     ["hive/home", { kind: "hive", page: null }],
     ["hive/new", { kind: "hive", page: { new: "1" } }],
     ["hive/voice", { kind: "hive", page: { new: "voice" } }],

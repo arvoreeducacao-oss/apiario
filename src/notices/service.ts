@@ -17,6 +17,8 @@ export type Device = {
   callToken?: string;
   takesCalls?: boolean;
   readsNotices?: boolean;
+  cardToken?: string;
+  cardKey?: string;
 };
 
 export class ServiceRefusal extends Error {

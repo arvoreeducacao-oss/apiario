@@ -6,6 +6,7 @@ import { loadPerson } from "@/account/account";
 import { SignedOut } from "@/account/zumzum";
 import { isTool } from "@/tools/tools";
 
+import { toolCards } from "../../modules/hive-replies/tool-cards";
 import { recorder, type RecorderStatus } from "../../modules/meeting-recorder";
 import {
   assertSender,
@@ -20,6 +21,8 @@ import type { OwnerKey } from "./seal";
 import { request, transcribe } from "./site";
 
 export type StoredRecording = Recording & { refused: string | null };
+
+export type RecordedMeeting = Pick<Recording, "title" | "eventId">;
 
 export type StartOutcome =
   | "started"
@@ -215,7 +218,10 @@ async function ownerNow(): Promise<OwnerOutcome | "signed-out" | "offline"> {
   }
 }
 
-export async function startRecording(confirmed?: OwnerKey): Promise<StartOutcome> {
+export async function startRecording(
+  meeting: RecordedMeeting = {},
+  confirmed?: OwnerKey,
+): Promise<StartOutcome> {
   if (!recorder.isSupported()) {
     return "unsupported";
   }
@@ -235,10 +241,10 @@ export async function startRecording(confirmed?: OwnerKey): Promise<StartOutcome
   if (outcome.kind !== "ready") {
     return outcome.kind === "no-key" ? "no-key" : "failed";
   }
-  return begin(outcome.owner);
+  return begin(outcome.owner, meeting);
 }
 
-async function begin(owner: OwnerKey): Promise<StartOutcome> {
+async function begin(owner: OwnerKey, meeting: RecordedMeeting): Promise<StartOutcome> {
   const id = Crypto.randomUUID();
   const first = new Promise<RecorderStatus>((resolve) => {
     const subscription = recorder.onChange((status) => {
@@ -258,8 +264,9 @@ async function begin(owner: OwnerKey): Promise<StartOutcome> {
     await recorder.remove(id);
     return "failed";
   }
+  toolCards?.end("zumzum").catch(() => undefined);
   const { startedAt, mime } = status;
-  recordings.set(id, { ...newRecording({ id, startedAt, mime }, owner), refused: null });
+  recordings.set(id, { ...newRecording({ id, startedAt, mime, ...meeting }, owner), refused: null });
   show({ status, delivered: null });
   await persist();
   sync();

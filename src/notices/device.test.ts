@@ -3,6 +3,7 @@ import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 
 import { hiveCalls } from "../../modules/hive-replies/calls";
+import { toolCards } from "../../modules/hive-replies/tool-cards";
 import { isNewToken, linkDevice, unlinkDevice } from "./device";
 import { forgetDevice, saveDevice } from "./service";
 
@@ -32,6 +33,10 @@ jest.mock("../../modules/hive-replies/calls", () => ({
 }));
 
 jest.mock("../../modules/hive-replies/tool-calls", () => ({ toolCalls: {} }));
+
+jest.mock("../../modules/hive-replies/tool-cards", () => ({
+  toolCards: { phone: jest.fn(async () => null), leave: jest.fn(async () => undefined) },
+}));
 
 jest.mock("./service", () => ({
   saveDevice: jest.fn(async () => ({ polen: true })),
@@ -66,6 +71,23 @@ describe("this phone in the notices service", () => {
     nextToken("first");
     await linkDevice();
     expect(saveDevice).toHaveBeenLastCalledWith(expect.objectContaining({ callToken: "rings", takesCalls: true }));
+  });
+
+  it("says how to put a card on the lock screen when the phone can show one", async () => {
+    nextToken("first");
+    await linkDevice();
+    expect(jest.mocked(saveDevice).mock.calls[0]?.[0]).not.toHaveProperty("cardToken");
+    if (!toolCards) {
+      throw new Error("the cards are missing");
+    }
+    jest.mocked(toolCards.phone).mockResolvedValueOnce({ token: "starts", key: "opens" });
+    nextToken("first");
+    await linkDevice();
+    expect(saveDevice).toHaveBeenLastCalledWith(
+      expect.objectContaining({ cardToken: "starts", cardKey: "opens" }),
+    );
+    await unlinkDevice();
+    expect(toolCards.leave).toHaveBeenCalled();
   });
 
   it("rings an Android phone by the token of the notices", async () => {

@@ -14,6 +14,7 @@ struct Widgets: WidgetBundle {
     HiveLive()
     RecordingLive()
     RoomLive()
+    ToolCardLive()
     if #available(iOS 18.0, *) {
       NewChatControl()
     }

@@ -13,6 +13,7 @@ import { PulsingCell } from "./PulsingCell";
 import { askDiscard, startAsPerson } from "./questions";
 import {
   pauseRecording,
+  type RecordedMeeting,
   resumeRecording,
   retryRecording,
   type RecordingsView,
@@ -42,6 +43,7 @@ type RecordPanelProps = {
   ref?: Ref<PanelHandle>;
   recordings: RecordingsView;
   startNow: boolean;
+  meeting?: RecordedMeeting;
   onOpenMeeting: (path: string) => void;
   onClosed: () => void;
 };
@@ -50,6 +52,7 @@ export function RecordPanel({
   ref,
   recordings,
   startNow,
+  meeting: asked,
   onOpenMeeting,
   onClosed,
 }: RecordPanelProps) {
@@ -57,6 +60,7 @@ export function RecordPanel({
   const account = useAccount();
   const [busy, setBusy] = useState(startNow && !isRecording(recordings));
   const [problem, setProblem] = useState<Problem | null>(null);
+  const [meeting, setMeeting] = useState(asked);
   const { status, waiting, offline, delivered } = recordings;
   const active = isRecording(recordings);
   const paused = status?.state === "paused";
@@ -65,11 +69,12 @@ export function RecordPanel({
   const sending = waiting.filter(({ refused: reason, closed }) => reason === null && closed);
 
   const start = () =>
-    startAsPerson(account.signIn)
+    startAsPerson(account.signIn, meeting)
       .catch(() => "failed" as const)
       .then((result) => {
         setBusy(false);
         if (result === "started") {
+          setMeeting(undefined);
           vibrateHold();
         } else if (result !== "canceled") {
           setProblem(PROBLEMS[result]);

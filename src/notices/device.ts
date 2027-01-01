@@ -9,6 +9,7 @@ import { TOOLS, TOOL_ORDER } from "@/tools/tools";
 import { hiveReplies } from "../../modules/hive-replies";
 import { hiveCalls } from "../../modules/hive-replies/calls";
 import { toolCalls } from "../../modules/hive-replies/tool-calls";
+import { toolCards } from "../../modules/hive-replies/tool-cards";
 import type { NoticeChoices } from "./notice";
 import { forgetDevice, saveDevice } from "./service";
 
@@ -50,6 +51,7 @@ export function linkDevice(): Promise<NoticeChoices> {
     current = pushToken;
     const previousToken = await linkedToken();
     const callToken = await hiveCalls?.token().catch(() => null);
+    const cards = await toolCards?.phone().catch(() => null);
     const choices = await saveDevice({
       pushToken,
       platform: Platform.OS === "ios" ? "ios" : "android",
@@ -58,6 +60,7 @@ export function linkDevice(): Promise<NoticeChoices> {
       ...(previousToken && previousToken !== pushToken ? { previousToken } : {}),
       ...(callToken ? { callToken } : {}),
       takesCalls: toolCalls !== null && (Platform.OS === "android" || Boolean(callToken)),
+      ...(cards ? { cardToken: cards.token, cardKey: cards.key } : {}),
     });
     await SecureStore.setItemAsync(PUSH_TOKEN, pushToken);
     return choices;
@@ -70,6 +73,7 @@ export function unlinkDevice(): Promise<void> {
     await Promise.allSettled([
       ...(pushToken ? [forgetDevice(pushToken)] : []),
       Notifications.unregisterForNotificationsAsync(),
+      toolCards?.leave(),
     ]);
     current = null;
     await SecureStore.deleteItemAsync(PUSH_TOKEN);
