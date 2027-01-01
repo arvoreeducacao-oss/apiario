@@ -86,6 +86,9 @@ final class ShareModel: ObservableObject {
   }
 
   func cancel() {
+    guard !left else {
+      return
+    }
     switch step {
     case .leaving where draft != nil:
       return

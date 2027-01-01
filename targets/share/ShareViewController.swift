@@ -15,7 +15,7 @@ final class ShareViewController: UIViewController {
   override func viewDidLoad() {
     super.viewDidLoad()
     overrideUserInterfaceStyle = .dark
-    view.backgroundColor = .clear
+    view.backgroundColor = UIColor(Look.card)
 
     let sheet = UIHostingController(rootView: ShareSheet(model: model))
     sheet.view.backgroundColor = .clear
@@ -39,6 +39,11 @@ final class ShareViewController: UIViewController {
     started = true
     UIAccessibility.post(notification: .screenChanged, argument: nil)
     Task { await model.start() }
+  }
+
+  override func viewDidDisappear(_ animated: Bool) {
+    super.viewDidDisappear(animated)
+    model.cancel()
   }
 
   private func openApp() async -> Bool {

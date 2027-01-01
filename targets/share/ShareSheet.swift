@@ -1,51 +1,14 @@
 import SwiftUI
 
 struct ShareSheet: View {
-  private static let roomAbove: CGFloat = 56
-  private static let leavesAfter: CGFloat = 140
-
   @ObservedObject var model: ShareModel
 
   @State private var asked = ""
-  @State private var listHeight: CGFloat = 0
-  @State private var dockHeight: CGFloat = 0
-  @State private var pull: CGFloat = 0
   @FocusState private var searching: Bool
   @Environment(\.accessibilityReduceMotion) private var still
 
   var body: some View {
-    GeometryReader { space in
-      let rounded = space.safeAreaInsets.bottom > 0
-      VStack(spacing: 0) {
-        Color.black.opacity(0.001)
-          .frame(minHeight: searching ? Look.inset : Self.roomAbove)
-          .onTapGesture(perform: model.cancel)
-          .accessibilityHidden(true)
-        card(rounded: rounded && !searching)
-          .layoutPriority(1)
-          .offset(y: pull)
-      }
-      .padding([.horizontal, .bottom], Look.inset)
-      .ignoresSafeArea(.container, edges: .bottom)
-    }
-    .foregroundStyle(Look.ink)
-    .tint(Look.honey)
-    .animation(motion, value: searching)
-    .animation(motion, value: model.step)
-    .accessibilityAction(.escape, model.cancel)
-  }
-
-  private var motion: Animation? { still ? nil : .spring(response: 0.36, dampingFraction: 0.9) }
-
-  private func card(rounded: Bool) -> some View {
-    let shape = UnevenRoundedRectangle(
-      topLeadingRadius: 38,
-      bottomLeadingRadius: rounded ? 47 : 38,
-      bottomTrailingRadius: rounded ? 47 : 38,
-      topTrailingRadius: 38,
-      style: .continuous
-    )
-    return VStack(spacing: 0) {
+    VStack(spacing: 0) {
       top
       if showsTalks {
         if model.suggested == nil {
@@ -55,16 +18,20 @@ struct ShareSheet: View {
             .disabled(model.step != .choosing)
         }
         list
-      } else if showsDock {
-        dock.padding(.bottom, 16)
+      } else if !isStuck {
+        starts
       }
     }
-    .frame(maxWidth: .infinity)
-    .background(Look.card)
-    .clipShape(shape)
-    .overlay(shape.strokeBorder(Look.edge, lineWidth: 1).allowsHitTesting(false))
-    .background(shape.fill(Look.card).shadow(color: .black.opacity(0.45), radius: 30, y: 20))
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .background(Look.card.ignoresSafeArea())
+    .foregroundStyle(Look.ink)
+    .tint(Look.honey)
+    .animation(motion, value: searching)
+    .animation(motion, value: model.step)
+    .accessibilityAction(.escape, model.cancel)
   }
+
+  private var motion: Animation? { still ? nil : .spring(response: 0.36, dampingFraction: 0.9) }
 
   private var top: some View {
     VStack(spacing: 0) {
@@ -80,17 +47,6 @@ struct ShareSheet: View {
           .padding(.bottom, 16)
       }
     }
-    .contentShape(Rectangle())
-    .gesture(
-      DragGesture(minimumDistance: 6, coordinateSpace: .global)
-        .onChanged { pull = max(0, $0.translation.height) }
-        .onEnded { drag in
-          if drag.predictedEndTranslation.height > Self.leavesAfter {
-            model.cancel()
-          }
-          withAnimation(motion) { pull = 0 }
-        }
-    )
   }
 
   private var list: some View {
@@ -110,18 +66,28 @@ struct ShareSheet: View {
             .frame(maxWidth: .infinity, minHeight: 66)
         }
       }
-      .padding(.bottom, showsDock ? dockHeight + 24 : 16)
-      .onGeometryChange(for: CGFloat.self, of: \.size.height) { listHeight = $0 }
+      .padding(.bottom, 16)
     }
     .scrollDismissesKeyboard(.interactively)
-    .frame(maxHeight: searching ? .infinity : listHeight)
-    .overlay(alignment: .bottom) {
+    .safeAreaInset(edge: .bottom, spacing: 0) {
       if showsDock {
-        dock
-          .onGeometryChange(for: CGFloat.self, of: \.size.height) { dockHeight = $0 }
-          .padding(.bottom, 16)
-          .background(alignment: .bottom) { fade }
+        Dock(destinations: model.destinations, step: model.step) { model.send(to: .new($0)) }
+          .padding(.horizontal, Look.inset)
+          .background { fade }
           .transition(.opacity)
+      }
+    }
+  }
+
+  private var starts: some View {
+    ScrollView {
+      VStack(spacing: 0) {
+        ForEach(model.destinations) { destination in
+          StartRow(destination: destination, leaving: model.step == .leaving(.new(destination))) {
+            model.send(to: .new(destination))
+          }
+          .opacity(dims(.new(destination)) ? 0.35 : 1)
+        }
       }
     }
   }
@@ -133,12 +99,8 @@ struct ShareSheet: View {
       endPoint: .bottom
     )
     .padding(.top, -34)
+    .ignoresSafeArea()
     .allowsHitTesting(false)
-  }
-
-  private var dock: some View {
-    Dock(destinations: model.destinations, step: model.step) { model.send(to: .new($0)) }
-      .padding(.horizontal, Look.inset)
   }
 
   private var showsTalks: Bool {
@@ -256,6 +218,35 @@ private struct TalkRow: View {
       }
     }
     return title
+  }
+}
+
+private struct StartRow: View {
+  let destination: Destination
+  let leaving: Bool
+  let choose: () -> Void
+
+  var body: some View {
+    Button(action: choose) {
+      HStack(spacing: 14) {
+        ToolMark(tool: destination.rawValue)
+        VStack(alignment: .leading, spacing: 1) {
+          Text(destination.name).font(.figtree(.semibold, 16))
+          Text(destination.begins).font(.figtree(.regular, 14)).foregroundStyle(Look.quiet)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        if leaving {
+          ProgressView().tint(Look.ink)
+        }
+      }
+      .padding(.leading, 16)
+      .padding(.trailing, 20)
+      .padding(.vertical, 10)
+      .frame(minHeight: 66)
+    }
+    .buttonStyle(Pressed())
+    .accessibilityElement(children: .combine)
+    .accessibilityAddTraits(.isButton)
   }
 }
 
