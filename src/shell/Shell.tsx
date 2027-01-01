@@ -47,7 +47,7 @@ import { RecordPanel } from "@/recorder/RecordPanel";
 import { canRecord, type RecordedMeeting } from "@/recorder/recordings";
 import { isRecording, useRecordings } from "@/recorder/useRecordings";
 import type { ChangePreferences, Preferences } from "@/settings/preferences";
-import { onShared, type Shared, shareAddress } from "@/share/shared";
+import { onShared, type Shared, shareAddress, talkAddress } from "@/share/shared";
 import { isLight, parseCssColor, toHex } from "@/theme/luminance";
 import { colors } from "@/theme/theme";
 import { isTool, TOOLS, type ToolId } from "@/tools/tools";
@@ -432,6 +432,9 @@ export function Shell({
         return;
       case "tool":
         openPage(asked.tool, null);
+        return;
+      case "talk":
+        openPage(asked.tool, talkAddress(asked.tool, asked.talk, hiveAddress));
         return;
       case "notice": {
         const notice = readWaiting(homeWidgets?.notices() ?? []).find(({ id }) => id === asked.id);

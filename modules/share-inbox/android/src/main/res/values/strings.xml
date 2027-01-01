@@ -1,11 +1,39 @@
 <resources>
-  <string name="share_to_polen">Pólen</string>
-  <string name="share_to_hive">Hive</string>
-  <string name="share_to_zumzum">ZumZum</string>
-  <string name="share_to_revoada">Revoada</string>
-  <string name="share_to_propolis">Própolis</string>
-  <string name="share_preparing">Preparando o que você compartilhou…</string>
+  <string name="share_begins_polen">conversa nova</string>
+  <string name="share_begins_hive">chat novo</string>
+  <string name="share_begins_zumzum">nota nova</string>
+  <string name="share_begins_revoada">outra conversa</string>
+  <string name="share_begins_propolis">pedido novo</string>
+  <string name="share_works">trabalhando</string>
+  <string name="share_goes">em andamento</string>
+  <string name="share_waits">espera você</string>
+  <string name="share_now">agora</string>
+  <string name="share_yesterday">ontem</string>
+  <string name="share_close">Fechar</string>
+  <string name="share_search">Buscar conversa ou pedido</string>
+  <string name="share_search_clear">Limpar a busca</string>
+  <string name="share_search_none">Nada com esse nome.</string>
+  <string name="share_send">Compartilhar</string>
+  <string name="share_send_text">Mandar texto</string>
+  <string name="share_send_link">Mandar link</string>
+  <plurals name="share_send_sound">
+    <item quantity="one">Mandar áudio</item>
+    <item quantity="other">Mandar %d áudios</item>
+  </plurals>
+  <plurals name="share_send_photo">
+    <item quantity="one">Mandar foto</item>
+    <item quantity="other">Mandar %d fotos</item>
+  </plurals>
+  <plurals name="share_send_video">
+    <item quantity="one">Mandar vídeo</item>
+    <item quantity="other">Mandar %d vídeos</item>
+  </plurals>
+  <plurals name="share_send_file">
+    <item quantity="one">Mandar arquivo</item>
+    <item quantity="other">Mandar %d arquivos</item>
+  </plurals>
   <string name="share_nothing">Não deu para ler o que você compartilhou. Tente de novo.</string>
+  <string name="share_nobody">Nenhuma ferramenta do Apiário recebe isso ainda.</string>
   <string name="share_unread">Não deu para ler: %1$s.</string>
   <string name="share_too_large">É grande demais e ficou de fora: %1$s.</string>
   <string name="share_too_many">Vão até 10 arquivos por vez. Os outros ficaram de fora.</string>

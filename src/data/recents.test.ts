@@ -149,8 +149,23 @@ describe("stored pages", () => {
       pageToRemember(tool, { title: "Áudio compartilhado", heading: "", url }, 0);
     expect(open("zumzum", "https://zumzum.northwind.example/share")).toBeNull();
     expect(open("revoada", "https://revoada.northwind.example/#share=1f0c")).toBeNull();
+    expect(open("revoada", "https://revoada.northwind.example/#share=1f0c&to=general")).toBeNull();
     expect(open("zumzum", "https://zumzum.northwind.example/meetings/7")).not.toBeNull();
     expect(open("wiki", "https://wiki.northwind.example/share")).not.toBeNull();
+  });
+
+  it("remembers a conversation that received something as the conversation alone", () => {
+    const open = (tool: RecentPage["tool"], url: string) =>
+      pageToRemember(tool, { title: "Estande", heading: "", url }, 0)?.url;
+    expect(open("polen", "https://polen.northwind.example/c/7?compose=share")).toBe(
+      "https://polen.northwind.example/c/7",
+    );
+    expect(open("propolis", "https://propolis.northwind.example/r/REQ-4?share=1&tab=notes")).toBe(
+      "https://propolis.northwind.example/r/REQ-4?tab=notes",
+    );
+    expect(open("polen", "https://polen.northwind.example/c/7?compose=voice")).toBe(
+      "https://polen.northwind.example/c/7?compose=voice",
+    );
   });
 
   it("keeps the chat of the Hive and never its pairing code", () => {

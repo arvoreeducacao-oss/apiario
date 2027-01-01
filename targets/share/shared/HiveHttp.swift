@@ -1,0 +1,1 @@
+../../notices/shared/HiveHttp.swift

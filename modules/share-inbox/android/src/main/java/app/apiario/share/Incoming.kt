@@ -9,21 +9,34 @@ import android.webkit.MimeTypeMap
 import androidx.core.content.IntentCompat
 import java.io.File
 
+internal data class Draft(
+  val folder: File,
+  val text: String,
+  val files: List<SharedFile>,
+  val tooLarge: List<String>,
+  val unread: List<String>,
+  val tooMany: Boolean,
+) {
+  val isEmpty: Boolean get() = text.isEmpty() && files.isEmpty()
+}
+
 internal class Incoming(
-  private val tool: String,
   private val text: String,
   private val files: List<Uri>,
   private val type: String,
 ) {
-  data class Outcome(val kept: Boolean, val tooLarge: List<String>, val unread: List<String>, val tooMany: Boolean)
-
   private sealed interface Taken {
     data class Kept(val file: SharedFile) : Taken
     data class TooLarge(val name: String) : Taken
     data class Unread(val name: String) : Taken
   }
 
-  fun keep(context: Context): Outcome {
+  val count: Int get() = minOf(files.size, MOST_FILES)
+
+  fun guess(context: Context): SharedKind =
+    SharedKind.of(files.map { runCatching { mimeOf(context.contentResolver, it) }.getOrDefault(type) })
+
+  fun take(context: Context): Draft {
     val folder = SharedInbox.newFolder(context)
     val kept = mutableListOf<SharedFile>()
     val tooLarge = mutableListOf<String>()
@@ -35,9 +48,7 @@ internal class Incoming(
         is Taken.Unread -> unread += taken.name
       }
     }
-    val useful = text.isNotEmpty() || kept.isNotEmpty()
-    if (useful) SharedInbox.keep(context, folder, tool, text, kept) else folder.deleteRecursively()
-    return Outcome(useful, tooLarge, unread, files.size > MOST_FILES)
+    return Draft(folder, text, kept, tooLarge, unread, files.size > MOST_FILES)
   }
 
   private fun take(resolver: ContentResolver, uri: Uri, target: File): Taken {
@@ -103,7 +114,6 @@ internal class Incoming(
     private const val LARGEST_FILE = 30L * 1024 * 1024
     private const val LARGEST_PHOTO = 100L * 1024 * 1024
     private const val LARGEST_RECORDING = 96L * 1024 * 1024
-    private const val ALIAS = "ShareTo"
 
     fun of(context: Context, intent: Intent?): Incoming? {
       val type = intent?.type ?: return null
@@ -114,7 +124,6 @@ internal class Incoming(
         else -> return null
       }
       return Incoming(
-        intent.component?.className?.substringAfterLast(ALIAS, "")?.lowercase().orEmpty(),
         intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim().orEmpty(),
         files.filter { it.scheme == ContentResolver.SCHEME_CONTENT && !isOurs(context, it) },
         type,

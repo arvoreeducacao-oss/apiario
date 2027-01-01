@@ -24,12 +24,19 @@ export function formEntry(tool: ToolId, url: string, token: string): Entry | nul
     [door.returnField]: `${page.pathname}${page.search}`,
   });
   return {
-    uri: `${page.origin}${door.path}`,
+    uri: `${page.origin}${door.path}${page.hash}`,
     method: "POST",
     body: fields.toString(),
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
   };
 }
+
+export function hashAfter({ method, uri }: Entry): string {
+  return method === "POST" ? new URL(uri).hash : "";
+}
+
+export const putHashScript = (hash: string) =>
+  `(function put(left){if(!location.hash){location.hash=${JSON.stringify(hash)}}else if(left){setTimeout(put,100,left-1)}})(50);true;`;
 
 export function isDoorClosed({ method }: Entry, status: number): boolean {
   return method === "POST" && (status === 404 || status === 503);

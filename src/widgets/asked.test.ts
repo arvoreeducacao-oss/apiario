@@ -3,12 +3,14 @@ import { toBase64Url, utf8 } from "@/bytes/bytes";
 import { askHive, readAsked } from "./asked";
 
 const page = (url: string) => `page/${toBase64Url(utf8(url))}`;
+const talk = (tool: string, id: string) => `talk/${tool}/${toBase64Url(utf8(id))}`;
 const meeting = (title: string, url: string) => `record/start/${toBase64Url(utf8(JSON.stringify({ title, url })))}`;
 
 describe("what a widget asks the app to open", () => {
   it.each([
     ["home", { kind: "home" }],
     ["tool/favo", { kind: "tool", tool: "favo" }],
+    [talk("polen", "a/b"), { kind: "talk", tool: "polen", talk: "a/b" }],
     ["notice/abc-1", { kind: "notice", id: "abc-1" }],
     ["notice/polen/task/9", { kind: "notice", id: "polen/task/9" }],
     ["ask/type", { kind: "ask", dictate: false }],
@@ -33,7 +35,7 @@ describe("what a widget asks the app to open", () => {
     expect(readAsked(text)).toEqual(asked);
   });
 
-  it.each([null, "", "tool/other", "notice/", "configure/x", "hive/open/a b", "hive/", "anything", "page/", "page/a b", page("http://meet.google.com"), page("javascript:alert(1)"), page("https://a:b@meet.google.com")])("ignores %s", (text) => {
+  it.each([null, "", "tool/other", "talk/polen", "talk/polen/", "talk/other/YQ", "notice/", "configure/x", "hive/open/a b", "hive/", "anything", "page/", "page/a b", page("http://meet.google.com"), page("javascript:alert(1)"), page("https://a:b@meet.google.com")])("ignores %s", (text) => {
     expect(readAsked(text)).toBeNull();
   });
 

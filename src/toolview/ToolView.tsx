@@ -10,7 +10,14 @@ import { Linking, Platform, StyleSheet, View } from "react-native";
 import type { SharedValue } from "react-native-reanimated";
 
 import { useAccount } from "@/account/AccountProvider";
-import { type Entry, isDoorClosed, isLoginPage, needsAccount } from "@/account/entry";
+import {
+  type Entry,
+  hashAfter,
+  isDoorClosed,
+  isLoginPage,
+  needsAccount,
+  putHashScript,
+} from "@/account/entry";
 import { company } from "@/company/company";
 import {
   ASK_HIVE_CODE_SCRIPT,
@@ -19,6 +26,7 @@ import {
   takeHiveKey,
 } from "@/notices/hiveKey";
 import { giveShared, shareEventOf } from "@/share/shared";
+import { keepTalks, readTalks } from "@/share/talks";
 import { isLight } from "@/theme/luminance";
 import { colors } from "@/theme/theme";
 import { ToolIcon } from "@/tools/ToolIcon";
@@ -130,6 +138,7 @@ export function ToolView({
   const lastEntry = useRef(-ENTRY_PAUSE_MS);
   const fallback = useRef<ReturnType<typeof setTimeout>>(undefined);
   const askedHiveKey = useRef(false);
+  const hashToPut = useRef("");
   const [outside, setOutside] = useState(ready && !entered && needsAccount(tool));
   const [status, setStatus] = useState<Status>("web");
   const [entry, setEntry] = useState<{ url: string; source: Entry } | null>(null);
@@ -189,6 +198,9 @@ export function ToolView({
 
   const settle = useCallback(
     (next: Status) => {
+      if (next === "sign-in" || next === "refused") {
+        keepTalks(tool, []);
+      }
       setStatus(next);
       onBackground(tool, colors.bar);
       onReady(tool);
@@ -203,6 +215,7 @@ export function ToolView({
         return;
       }
       lastEntry.current = Date.now();
+      hashToPut.current = hashAfter(source);
       setEntry({ url: current, source });
       setAttempt((count) => count + 1);
       setOutside(false);
@@ -316,6 +329,10 @@ export function ToolView({
     }
     onPage(tool, page);
     if (page.painted) {
+      if (hashToPut.current) {
+        web.current?.injectJavaScript(putHashScript(hashToPut.current));
+        hashToPut.current = "";
+      }
       onReady(tool);
     }
   };
@@ -338,6 +355,15 @@ export function ToolView({
       return false;
     }
     void giveShared(tool, event, (script) => web.current?.injectJavaScript(script));
+    return true;
+  };
+
+  const handleTalks = (data: string, from: string): boolean => {
+    const talks = readTalks(data);
+    if (!talks || !isSameHost(from, source.uri)) {
+      return false;
+    }
+    keepTalks(tool, talks);
     return true;
   };
 
@@ -443,7 +469,11 @@ export function ToolView({
                     setWhole(edges.whole);
                   } else if (isPageHold(data)) {
                     onPageHold();
-                  } else if (handleBar(data, from) || handleShare(data, from)) {
+                  } else if (
+                    handleBar(data, from) ||
+                    handleShare(data, from) ||
+                    handleTalks(data, from)
+                  ) {
                     return;
                   } else if (tool === "hive") {
                     handleHive(data, new URL(source.uri).host);

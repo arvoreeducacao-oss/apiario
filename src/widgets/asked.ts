@@ -11,6 +11,7 @@ export type AskedMeeting = { title: string; eventId?: string };
 export type Asked =
   | { kind: "home" }
   | { kind: "tool"; tool: ToolId }
+  | { kind: "talk"; tool: ToolId; talk: string }
   | { kind: "notice"; id: string }
   | { kind: "ask"; dictate: boolean }
   | { kind: "record"; start: boolean; meeting?: AskedMeeting }
@@ -32,6 +33,8 @@ export function readAsked(text: string | null | undefined): Asked | null {
       return { kind: "home" };
     case "tool":
       return isTool(detail) ? { kind: "tool", tool: detail } : null;
+    case "talk":
+      return readTalk(detail);
     case "notice":
       return detail ? { kind: "notice", id: detail } : null;
     case "ask":
@@ -51,6 +54,13 @@ export function readAsked(text: string | null | undefined): Asked | null {
     default:
       return null;
   }
+}
+
+function readTalk(detail: string): Asked | null {
+  const slash = detail.indexOf("/");
+  const tool = detail.slice(0, slash);
+  const talk = fromBase64Url(detail.slice(slash + 1));
+  return slash > 0 && isTool(tool) && talk?.length ? { kind: "talk", tool, talk: fromUtf8(talk) } : null;
 }
 
 function readRecord(detail: string): Asked {
