@@ -43,7 +43,7 @@ import { SearchPanel } from "@/panels/SearchPanel";
 import { SettingsPanel } from "@/panels/SettingsPanel";
 import { RecordChip } from "@/recorder/RecordChip";
 import { RecordPanel } from "@/recorder/RecordPanel";
-import { canRecord } from "@/recorder/recordings";
+import { canRecord, type RecordedMeeting } from "@/recorder/recordings";
 import { isRecording, useRecordings } from "@/recorder/useRecordings";
 import type { ChangePreferences, Preferences } from "@/settings/preferences";
 import { onShared, SHARE_ADDRESS } from "@/share/shared";
@@ -155,6 +155,7 @@ export function Shell({
   const [widgets, setWidgets] = useState<{ target: number | null } | null>(null);
   const [recordOpen, setRecordOpen] = useState(false);
   const [recordNow, setRecordNow] = useState(false);
+  const [recordMeeting, setRecordMeeting] = useState<RecordedMeeting>();
   const [pageRecords, setPageRecords] = useState(false);
   const [ready, setReady] = useState<Partial<Record<ToolId, boolean>>>({});
   const [pageColors, setPageColors] = useState(lastColors);
@@ -215,6 +216,7 @@ export function Shell({
 
   const openRecorder = useCallback(() => {
     setRecordNow(false);
+    setRecordMeeting(undefined);
     setRecordOpen(true);
   }, []);
 
@@ -430,6 +432,7 @@ export function Shell({
         }
         if (canRecord()) {
           setRecordNow(asked.start);
+          setRecordMeeting(asked.meeting);
           setRecordOpen(true);
         }
         return;
@@ -849,6 +852,7 @@ export function Shell({
             ref={recordHandle}
             recordings={recordings}
             startNow={recordNow}
+            meeting={recordMeeting}
             onOpenMeeting={(path) => {
               setRecordOpen(false);
               openPage("zumzum", `${TOOLS.zumzum.url}${path}`);

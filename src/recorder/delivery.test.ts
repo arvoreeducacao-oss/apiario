@@ -49,6 +49,7 @@ function setup(audio: Uint8Array) {
     box,
     audio,
     meetings: 0,
+    opened: [] as unknown[],
     parts: new Map<string, Uint8Array>(),
     ended: [] as string[],
     refuse: null as ((path: string) => Answer | null) | null,
@@ -63,6 +64,7 @@ function setup(audio: Uint8Array) {
     }
     if (path === "/api/meetings") {
       server.meetings += 1;
+      server.opened.push(body);
       return { status: 201, body: { id: `m${server.meetings}` } };
     }
     if (path.endsWith("/stop")) {
@@ -138,6 +140,17 @@ it("sends what is new while the meeting goes on, then closes it with the text", 
       { speaker: 2, text: "Oi.", startMs: 1000, endMs: 1200 },
     ],
   });
+});
+
+it("says which meeting of the calendar it is, and the name only inside the first sealed part", async () => {
+  const { server, tools, recording, received } = setup(random(1000));
+  const named = { ...recording, title: "Planejamento", eventId: "abc_20270104T120000Z" };
+  const first = await deliver({ ...named, recordedMs: 4000 }, tools);
+  server.audio = concat([server.audio, random(600)]);
+  await deliver({ ...first, closed: true }, tools);
+  expect(server.opened).toEqual([expect.objectContaining({ calendarEventId: "abc_20270104T120000Z" })]);
+  expect(JSON.stringify(server.opened)).not.toContain("Planejamento");
+  expect(received("m1").map(({ header }) => header.title)).toEqual(["Planejamento", undefined]);
 });
 
 it("sends whole milliseconds, because the iPhone clock brings decimals", async () => {

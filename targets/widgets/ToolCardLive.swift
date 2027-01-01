@@ -41,6 +41,11 @@ struct ToolCard {
     let url: String
   }
 
+  private struct Meeting: Encodable {
+    let title: String
+    let url: String
+  }
+
   private static let info = Data("tool-card-v1".utf8)
 
   let tool: Tool
@@ -71,6 +76,16 @@ struct ToolCard {
   }
 
   var records: Bool { tool == .zumzum }
+
+  var recorder: URL {
+    guard
+      let words,
+      let meeting = try? JSONEncoder().encode(Meeting(title: words.title, url: words.url))
+    else {
+      return Shared.door("record/start")
+    }
+    return Shared.door("record/start/\(HiveCrypto.encode(meeting))")
+  }
 
   private static func open(_ box: SealedKey) -> Words? {
     guard
@@ -114,7 +129,7 @@ private struct ToolCardView: View {
       .accessibilityLabel(card.said)
       Spacer(minLength: 0)
       if card.records {
-        ToolCardButton(label: "Gravar", glyph: "mic", tool: card.tool, door: Shared.door("record/start"))
+        ToolCardButton(label: "Gravar", glyph: "mic", tool: card.tool, door: card.recorder)
       } else {
         ToolCardButton(label: "Abrir", glyph: nil, tool: card.tool, door: card.page)
       }

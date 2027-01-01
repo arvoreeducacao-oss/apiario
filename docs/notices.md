@@ -36,7 +36,7 @@ A tool can say in a notice who wrote and what, and take the answer from the noti
 
 ## A notice that is a card
 
-On iOS 18 and later a notice with an hour can be a card with a button on the lock screen and in the Dynamic Island, in the place of the ordinary notice. Today it is the meeting that is about to start: ZumZum gives the name and the hours, and the button opens the app already recording.
+On iOS 18 and later a notice with an hour can be a card with a button on the lock screen and in the Dynamic Island, in the place of the ordinary notice. Today it is the meeting that is about to start: ZumZum gives the name and the hours, and the button opens the app already recording. That recording has the name of the meeting and its event of the calendar, so ZumZum knows who was invited.
 
 - `cardToken` is the token that lets Ferrão start a card with the app closed, and `cardKey` the public key that seals what is on it. `ToolCardFollower`, in `modules/hive-replies/ios`, gives both. A phone that sends none gets the ordinary notice.
 - The attributes are `{ id, tool }` and the state is `{ box }`. The box is X25519, HKDF-SHA256 with the info `tool-card-v1`, and AES-256-GCM. Inside there is `{ title, startsAt, endsAt, url }`, with the hours in seconds. Apple carries the plain words of the notice and never the name of the meeting.
