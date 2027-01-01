@@ -8,6 +8,8 @@ The app records, keeps, seals and sends the audio. The page of ZumZum may draw t
 
 - `PAGE_RECORDER_SCRIPT`, in `src/toolview/pageRecorder.ts`, gives the page `window.toolsAppRecorder`. The page hears `toolsapprecorderready` when it arrives.
 - The page calls `take()` to say it draws the recording. From then on the app does not open its panel over ZumZum, does not show the time over it, and leaves the record button to the page. A page that never calls it keeps the panel of the app.
+- The record button of a widget and of the card of a meeting starts the recording at once, and opens ZumZum at `?view=recording`, where the page draws it. The panel of the app shows only when the recording does not start, to say why, or when the page does not draw it.
+- Each recording the page hears about has `title`, the name of the meeting of the calendar it started from, or `null`.
 - `start()` answers with one word, such as `started`, `not-allowed`, `no-key`, `offline` or `canceled`. The page also asks to `pause`, `resume`, `stop`, `retry`, `discard` and `openSettings`.
 - `toolsapprecorder` tells the state at each change, and `toolsapprecorderlevel` tells the voice level ten times a second while the page is on the screen.
 - The sign-in, the check of a new key and the question before the audio is deleted are always of the app. The page never receives the key.

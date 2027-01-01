@@ -41,6 +41,7 @@ import { ArrangePanel } from "@/panels/ArrangePanel";
 import type { PanelHandle } from "@/panels/Panel";
 import { SearchPanel } from "@/panels/SearchPanel";
 import { SettingsPanel } from "@/panels/SettingsPanel";
+import { startAsPerson, type StartProblem } from "@/recorder/questions";
 import { RecordChip } from "@/recorder/RecordChip";
 import { RecordPanel } from "@/recorder/RecordPanel";
 import { canRecord, type RecordedMeeting } from "@/recorder/recordings";
@@ -52,6 +53,7 @@ import { colors } from "@/theme/theme";
 import { isTool, TOOLS, type ToolId } from "@/tools/tools";
 import { toolForHost } from "@/toolview/navigation";
 import type { PageColors } from "@/toolview/pageColors";
+import { recordingPage } from "@/toolview/pageRecorder";
 import type { PageReport } from "@/toolview/pageReporter";
 import { ToolView, type ToolViewHandle } from "@/toolview/ToolView";
 import { type Asked, askHive, askPolen, onAsked } from "@/widgets/asked";
@@ -137,7 +139,7 @@ export function Shell({
   const reducedMotion = useReducedMotion();
   const keyboard = useKeyboardHeight();
   const recordings = useRecordings();
-  const { person } = useAccount();
+  const { person, signIn } = useAccount();
 
   const [sessions, setSessions] = useState<Session[]>([]);
   const [front, setFront] = useState<ToolId | null>(null);
@@ -154,7 +156,7 @@ export function Shell({
   const [arranging, setArranging] = useState(false);
   const [widgets, setWidgets] = useState<{ target: number | null } | null>(null);
   const [recordOpen, setRecordOpen] = useState(false);
-  const [recordNow, setRecordNow] = useState(false);
+  const [recordProblem, setRecordProblem] = useState<StartProblem>();
   const [recordMeeting, setRecordMeeting] = useState<RecordedMeeting>();
   const [pageRecords, setPageRecords] = useState(false);
   const [ready, setReady] = useState<Partial<Record<ToolId, boolean>>>({});
@@ -215,7 +217,7 @@ export function Shell({
   const openWidgets = useCallback(() => setWidgets({ target: null }), []);
 
   const openRecorder = useCallback(() => {
-    setRecordNow(false);
+    setRecordProblem(undefined);
     setRecordMeeting(undefined);
     setRecordOpen(true);
   }, []);
@@ -328,10 +330,29 @@ export function Shell({
   const followRecording = () => {
     if (demo) {
       openDemoRecorder();
-    } else if (pageRecords && isRecording(recordings)) {
-      openPage("zumzum", null);
-    } else {
+    } else if (front === "zumzum" && !pageRecords) {
       openRecorder();
+    } else {
+      openPage("zumzum", isRecording(recordings) && !pageRecords ? recordingPage() : null);
+    }
+  };
+
+  const recordNow = async (meeting?: RecordedMeeting) => {
+    openPage("zumzum", recordingPage());
+    const result = await startAsPerson(signIn, meeting).catch(() => "failed" as const);
+    if (result === "started") {
+      vibrateHold();
+    } else if (result !== "canceled") {
+      setRecordProblem(result);
+      setRecordMeeting(meeting);
+      setRecordOpen(true);
+    }
+  };
+
+  const leaveRecorder = () => {
+    if (front !== "zumzum" || pageRecords) {
+      setRecordOpen(false);
+      openPage("zumzum", front === "zumzum" ? null : recordingPage());
     }
   };
 
@@ -431,9 +452,11 @@ export function Shell({
           return;
         }
         if (canRecord()) {
-          setRecordNow(asked.start);
-          setRecordMeeting(asked.meeting);
-          setRecordOpen(true);
+          if (asked.start && !isRecording(recordings)) {
+            void recordNow(asked.meeting);
+          } else {
+            followRecording();
+          }
         }
         return;
       case "notices":
@@ -854,8 +877,9 @@ export function Shell({
           <RecordPanel
             ref={recordHandle}
             recordings={recordings}
-            startNow={recordNow}
+            failed={recordProblem}
             meeting={recordMeeting}
+            onStarted={leaveRecorder}
             onOpenMeeting={(path) => {
               setRecordOpen(false);
               openPage("zumzum", `${TOOLS.zumzum.url}${path}`);

@@ -1,4 +1,4 @@
-import { type Ref, useEffect, useEffectEvent, useState } from "react";
+import { type Ref, useState } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -10,7 +10,7 @@ import { ActionRow, SettingGroup } from "@/settings/SettingRow";
 import { colors, fonts } from "@/theme/theme";
 
 import { PulsingCell } from "./PulsingCell";
-import { askDiscard, startAsPerson } from "./questions";
+import { askDiscard, startAsPerson, type StartProblem } from "./questions";
 import {
   pauseRecording,
   type RecordedMeeting,
@@ -35,15 +35,16 @@ const PROBLEMS = {
   offline: { text: "Sem conexão com o ZumZum. Confira a internet e tente de novo." },
   "signed-out": { text: "Entre com o Google da empresa para gravar no ZumZum." },
   failed: { text: "A gravação não começou. Tente de novo." },
-} as const satisfies Record<string, Problem>;
+} as const satisfies Record<StartProblem, Problem>;
 
 const RESTING = { recordedMs: 0, runningSince: null };
 
 type RecordPanelProps = {
   ref?: Ref<PanelHandle>;
   recordings: RecordingsView;
-  startNow: boolean;
+  failed?: StartProblem;
   meeting?: RecordedMeeting;
+  onStarted: () => void;
   onOpenMeeting: (path: string) => void;
   onClosed: () => void;
 };
@@ -51,15 +52,16 @@ type RecordPanelProps = {
 export function RecordPanel({
   ref,
   recordings,
-  startNow,
+  failed,
   meeting: asked,
+  onStarted,
   onOpenMeeting,
   onClosed,
 }: RecordPanelProps) {
   const insets = useSafeAreaInsets();
   const account = useAccount();
-  const [busy, setBusy] = useState(startNow && !isRecording(recordings));
-  const [problem, setProblem] = useState<Problem | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<Problem | null>(failed ? PROBLEMS[failed] : null);
   const [meeting, setMeeting] = useState(asked);
   const { status, waiting, offline, delivered } = recordings;
   const active = isRecording(recordings);
@@ -76,6 +78,7 @@ export function RecordPanel({
         if (result === "started") {
           setMeeting(undefined);
           vibrateHold();
+          onStarted();
         } else if (result !== "canceled") {
           setProblem(PROBLEMS[result]);
         }
@@ -86,14 +89,6 @@ export function RecordPanel({
     setProblem(null);
     void start();
   };
-
-  const startAtOnce = useEffectEvent(() => {
-    if (startNow && !active) {
-      void start();
-    }
-  });
-
-  useEffect(() => startAtOnce(), []);
 
   const line = (): string => {
     if (active) {

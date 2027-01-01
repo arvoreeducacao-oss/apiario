@@ -1,10 +1,12 @@
 import type { RecordingsView, StoredRecording } from "@/recorder/recordings";
+import { TOOLS } from "@/tools/tools";
 
 import type { RecorderStatus } from "../../modules/meeting-recorder";
 
 type PageRecording = {
   id: string;
   meetingId: string | null;
+  title: string | null;
   startedAt: number;
   recordedMs: number;
   closed: boolean;
@@ -25,6 +27,8 @@ export type RecorderRequest =
   | { do: "arrive" | "take" | "pause" | "resume" | "stop" | "settings" }
   | { do: "start"; ask: number }
   | { do: "retry" | "discard"; id: string };
+
+export const recordingPage = (): string => `${TOOLS.zumzum.url}/?view=recording`;
 
 const PLAIN = ["arrive", "take", "pause", "resume", "stop", "settings"] as const;
 const WITH_ID = ["retry", "discard"] as const;
@@ -125,6 +129,7 @@ export function readRecorderRequest(data: string): RecorderRequest | null {
 const forPage = ({
   id,
   meetingId,
+  title = null,
   startedAt,
   recordedMs,
   closed,
@@ -132,6 +137,7 @@ const forPage = ({
 }: StoredRecording): PageRecording => ({
   id,
   meetingId,
+  title,
   startedAt,
   recordedMs,
   closed,
@@ -145,6 +151,7 @@ function currentRecording(
   return {
     id,
     meetingId: kept?.meetingId ?? null,
+    title: kept?.title ?? null,
     startedAt,
     recordedMs,
     closed: false,

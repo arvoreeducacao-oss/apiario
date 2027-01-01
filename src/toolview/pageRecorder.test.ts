@@ -5,6 +5,7 @@ import {
   PAGE_RECORDER_SCRIPT,
   pageRecorderView,
   readRecorderRequest,
+  recordingPage,
   showingView,
   tellingLevel,
 } from "./pageRecorder";
@@ -172,6 +173,18 @@ it("separates the recording that runs from the ones that wait", () => {
     offline: true,
     waiting: [{ id: "two", refused: "status 413" }],
   });
+});
+
+it("tells the name of the meeting the recording started from", () => {
+  const named = { ...kept, title: "Weekly planning" };
+  const view = pageRecorderView({ status: live, waiting: [named], offline: false, delivered: null });
+  expect(view.current).toMatchObject({ id: "one", title: "Weekly planning" });
+  const unnamed = pageRecorderView({ status: live, waiting: [kept], offline: false, delivered: null });
+  expect(unnamed.current).toMatchObject({ id: "one", title: null });
+});
+
+it("opens ZumZum on the recording", () => {
+  expect(new URL(recordingPage()).searchParams.get("view")).toBe("recording");
 });
 
 it("rests after the recording stops, and never tells the key of the person", () => {
