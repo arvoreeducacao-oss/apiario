@@ -41,7 +41,7 @@ internal class Incoming(
   }
 
   private fun take(resolver: ContentResolver, uri: Uri, target: File): Taken {
-    val mime = mimeOf(resolver, uri)
+    val mime = mimeOf(resolver, uri).let { if (it == "application/ogg") "audio/ogg" else it }
     val name = nameOf(resolver, uri, mime)
     val fits = runCatching { copy(resolver, uri, target, largestOf(mime)) }.getOrNull()
     if (fits != true) {
