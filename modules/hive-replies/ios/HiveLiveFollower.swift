@@ -96,7 +96,7 @@ final class HiveLiveFollower {
     return LiveTold(
       start: allowed ? (start ?? Card.pushToStartToken).map { HiveCrypto.hex($0) } : "",
       card: cards.first.map { $0.pushToken.map { HiveCrypto.hex($0) } } ?? "",
-      key: HiveCardKey.ready().map { HiveCrypto.encode($0.publicKey.rawRepresentation) },
+      key: CardKey.hive.ready().map { HiveCrypto.encode($0.publicKey.rawRepresentation) },
       app: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
     )
   }

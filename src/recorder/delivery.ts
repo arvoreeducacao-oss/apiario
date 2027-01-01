@@ -25,6 +25,8 @@ export type Recording = {
   lines: number;
   transcript: "waiting" | "done" | "left";
   transcriptTries: number;
+  title?: string;
+  eventId?: string;
 };
 
 export type Answer = { status: number; body: unknown };
@@ -80,7 +82,7 @@ export function assertSender({ owner }: Recording, email: string): void {
 }
 
 export function newRecording(
-  start: { id: string; startedAt: number; mime: string },
+  start: { id: string; startedAt: number; mime: string; title?: string; eventId?: string },
   owner: OwnerKey,
 ): Recording {
   return {
@@ -119,6 +121,7 @@ export async function deliver(initial: Recording, tools: DeliveryTools): Promise
     const answer = await tools.request("POST", "/api/meetings", {
       sources: ["mic"],
       onEndFolderId: null,
+      ...(recording.eventId ? { calendarEventId: recording.eventId } : {}),
       e2e: { fields: {}, wraps: meetingWraps(recording.owner, tools.random) },
     });
     assertAccepted(answer);
@@ -176,7 +179,7 @@ export async function deliver(initial: Recording, tools: DeliveryTools): Promise
       if (audio.byteLength === 0) {
         return;
       }
-      const { startedAt, mime, parts, cutMs, recordedMs } = recording;
+      const { startedAt, mime, parts, cutMs, recordedMs, title } = recording;
       const plain = audioPart(
         {
           v: 1,
@@ -185,6 +188,7 @@ export async function deliver(initial: Recording, tools: DeliveryTools): Promise
           startedAt: Math.round(startedAt),
           offsetMs: Math.round(cutMs),
           mime,
+          ...(parts === 0 && title ? { title } : {}),
         },
         audio,
       );

@@ -1,16 +1,19 @@
 import { fromBase64Url, fromUtf8 } from "@/bytes/bytes";
 import { isTool, type ToolId, TOOLS } from "@/tools/tools";
+import { toolForHost } from "@/toolview/navigation";
 
 import { homeWidgets } from "../../modules/home-widgets";
 
 export type HivePage = { open: string } | { new: "1" | "voice" } | null;
+
+export type AskedMeeting = { title: string; eventId?: string };
 
 export type Asked =
   | { kind: "home" }
   | { kind: "tool"; tool: ToolId }
   | { kind: "notice"; id: string }
   | { kind: "ask"; dictate: boolean }
-  | { kind: "record"; start: boolean }
+  | { kind: "record"; start: boolean; meeting?: AskedMeeting }
   | { kind: "hive"; page: HivePage }
   | { kind: "notices" }
   | { kind: "page"; url: string }
@@ -34,7 +37,7 @@ export function readAsked(text: string | null | undefined): Asked | null {
     case "ask":
       return { kind: "ask", dictate: detail === "dictate" };
     case "record":
-      return { kind: "record", start: detail === "start" };
+      return readRecord(detail);
     case "hive":
       return readHive(detail);
     case "notices":
@@ -47,6 +50,30 @@ export function readAsked(text: string | null | undefined): Asked | null {
       return /^\d+$/.test(detail) ? { kind: "configure", id: Number(detail) } : null;
     default:
       return null;
+  }
+}
+
+function readRecord(detail: string): Asked {
+  const sealed = /^start\/([\w-]+)$/.exec(detail)?.[1];
+  const meeting = sealed ? readMeeting(sealed) : null;
+  return { kind: "record", start: detail === "start" || sealed !== undefined, ...(meeting ? { meeting } : {}) };
+}
+
+function readMeeting(text: string): AskedMeeting | null {
+  const bytes = fromBase64Url(text);
+  if (!bytes) {
+    return null;
+  }
+  try {
+    const { title, url } = JSON.parse(fromUtf8(bytes)) as { title?: unknown; url?: unknown };
+    if (typeof title !== "string" || !title.trim()) {
+      return null;
+    }
+    const { host, pathname } = new URL(String(url));
+    const event = toolForHost(host) === "zumzum" ? /^\/agenda\/([^/]+)$/.exec(pathname)?.[1] : undefined;
+    return { title: title.trim(), ...(event ? { eventId: decodeURIComponent(event) } : {}) };
+  } catch {
+    return null;
   }
 }
 

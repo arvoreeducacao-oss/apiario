@@ -1,19 +1,26 @@
 import CryptoKit
 import Foundation
 
-enum HiveCardKey {
-  private static let file = FileManager.default
-    .containerURL(forSecurityApplicationGroupIdentifier: AppSettings.group)?
-    .appendingPathComponent("hive-card-key")
+struct CardKey {
+  static let hive = CardKey(name: "hive-card-key")
+  static let tools = CardKey(name: "tool-card-key")
 
-  static func read() -> Curve25519.KeyAgreement.PrivateKey? {
+  private let file: URL?
+
+  private init(name: String) {
+    file = FileManager.default
+      .containerURL(forSecurityApplicationGroupIdentifier: AppSettings.group)?
+      .appendingPathComponent(name)
+  }
+
+  func read() -> Curve25519.KeyAgreement.PrivateKey? {
     guard let file, let raw = try? Data(contentsOf: file) else {
       return nil
     }
     return try? Curve25519.KeyAgreement.PrivateKey(rawRepresentation: raw)
   }
 
-  static func ready() -> Curve25519.KeyAgreement.PrivateKey? {
+  func ready() -> Curve25519.KeyAgreement.PrivateKey? {
     if let key = read() {
       return key
     }
@@ -35,7 +42,7 @@ enum HiveCardKey {
     }
   }
 
-  static func clear() {
+  func clear() {
     if let file {
       try? FileManager.default.removeItem(at: file)
     }
