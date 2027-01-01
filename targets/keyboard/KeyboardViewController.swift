@@ -6,6 +6,8 @@ final class ClickingInputView: UIInputView, UIInputViewAudioFeedback {
 }
 
 final class KeyboardViewController: UIInputViewController {
+  private static let touchable = UIColor(white: 0.5, alpha: 0.01)
+
   private lazy var typist = Typist { [unowned self] in textDocumentProxy }
   private lazy var dictation = Dictation(
     hasOpenAccess: { [unowned self] in hasFullAccess },
@@ -24,7 +26,7 @@ final class KeyboardViewController: UIInputViewController {
     super.viewDidLoad()
     hasDictationKey = true
     let host = UIHostingController(rootView: content(showsGlobe: false))
-    host.view.backgroundColor = .clear
+    host.view.backgroundColor = Self.touchable
     host.safeAreaRegions = []
     host.view.translatesAutoresizingMaskIntoConstraints = false
     addChild(host)
