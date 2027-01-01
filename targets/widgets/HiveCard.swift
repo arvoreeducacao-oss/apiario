@@ -50,7 +50,7 @@ struct HiveCard: Decodable {
 
   static func read(_ content: HiveLiveAttributes.ContentState) -> HiveCard? {
     guard
-      let key = HiveCardKey.read(),
+      let key = CardKey.hive.read(),
       let plain = try? HiveCrypto.unseal(content.box, agreer: key)
     else {
       return nil

@@ -6,6 +6,7 @@ import { loadPerson } from "@/account/account";
 import { SignedOut } from "@/account/zumzum";
 import { isTool } from "@/tools/tools";
 
+import { toolCards } from "../../modules/hive-replies/tool-cards";
 import { recorder, type RecorderStatus } from "../../modules/meeting-recorder";
 import {
   assertSender,
@@ -258,6 +259,7 @@ async function begin(owner: OwnerKey): Promise<StartOutcome> {
     await recorder.remove(id);
     return "failed";
   }
+  toolCards?.end("zumzum").catch(() => undefined);
   const { startedAt, mime } = status;
   recordings.set(id, { ...newRecording({ id, startedAt, mime }, owner), refused: null });
   show({ status, delivered: null });

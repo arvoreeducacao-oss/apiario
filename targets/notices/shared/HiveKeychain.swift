@@ -15,7 +15,7 @@ enum HiveKeychain {
   static func clear() {
     secret.clear()
     HiveKept.clear()
-    HiveCardKey.clear()
+    CardKey.hive.clear()
   }
 
   @MainActor
