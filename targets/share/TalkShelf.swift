@@ -34,7 +34,9 @@ struct TalkShelf: Equatable {
 
   mutating func refresh(_ news: [Talk]) {
     let fresh = Dictionary(news.map { ($0.key, $0) }) { first, _ in first }
-    talks = talks.map { fresh[$0.key] ?? $0 }
+    let known = Set(talks.map(\.key))
+    let arrived = TalkShelf(news.filter { !known.contains($0.key) }, picked: [:])
+    talks = talks.map { fresh[$0.key] ?? $0 } + arrived.talks
   }
 
   static func words(_ asked: String) -> [String] {
