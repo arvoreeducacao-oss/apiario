@@ -1,21 +1,94 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application>
     <activity
-      android:name=".ShareActivity"
+      android:name="app.apiario.share.ShareActivity"
       android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
       android:excludeFromRecents="true"
-      android:exported="true"
-      android:label="@string/share_name"
+      android:exported="false"
       android:taskAffinity=""
-      android:theme="@android:style/Theme.Translucent.NoTitleBar">
+      android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    <activity-alias
+      android:name="app.apiario.share.ShareToPolen"
+      android:enabled="${share_polen}"
+      android:exported="true"
+      android:icon="@drawable/share_polen"
+      android:label="@string/share_to_polen"
+      android:targetActivity="app.apiario.share.ShareActivity">
       <intent-filter>
         <action android:name="android.intent.action.SEND" />
         <action android:name="android.intent.action.SEND_MULTIPLE" />
         <category android:name="android.intent.category.DEFAULT" />
         <data android:mimeType="text/*" />
         <data android:mimeType="image/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="video/*" />
         <data android:mimeType="application/*" />
       </intent-filter>
-    </activity>
+    </activity-alias>
+    <activity-alias
+      android:name="app.apiario.share.ShareToHive"
+      android:enabled="${share_hive}"
+      android:exported="true"
+      android:icon="@drawable/share_hive"
+      android:label="@string/share_to_hive"
+      android:targetActivity="app.apiario.share.ShareActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="application/*" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name="app.apiario.share.ShareToZumzum"
+      android:enabled="${share_zumzum}"
+      android:exported="true"
+      android:icon="@drawable/share_zumzum"
+      android:label="@string/share_to_zumzum"
+      android:targetActivity="app.apiario.share.ShareActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="application/ogg" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name="app.apiario.share.ShareToRevoada"
+      android:enabled="${share_revoada}"
+      android:exported="true"
+      android:icon="@drawable/share_revoada"
+      android:label="@string/share_to_revoada"
+      android:targetActivity="app.apiario.share.ShareActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="text/*" />
+        <data android:mimeType="image/*" />
+        <data android:mimeType="audio/*" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="application/*" />
+      </intent-filter>
+    </activity-alias>
+    <activity-alias
+      android:name="app.apiario.share.ShareToPropolis"
+      android:enabled="${share_propolis}"
+      android:exported="true"
+      android:icon="@drawable/share_propolis"
+      android:label="@string/share_to_propolis"
+      android:targetActivity="app.apiario.share.ShareActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" />
+        <action android:name="android.intent.action.SEND_MULTIPLE" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="image/*" />
+      </intent-filter>
+    </activity-alias>
   </application>
 </manifest>

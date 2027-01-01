@@ -8,6 +8,7 @@ public class ShareInboxModule: Module {
       SharedInbox.ofApp?.waiting().map { id, batch in
         [
           "id": id,
+          "tool": batch.tool ?? "",
           "text": batch.text,
           "files": batch.files.map { ["name": $0.name, "mime": $0.mime, "size": $0.size] as [String: Any] },
         ]

@@ -2,7 +2,7 @@ import { requireOptionalNativeModule } from "expo";
 
 export type SharedFile = { name: string; mime: string; size: number };
 
-export type SharedBatch = { id: string; text: string; files: SharedFile[] };
+export type SharedBatch = { id: string; tool: string; text: string; files: SharedFile[] };
 
 type ShareInboxModule = {
   waiting: () => SharedBatch | null;

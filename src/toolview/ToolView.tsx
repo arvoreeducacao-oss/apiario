@@ -18,7 +18,7 @@ import {
   readHiveMessage,
   takeHiveKey,
 } from "@/notices/hiveKey";
-import { giveShared, isShareReady } from "@/share/shared";
+import { giveShared, shareEventOf } from "@/share/shared";
 import { isLight } from "@/theme/luminance";
 import { colors } from "@/theme/theme";
 import { ToolIcon } from "@/tools/ToolIcon";
@@ -332,11 +332,16 @@ export function ToolView({
     }
   };
 
-  const handlePolen = (data: string) => {
-    if (isShareReady(data)) {
-      void giveShared((script) => web.current?.injectJavaScript(script));
-      return;
+  const handleShare = (data: string, from: string): boolean => {
+    const event = shareEventOf(data);
+    if (!event || !isSameHost(from, source.uri)) {
+      return false;
     }
+    void giveShared(tool, event, (script) => web.current?.injectJavaScript(script));
+    return true;
+  };
+
+  const handlePolen = (data: string) => {
     const widget = readNewWidget(data);
     if (widget && addToHome(widget)) {
       web.current?.injectJavaScript(widgetAddingScript(widget));
@@ -438,7 +443,7 @@ export function ToolView({
                     setWhole(edges.whole);
                   } else if (isPageHold(data)) {
                     onPageHold();
-                  } else if (handleBar(data, from)) {
+                  } else if (handleBar(data, from) || handleShare(data, from)) {
                     return;
                   } else if (tool === "hive") {
                     handleHive(data, new URL(source.uri).host);

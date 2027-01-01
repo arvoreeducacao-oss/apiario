@@ -49,6 +49,7 @@ const TWILIO = { "apiario.twilio": String(app.twilioCalls ?? false) };
 const GRADLE_SETTINGS: Record<string, string> = {
   ...TWILIO,
   "apiario.notices": company.notices,
+  "apiario.tools": company.tools.map(({ id }) => id).join(" "),
   ...(app.androidWidgetPackage ? { "apiario.widgetPackage": app.androidWidgetPackage } : {}),
 };
 

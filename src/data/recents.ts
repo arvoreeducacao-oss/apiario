@@ -30,6 +30,10 @@ export function hasOwnName({ tool, title }: Pick<RecentPage, "tool" | "title">):
 
 const LOGIN_PATH = /\/(login|log-in|signin|sign-in|auth|oauth|entrar)(\/|$)/i;
 
+function isSharePage(tool: ToolId, { pathname, search, hash }: URL): boolean {
+  return `${pathname}${search}${hash.split("=")[0]}` === TOOLS[tool].sharePage;
+}
+
 function hivePage({ origin, pathname, searchParams }: URL): string {
   const chat = searchParams.get("open");
   return `${origin}${pathname}${chat ? `?open=${encodeURIComponent(chat)}` : ""}`;
@@ -46,7 +50,11 @@ export function pageToRemember(
   } catch {
     return null;
   }
-  if (address.protocol !== "https:" || LOGIN_PATH.test(address.pathname)) {
+  if (
+    address.protocol !== "https:" ||
+    LOGIN_PATH.test(address.pathname) ||
+    isSharePage(tool, address)
+  ) {
     return null;
   }
   const named = cleanTitle(title, tool);

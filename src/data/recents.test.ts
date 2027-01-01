@@ -144,6 +144,15 @@ describe("stored pages", () => {
     expect(open("Resumo", "")).toBeNull();
   });
 
+  it("does not remember the page that only receives what was shared", () => {
+    const open = (tool: RecentPage["tool"], url: string) =>
+      pageToRemember(tool, { title: "Áudio compartilhado", heading: "", url }, 0);
+    expect(open("zumzum", "https://zumzum.northwind.example/share")).toBeNull();
+    expect(open("revoada", "https://revoada.northwind.example/#share=1f0c")).toBeNull();
+    expect(open("zumzum", "https://zumzum.northwind.example/meetings/7")).not.toBeNull();
+    expect(open("wiki", "https://wiki.northwind.example/share")).not.toBeNull();
+  });
+
   it("keeps the chat of the Hive and never its pairing code", () => {
     const open = (query: string) =>
       pageToRemember(
