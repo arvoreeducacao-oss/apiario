@@ -6,11 +6,14 @@ import {
   partScript,
   shareAddress,
   shareEventOf,
+  talkAddress,
 } from "./shared";
 
 let mockBatch: SharedBatch | null = null;
 const mockRead = jest.fn<Promise<string>, [string, number, number, number]>();
 const mockRemove = jest.fn<void, [string]>();
+const mockOfferTalk = jest.fn<void, [string, string]>();
+const mockForgetTalks = jest.fn<void, []>();
 
 jest.mock("../../modules/share-inbox", () => ({
   shareInbox: {
@@ -18,13 +21,20 @@ jest.mock("../../modules/share-inbox", () => ({
     read: (id: string, file: number, offset: number, length: number) =>
       mockRead(id, file, offset, length),
     remove: (id: string) => mockRemove(id),
+    offerTalk: (tool: string, id: string) => mockOfferTalk(tool, id),
+    forgetTalks: () => mockForgetTalks(),
   },
 }));
 
 const PIECE = 512 * 1024;
 
-function batchOf(files: SharedBatch["files"], text = "", tool = "polen"): SharedBatch {
-  return { id: "batch-1", tool, text, files };
+function batchOf(
+  files: SharedBatch["files"],
+  text = "",
+  tool = "polen",
+  talk = "",
+): SharedBatch {
+  return { id: "batch-1", tool, talk, text, files };
 }
 
 async function given(tool = "polen"): Promise<unknown[]> {
@@ -40,6 +50,8 @@ beforeEach(() => {
   mockBatch = null;
   mockRead.mockReset().mockImplementation((_id, file, offset) => Promise.resolve(`${file}:${offset}`));
   mockRemove.mockReset();
+  mockOfferTalk.mockReset();
+  mockForgetTalks.mockReset();
 });
 
 describe("what a person shares into the app", () => {
@@ -113,6 +125,19 @@ describe("what a person shares into the app", () => {
     mockBatch = batchOf([], "text");
     forgetShared();
     expect(mockRemove).toHaveBeenCalledWith("batch-1");
+    expect(mockForgetTalks).toHaveBeenCalled();
+  });
+
+  it("offers the conversation it went to the next time", async () => {
+    mockBatch = batchOf([], "text", "hive", "stand-plan");
+    await given("hive");
+    expect(mockOfferTalk).toHaveBeenCalledWith("hive", "stand-plan");
+  });
+
+  it("offers nothing when it went to a new conversation", async () => {
+    mockBatch = batchOf([], "text");
+    await given();
+    expect(mockOfferTalk).not.toHaveBeenCalled();
   });
 
   it("keeps quotes and line breaks inside the script", () => {
@@ -153,11 +178,32 @@ describe("the page each tool opens with what was shared", () => {
     ["revoada", "https://revoada.northwind.example/#share=batch-1"],
   ])("is known for %s", (tool, address) => {
     const hive = "https://hive-ana.northwind.example/phone/";
-    expect(shareAddress({ id: "batch-1", tool }, hive)).toBe(address);
+    expect(shareAddress({ id: "batch-1", tool, talk: null }, hive)).toBe(address);
+  });
+
+  it.each([
+    ["polen", "https://polen.northwind.example/c/a%2Fb?compose=share"],
+    ["propolis", "https://propolis.northwind.example/r/a%2Fb?share=1"],
+    ["hive", "https://hive-ana.northwind.example/phone/?open=a%2Fb&share=1"],
+    ["revoada", "https://revoada.northwind.example/#share=batch-1&to=a%2Fb"],
+    ["zumzum", "https://zumzum.northwind.example/share"],
+  ])("opens the conversation the person chose in %s", (tool, address) => {
+    const hive = "https://hive-ana.northwind.example/phone/";
+    expect(shareAddress({ id: "batch-1", tool, talk: "a/b" }, hive)).toBe(address);
+  });
+
+  it.each([
+    ["polen", "https://polen.northwind.example/c/a%2Fb"],
+    ["propolis", "https://propolis.northwind.example/r/a%2Fb"],
+    ["hive", "https://hive-ana.northwind.example/phone/?open=a%2Fb"],
+    ["revoada", "https://revoada.northwind.example/#channel=a%2Fb"],
+    ["zumzum", null],
+  ])("knows the page of a conversation in %s with nothing to share", (tool, address) => {
+    expect(talkAddress(tool, "a/b", "https://hive-ana.northwind.example/phone/")).toBe(address);
   });
 
   it("is missing when there is no Hive yet, or when the tool takes nothing", () => {
-    expect(shareAddress({ id: "batch-1", tool: "hive" }, null)).toBeNull();
-    expect(shareAddress({ id: "batch-1", tool: "wiki" }, null)).toBeNull();
+    expect(shareAddress({ id: "batch-1", tool: "hive", talk: null }, null)).toBeNull();
+    expect(shareAddress({ id: "batch-1", tool: "wiki", talk: null }, null)).toBeNull();
   });
 });

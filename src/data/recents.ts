@@ -31,7 +31,18 @@ export function hasOwnName({ tool, title }: Pick<RecentPage, "tool" | "title">):
 const LOGIN_PATH = /\/(login|log-in|signin|sign-in|auth|oauth|entrar)(\/|$)/i;
 
 function isSharePage(tool: ToolId, { pathname, search, hash }: URL): boolean {
-  return `${pathname}${search}${hash.split("=")[0]}` === TOOLS[tool].sharePage;
+  const page = TOOLS[tool].sharePage?.replace("={share}", "");
+  return `${pathname}${search}${hash.split("=")[0]}` === page;
+}
+
+function withoutShare(tool: ToolId, address: URL): string {
+  const asked = new URL(TOOLS[tool].talkPage ?? "/", address).searchParams;
+  for (const [name, value] of asked) {
+    if (address.searchParams.get(name) === value) {
+      address.searchParams.delete(name);
+    }
+  }
+  return address.href;
 }
 
 function hivePage({ origin, pathname, searchParams }: URL): string {
@@ -61,7 +72,7 @@ export function pageToRemember(
   return {
     tool,
     title: hasOwnName({ tool, title: named }) ? named : cleanTitle(heading, tool),
-    url: tool === "hive" ? hivePage(address) : address.href,
+    url: tool === "hive" ? hivePage(address) : withoutShare(tool, address),
     visitedAt,
   };
 }

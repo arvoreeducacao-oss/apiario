@@ -8,6 +8,7 @@ struct SharedFile: Codable, Equatable {
 
 struct SharedBatch: Codable, Equatable {
   let tool: String?
+  let talk: String?
   let text: String
   let files: [SharedFile]
 }

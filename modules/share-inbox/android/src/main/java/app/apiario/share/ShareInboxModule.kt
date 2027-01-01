@@ -20,5 +20,20 @@ class ShareInboxModule : Module() {
     }
 
     Function("remove") { id: String -> SharedInbox.remove(context, id) }
+
+    Function("keepTalks") { tool: String, told: List<Map<String, Any?>> ->
+      val talks = told.mapNotNull { Talk.of(tool, it) }
+      Talks.keep(context, tool, talks)
+      Shortcuts.follow(context, tool, talks)
+    }
+
+    Function("offerTalk") { tool: String, id: String ->
+      Talks.of(context, tool).find { it.id == id }?.let { Shortcuts.offer(context, it) }
+    }
+
+    Function("forgetTalks") {
+      Talks.clear(context)
+      Shortcuts.forget(context)
+    }
   }
 }

@@ -1,6 +1,7 @@
 package app.apiario.share
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ImageDecoder
@@ -26,6 +27,19 @@ internal fun turnIntoJpeg(file: File): Boolean {
   }
   return draft.renameTo(file)
 }
+
+internal fun thumbnail(file: File, side: Int): Bitmap? = runCatching {
+  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+    val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(file.path, size)
+    val options = BitmapFactory.Options().apply { inSampleSize = (minOf(size.outWidth, size.outHeight) / side).coerceAtLeast(1) }
+    BitmapFactory.decodeFile(file.path, options)
+  } else {
+    ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
+      decoder.setTargetSampleSize((minOf(info.size.width, info.size.height) / side).coerceAtLeast(1))
+    }
+  }
+}.getOrNull()
 
 private fun decode(file: File): Bitmap {
   val picture = ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->

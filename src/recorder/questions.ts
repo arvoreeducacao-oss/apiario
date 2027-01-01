@@ -7,6 +7,8 @@ import { type OwnerKey, safetyCode } from "./seal";
 
 export type StartResult = Exclude<StartOutcome, { changedKey: OwnerKey }> | "canceled";
 
+export type StartProblem = Exclude<StartResult, "started" | "canceled">;
+
 function confirmKey(owner: OwnerKey): Promise<boolean> {
   return new Promise((resolve) => {
     Alert.alert(

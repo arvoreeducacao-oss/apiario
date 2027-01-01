@@ -30,6 +30,19 @@ struct Incoming {
     providers = items.compactMap { $0 as? NSExtensionItem }.flatMap { $0.attachments ?? [] }
   }
 
+  var guess: (kind: SharedKind, count: Int) {
+    let kinds = providers.filter { !Self.isText($0) }.map(Self.kind)
+    return (SharedKind(of: kinds), min(kinds.count, Self.mostFiles))
+  }
+
+  private static func kind(of provider: NSItemProvider) -> SharedKind {
+    let ending = (provider.suggestedName as NSString?)?.pathExtension.lowercased() ?? ""
+    if let mime = soundsWithoutType[ending] {
+      return SharedKind(mime: mime)
+    }
+    return (UTType(filenameExtension: ending) ?? fileType(of: provider)).map(SharedKind.init(type:)) ?? .file
+  }
+
   func take(into folder: URL) async -> Draft {
     var texts: [String] = []
     var files: [SharedFile] = []
@@ -63,20 +76,34 @@ struct Incoming {
     )
   }
 
+  private static let textTypes = [UTType.url, UTType.plainText]
+
+  private static func isText(_ provider: NSItemProvider) -> Bool {
+    !provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier)
+      && textTypes.contains { provider.hasItemConformingToTypeIdentifier($0.identifier) }
+  }
+
   private static func text(of provider: NSItemProvider) async -> String? {
-    guard !provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) else {
+    guard isText(provider) else {
       return nil
     }
-    for type in [UTType.url, UTType.plainText] where provider.hasItemConformingToTypeIdentifier(type.identifier) {
+    for type in textTypes where provider.hasItemConformingToTypeIdentifier(type.identifier) {
       let item = try? await provider.loadItem(forTypeIdentifier: type.identifier)
       let text = (item as? URL)?.absoluteString
         ?? item as? String
-        ?? (item as? Data).flatMap { String(data: $0, encoding: .utf8) }
+        ?? (item as? Data).flatMap { Self.text(packed: $0, as: type) }
       if let text = text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty {
         return text
       }
     }
     return nil
+  }
+
+  private static func text(packed data: Data, as type: UTType) -> String? {
+    if type == .url, let link = try? NSURL.object(withItemProviderData: data, typeIdentifier: type.identifier) {
+      return link.absoluteString
+    }
+    return String(data: data, encoding: .utf8)
   }
 
   private static func take(_ provider: NSItemProvider, to target: URL) async -> Taken {

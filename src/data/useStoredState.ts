@@ -19,6 +19,7 @@ import {
 } from "@/storage/storage";
 import type { ToolId } from "@/tools/tools";
 import { forgetHiveKey } from "@/notices/hiveKey";
+import { keepTalks } from "@/share/talks";
 import { parseHiveAddress } from "@/toolview/navigation";
 import type { PageColors } from "@/toolview/pageColors";
 import { forgetWidgetPhone } from "@/widgets/widgetPhone";
@@ -140,6 +141,7 @@ export function useStoredState(): StoredStateControls {
     const address = link ? parseHiveAddress(link) : null;
     setHiveAddress(address);
     saveHiveAddress(address);
+    keepTalks("hive", []);
     if (!address) {
       void forgetHiveKey();
     }

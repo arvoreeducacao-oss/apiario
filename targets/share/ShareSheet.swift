@@ -1,128 +1,227 @@
 import SwiftUI
 
-private enum Look {
-  static let card = Color(red: 26 / 255, green: 18 / 255, blue: 14 / 255)
-  static let raise = Color(red: 36 / 255, green: 26 / 255, blue: 21 / 255)
-  static let tile = Color(red: 31 / 255, green: 29 / 255, blue: 24 / 255)
-  static let ink = Color(red: 255 / 255, green: 249 / 255, blue: 244 / 255)
-  static let quiet = ink.opacity(0.72)
-  static let line = Color.white.opacity(0.14)
-}
-
 struct ShareSheet: View {
   @ObservedObject var model: ShareModel
 
+  @State private var asked = ""
+  @FocusState private var searching: Bool
+  @Environment(\.accessibilityReduceMotion) private var still
+
   var body: some View {
-    ZStack(alignment: .bottom) {
-      Color.black.opacity(0.001)
-        .ignoresSafeArea()
-        .onTapGesture(perform: model.cancel)
-        .accessibilityHidden(true)
-      ViewThatFits(in: .vertical) {
-        card
-        ScrollView { card }
-      }
-      .background(alignment: .bottom) {
-        UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28, style: .continuous)
-          .fill(Look.card)
-          .shadow(color: .black.opacity(0.3), radius: 20, y: -6)
-          .ignoresSafeArea(edges: .bottom)
+    VStack(spacing: 0) {
+      top
+      if showsTalks {
+        if model.suggested == nil {
+          TalkSearch(asked: $asked, searching: $searching)
+            .padding(.horizontal, 14)
+            .padding(.bottom, 8)
+            .disabled(model.step != .choosing)
+        }
+        list
+      } else if !isStuck {
+        starts
       }
     }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .background(Look.card.ignoresSafeArea())
     .foregroundStyle(Look.ink)
+    .tint(Look.honey)
+    .animation(motion, value: searching)
+    .animation(motion, value: model.step)
     .accessibilityAction(.escape, model.cancel)
   }
 
-  private var card: some View {
-    VStack(alignment: .leading, spacing: 0) {
-      header
-      if case .stuck(let reason) = model.step {
-        note(reason)
-      } else if let warning = model.warning {
-        note(warning)
+  private var motion: Animation? { still ? nil : .spring(response: 0.36, dampingFraction: 0.9) }
+
+  private var top: some View {
+    VStack(spacing: 0) {
+      Capsule().fill(.white.opacity(0.28)).frame(width: 36, height: 5).padding(.top, 8)
+      ShareHeader(model: model)
+      if let note {
+        Text(note)
+          .font(.figtree(.regular, 15))
+          .foregroundStyle(Look.quiet)
+          .fixedSize(horizontal: false, vertical: true)
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .padding(.horizontal, 20)
+          .padding(.bottom, 16)
       }
-      if showsDestinations {
-        ForEach(model.destinations) { destination in
-          Rectangle().fill(Look.line).frame(height: 1)
-          DestinationRow(destination: destination, leaving: model.step == .leaving(destination)) {
-            Task { await model.send(to: destination) }
+    }
+  }
+
+  private var list: some View {
+    let talks = model.suggested.map { [$0] } ?? model.talks(searching || !asked.isEmpty ? asked : "")
+    return ScrollView {
+      VStack(spacing: 0) {
+        ForEach(talks, id: \.key) { talk in
+          TalkRow(talk: talk, asked: asked, leaving: model.step == .leaving(.talk(talk))) {
+            model.send(to: .talk(talk))
           }
+          .opacity(dims(.talk(talk)) ? 0.35 : 1)
+        }
+        if talks.isEmpty {
+          Text("Nada com esse nome.")
+            .font(.figtree(.regular, 15))
+            .foregroundStyle(Look.quiet)
+            .frame(maxWidth: .infinity, minHeight: 66)
         }
       }
-    }
-    .padding(.horizontal, 16)
-    .padding(.top, 20)
-    .padding(.bottom, 8)
-    .frame(maxWidth: .infinity, alignment: .leading)
-  }
-
-  private var showsDestinations: Bool {
-    switch model.step {
-    case .choosing, .leaving: true
-    case .reading, .stuck: false
-    }
-  }
-
-  private var header: some View {
-    HStack(spacing: 12) {
-      Preview(draft: model.draft, reading: model.step == .reading)
-      VStack(alignment: .leading, spacing: 2) {
-        Text(title).font(.headline)
-        if let detail {
-          Text(detail).font(.subheadline).foregroundStyle(Look.quiet).lineLimit(1)
-        }
-      }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .accessibilityElement(children: .combine)
-      .accessibilityAddTraits(.isHeader)
-      Button(action: model.cancel) {
-        Image(decorative: "icon-x")
-          .renderingMode(.template)
-          .resizable()
-          .frame(width: 18, height: 18)
-          .frame(width: 44, height: 44)
-          .background(.white.opacity(0.1), in: Circle())
-      }
-      .accessibilityLabel("Fechar")
-    }
-    .padding(.bottom, 16)
-  }
-
-  private func note(_ text: String) -> some View {
-    Text(text)
-      .font(.subheadline)
-      .foregroundStyle(Look.quiet)
-      .fixedSize(horizontal: false, vertical: true)
       .padding(.bottom, 16)
-  }
-
-  private var title: String {
-    guard let draft = model.draft else {
-      return "Lendo o que você compartilhou…"
     }
-    let count = draft.files.count
-    switch SharedKind(draft.files) {
-    case .sound: return count == 1 ? "Áudio" : "\(count) áudios"
-    case .photo: return count == 1 ? "Foto" : "\(count) fotos"
-    case .video: return count == 1 ? "Vídeo" : "\(count) vídeos"
-    case .file: return count == 1 ? "Arquivo" : "\(count) arquivos"
-    case .text:
-      guard !draft.isEmpty else {
-        return "Compartilhar"
+    .scrollDismissesKeyboard(.interactively)
+    .safeAreaInset(edge: .bottom, spacing: 0) {
+      if showsDock {
+        Dock(destinations: model.destinations, step: model.step) { model.send(to: .new($0)) }
+          .padding(.horizontal, Look.inset)
+          .background { fade }
+          .transition(.opacity)
       }
-      return draft.isLink ? "Link" : "Texto"
     }
   }
 
-  private var detail: String? {
-    guard let draft = model.draft, !draft.isEmpty else {
-      return nil
+  private var starts: some View {
+    ScrollView {
+      VStack(spacing: 0) {
+        ForEach(model.destinations) { destination in
+          StartRow(destination: destination, leaving: model.step == .leaving(.new(destination))) {
+            model.send(to: .new(destination))
+          }
+          .opacity(dims(.new(destination)) ? 0.35 : 1)
+        }
+      }
     }
-    return draft.files.isEmpty ? draft.text : draft.files.map(\.name).joined(separator: ", ")
+  }
+
+  private var fade: some View {
+    LinearGradient(
+      stops: [.init(color: Look.card.opacity(0), location: 0), .init(color: Look.card, location: 0.36)],
+      startPoint: .top,
+      endPoint: .bottom
+    )
+    .padding(.top, -34)
+    .ignoresSafeArea()
+    .allowsHitTesting(false)
+  }
+
+  private var showsTalks: Bool {
+    !isStuck && (model.suggested != nil || model.hasTalks)
+  }
+
+  private var showsDock: Bool {
+    !isStuck && !searching && model.suggested == nil && !model.destinations.isEmpty
+  }
+
+  private var isStuck: Bool {
+    if case .stuck = model.step { true } else { false }
+  }
+
+  private var note: String? {
+    if case .stuck(let reason) = model.step { reason } else { model.warning }
+  }
+
+  private func dims(_ target: Target) -> Bool {
+    if case .leaving(let chosen) = model.step { chosen != target } else { false }
   }
 }
 
-private struct DestinationRow: View {
+private struct TalkSearch: View {
+  @Binding var asked: String
+  var searching: FocusState<Bool>.Binding
+
+  var body: some View {
+    HStack(spacing: 10) {
+      Glyph(name: "icon-search", side: 19)
+      TextField("", text: $asked, prompt: Text("Buscar conversa ou pedido").foregroundColor(Look.quiet))
+        .font(.figtree(.regular, 16))
+        .foregroundStyle(Look.ink)
+        .focused(searching)
+        .autocorrectionDisabled()
+        .submitLabel(.search)
+        .accessibilityLabel("Buscar conversa ou pedido")
+      if !asked.isEmpty {
+        Button {
+          asked = ""
+        } label: {
+          Glyph(name: "icon-x", side: 14).frame(width: 44, height: 44)
+        }
+        .accessibilityLabel("Limpar a busca")
+        .padding(.trailing, -14)
+      }
+    }
+    .foregroundStyle(searching.wrappedValue ? Look.ink : Look.quiet)
+    .padding(.horizontal, 16)
+    .frame(minHeight: 44)
+    .background(.white.opacity(0.09), in: Capsule())
+    .overlay(Capsule().strokeBorder(Look.ink.opacity(searching.wrappedValue ? 0.5 : 0), lineWidth: 1.5))
+    .contentShape(Capsule())
+    .onTapGesture { searching.wrappedValue = true }
+  }
+}
+
+private struct TalkRow: View {
+  let talk: Talk
+  let asked: String
+  let leaving: Bool
+  let choose: () -> Void
+
+  var body: some View {
+    Button(action: choose) {
+      HStack(alignment: .center, spacing: 14) {
+        ToolMark(tool: talk.tool)
+        VStack(alignment: .leading, spacing: 1) {
+          HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(title)
+              .font(.figtree(.semibold, 16))
+              .lineLimit(1)
+              .frame(maxWidth: .infinity, alignment: .leading)
+            if let at = talk.at, !leaving {
+              Text(Moment.text(at)).font(.figtree(.regular, 13)).foregroundStyle(Look.faint)
+            }
+          }
+          line
+        }
+        if leaving {
+          ProgressView().tint(Look.ink)
+        }
+      }
+      .padding(.leading, 16)
+      .padding(.trailing, 20)
+      .padding(.vertical, 10)
+      .frame(minHeight: 66)
+    }
+    .buttonStyle(Pressed())
+    .accessibilityElement(children: .combine)
+    .accessibilityAddTraits(.isButton)
+  }
+
+  private var line: some View {
+    HStack(spacing: 5) {
+      if let state = talk.state {
+        Circle().fill(state == .waits ? Look.honey : Look.works).frame(width: 7, height: 7)
+      }
+      Text(said).lineLimit(1)
+    }
+    .font(.figtree(.regular, 14))
+    .foregroundStyle(Look.quiet)
+  }
+
+  private var said: String {
+    let tool = Destination(rawValue: talk.tool)
+    return [tool?.name, talk.state.flatMap { tool?.says($0) } ?? talk.note].compactMap { $0 }.joined(separator: " · ")
+  }
+
+  private var title: AttributedString {
+    var title = AttributedString(talk.title)
+    for word in TalkShelf.words(asked) {
+      if let found = TalkShelf.range(of: word, in: talk.title), let range = Range(found, in: title) {
+        title[range].foregroundColor = Look.honey
+      }
+    }
+    return title
+  }
+}
+
+private struct StartRow: View {
   let destination: Destination
   let leaving: Bool
   let choose: () -> Void
@@ -130,88 +229,81 @@ private struct DestinationRow: View {
   var body: some View {
     Button(action: choose) {
       HStack(spacing: 14) {
-        Image(decorative: "logo-\(destination.rawValue)")
-          .resizable()
-          .scaledToFit()
-          .frame(width: 34, height: 34)
-          .frame(width: 52, height: 52)
-          .background(Look.tile, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        VStack(alignment: .leading, spacing: 2) {
-          Text(destination.name).font(.headline)
-          Text(destination.becomes).font(.subheadline).foregroundStyle(Look.quiet)
+        ToolMark(tool: destination.rawValue)
+        VStack(alignment: .leading, spacing: 1) {
+          Text(destination.name).font(.figtree(.semibold, 16))
+          Text(destination.begins).font(.figtree(.regular, 14)).foregroundStyle(Look.quiet)
         }
-        .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading)
         if leaving {
           ProgressView().tint(Look.ink)
-        } else {
-          Image(decorative: "icon-caret-right")
-            .renderingMode(.template)
-            .resizable()
-            .frame(width: 18, height: 18)
-            .foregroundStyle(Look.quiet)
         }
       }
-      .padding(12)
-      .contentShape(Rectangle())
+      .padding(.leading, 16)
+      .padding(.trailing, 20)
+      .padding(.vertical, 10)
+      .frame(minHeight: 66)
     }
-    .buttonStyle(.plain)
+    .buttonStyle(Pressed())
     .accessibilityElement(children: .combine)
     .accessibilityAddTraits(.isButton)
   }
 }
 
-private struct Preview: View {
-  let draft: Draft?
-  let reading: Bool
+private struct Dock: View {
+  let destinations: [Destination]
+  let step: ShareModel.Step
+  let choose: (Destination) -> Void
 
-  @State private var picture: CGImage?
+  private let shape = UnevenRoundedRectangle(
+    topLeadingRadius: 30,
+    bottomLeadingRadius: 38,
+    bottomTrailingRadius: 38,
+    topTrailingRadius: 30,
+    style: .continuous
+  )
 
   var body: some View {
-    content
-      .frame(width: 48, height: 48)
-      .background(Look.raise)
-      .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-      .accessibilityHidden(true)
-      .task(id: photo) {
-        guard let photo else {
-          return
+    HStack(alignment: .top, spacing: 0) {
+      ForEach(destinations) { destination in
+        Button {
+          choose(destination)
+        } label: {
+          item(destination)
         }
-        picture = await Task.detached { Pictures.thumbnail(of: photo, side: 144) }.value
+        .buttonStyle(Pressed())
+        .opacity(dims(destination) ? 0.35 : 1)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
       }
+    }
+    .padding(.horizontal, 4)
+    .background(Look.dock)
+    .clipShape(shape)
+    .overlay(shape.strokeBorder(Look.edge, lineWidth: 1).allowsHitTesting(false))
   }
 
-  @ViewBuilder private var content: some View {
-    if reading {
-      ProgressView().tint(Look.ink)
-    } else if let picture {
-      Image(decorative: picture, scale: 3).resizable().scaledToFill()
-    } else {
-      Image(decorative: icon).renderingMode(.template).resizable().frame(width: 24, height: 24)
+  private func item(_ destination: Destination) -> some View {
+    VStack(spacing: 0) {
+      ZStack {
+        ToolMark(tool: destination.rawValue, ground: .white.opacity(0.09))
+          .opacity(step == .leaving(.new(destination)) ? 0.25 : 1)
+        if step == .leaving(.new(destination)) {
+          ProgressView().tint(Look.ink)
+        }
+      }
+      Text(destination.name).font(.figtree(.semibold, 13)).padding(.top, 7)
+      Text(destination.begins).font(.figtree(.regular, 12)).foregroundStyle(Look.quiet)
     }
+    .lineLimit(1)
+    .minimumScaleFactor(0.7)
+    .padding(.top, 14)
+    .padding(.bottom, 13)
+    .padding(.horizontal, 2)
+    .frame(maxWidth: .infinity)
   }
 
-  private var photo: URL? {
-    guard let draft, draft.files.first.map({ SharedKind(mime: $0.mime) }) == .photo else {
-      return nil
-    }
-    return SharedInbox.file(in: draft.folder, at: 0)
-  }
-
-  private var icon: String {
-    guard let draft else {
-      return "icon-file"
-    }
-    switch SharedKind(draft.files) {
-    case .sound: return "icon-mic"
-    case .text: return draft.isLink ? "icon-link" : "icon-text"
-    case .photo, .video, .file: return "icon-file"
-    }
-  }
-}
-
-private extension Draft {
-  var isLink: Bool {
-    !text.contains(where: \.isWhitespace) && ["http", "https"].contains(URL(string: text)?.scheme ?? "")
+  private func dims(_ destination: Destination) -> Bool {
+    if case .leaving(let chosen) = step { chosen != .new(destination) } else { false }
   }
 }

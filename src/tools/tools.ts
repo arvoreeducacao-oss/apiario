@@ -17,6 +17,8 @@ export type Tool = {
   otherHosts: readonly string[];
   door: SignInDoor | null;
   sharePage: string | null;
+  talkPage: string | null;
+  openTalkPage: string | null;
   tone: CellTone;
   tile: string;
   page: string;
@@ -29,6 +31,8 @@ type Look = {
   page: string;
   door?: SignInDoor;
   sharePage?: string;
+  talkPage?: string;
+  openTalkPage?: string;
 };
 
 const BUILT_IN: Record<string, Look> = {
@@ -37,6 +41,8 @@ const BUILT_IN: Record<string, Look> = {
     glow: "#F05A35",
     page: "#0C0C0C",
     sharePage: "/phone/?new=share",
+    talkPage: "/phone/?open={talk}&share=1",
+    openTalkPage: "/phone/?open={talk}",
   },
   polen: {
     name: "Pólen",
@@ -44,6 +50,8 @@ const BUILT_IN: Record<string, Look> = {
     page: "#121210",
     door: { path: "/gateway/app-sign-in", returnField: "next" },
     sharePage: "/?compose=share",
+    talkPage: "/c/{talk}?compose=share",
+    openTalkPage: "/c/{talk}",
   },
   zumzum: { name: "ZumZum", glow: "#FFC21A", page: "#121210", sharePage: "/share" },
   favo: {
@@ -66,13 +74,17 @@ const BUILT_IN: Record<string, Look> = {
     page: "#1E1A18",
     door: { path: "/auth/app", returnField: "return_to" },
     sharePage: "/new?share=1",
+    talkPage: "/r/{talk}?share=1",
+    openTalkPage: "/r/{talk}",
   },
   revoada: {
     name: "Revoada",
     glow: "#F2B533",
     page: "#2C2D32",
     door: { path: "/auth/app", returnField: "return_to" },
-    sharePage: "/#share",
+    sharePage: "/#share={share}",
+    talkPage: "/#share={share}&to={talk}",
+    openTalkPage: "/#channel={talk}",
   },
 };
 
@@ -80,7 +92,7 @@ const DARK = "#1F1D18";
 const OWN_LOOK = { glow: "#F08A43", page: "#121210" };
 
 function toolOf(id: ToolId, own: Partial<CompanyTool>): Tool {
-  const { name, glow, trace, page, door, sharePage }: Look = BUILT_IN[id] ?? {
+  const { name, glow, trace, page, door, sharePage, talkPage, openTalkPage }: Look = BUILT_IN[id] ?? {
     name: own.name ?? id,
     glow: own.color ?? OWN_LOOK.glow,
     page: own.background ?? OWN_LOOK.page,
@@ -92,6 +104,8 @@ function toolOf(id: ToolId, own: Partial<CompanyTool>): Tool {
     otherHosts: own.otherHosts ?? [],
     door: own.signIn ?? door ?? null,
     sharePage: sharePage ?? null,
+    talkPage: talkPage ?? null,
+    openTalkPage: openTalkPage ?? null,
     tone: { top: "#33302A", bottom: DARK, ink: "#FFFFFF", glow, trace: trace ?? glow },
     tile: DARK,
     page,

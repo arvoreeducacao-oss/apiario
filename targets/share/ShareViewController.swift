@@ -1,9 +1,12 @@
+import Intents
 import SwiftUI
 import UIKit
 
 @objc(ShareViewController)
 final class ShareViewController: UIViewController {
   private lazy var model = ShareModel(
+    Incoming(extensionContext?.inputItems ?? []),
+    suggested: (extensionContext?.intent as? INSendMessageIntent).flatMap(TalkDoor.talk),
     openApp: { [weak self] in await self?.openApp() ?? false },
     close: { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
   )
@@ -12,7 +15,7 @@ final class ShareViewController: UIViewController {
   override func viewDidLoad() {
     super.viewDidLoad()
     overrideUserInterfaceStyle = .dark
-    view.backgroundColor = .clear
+    view.backgroundColor = UIColor(Look.card)
 
     let sheet = UIHostingController(rootView: ShareSheet(model: model))
     sheet.view.backgroundColor = .clear
@@ -34,11 +37,13 @@ final class ShareViewController: UIViewController {
       return
     }
     started = true
-    let incoming = Incoming(extensionContext?.inputItems ?? [])
-    Task {
-      await model.read(incoming)
-      UIAccessibility.post(notification: .screenChanged, argument: nil)
-    }
+    UIAccessibility.post(notification: .screenChanged, argument: nil)
+    Task { await model.start() }
+  }
+
+  override func viewDidDisappear(_ animated: Bool) {
+    super.viewDidDisappear(animated)
+    model.cancel()
   }
 
   private func openApp() async -> Bool {

@@ -2,6 +2,7 @@ import type { ExpoConfig } from "expo/config";
 import {
   AndroidConfig,
   type ConfigPlugin,
+  withAndroidManifest,
   withGradleProperties,
   withPodfileProperties,
   withStringsXml,
@@ -44,6 +45,17 @@ const withAndroidLabel: ConfigPlugin = (config) =>
     return strings;
   });
 
+const withShareTargets: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (manifest) => {
+    const door = AndroidConfig.Manifest.getMainActivityOrThrow(manifest.modResults);
+    Object.assign(door, {
+      "meta-data": [
+        { $: { "android:name": "android.app.shortcuts", "android:resource": "@xml/share_targets" } },
+      ],
+    });
+    return manifest;
+  });
+
 const TWILIO = { "apiario.twilio": String(app.twilioCalls ?? false) };
 
 const GRADLE_SETTINGS: Record<string, string> = {
@@ -73,7 +85,7 @@ const config: ExpoConfig = {
   slug: app.slug,
   scheme: app.scheme,
   owner: app.owner,
-  version: "1.7.0",
+  version: "1.8.1",
   orientation: "portrait",
   icon: "./assets/icon.png",
   userInterfaceStyle: "dark",
@@ -172,4 +184,4 @@ const config: ExpoConfig = {
   ],
 };
 
-export default withPodSettings(withGradleSettings(withAndroidLabel(config)));
+export default withPodSettings(withGradleSettings(withShareTargets(withAndroidLabel(config))));
