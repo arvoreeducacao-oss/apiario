@@ -20,6 +20,9 @@ public class HiveAnswersSubscriber: ExpoAppDelegateSubscriber {
     if #available(iOS 17.2, *) {
       Task { @MainActor in HiveLiveFollower.shared.follow() }
     }
+    if #available(iOS 18.0, *) {
+      Task { @MainActor in ToolCardFollower.shared.follow() }
+    }
     return true
   }
 

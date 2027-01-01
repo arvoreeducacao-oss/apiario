@@ -17,6 +17,7 @@ import type { ChangePreferences, Preferences } from "@/settings/preferences";
 import type { ToolId } from "@/tools/tools";
 
 import { hiveCalls } from "../../modules/hive-replies/calls";
+import { toolCards } from "../../modules/hive-replies/tool-cards";
 import { onNoticeArrival } from "./arrivals";
 import { isNewToken, linkDevice, unlinkDevice } from "./device";
 import type { NoticeChoices } from "./notice";
@@ -103,6 +104,7 @@ export function NoticesProvider({
       isNewToken(String(data)).then((isNew) => (isNew ? link() : undefined));
     });
     const callToken = hiveCalls?.addListener("onCallToken", () => void link());
+    const cardToken = toolCards?.addListener("onCardToken", () => void link());
     const state = AppState.addEventListener("change", (next) => {
       if (next === "active" && Date.now() - linkedAt.current > LINK_AGAIN_MS) {
         void link();
@@ -111,6 +113,7 @@ export function NoticesProvider({
     return () => {
       token.remove();
       callToken?.remove();
+      cardToken?.remove();
       state.remove();
     };
   }, [email, link, on]);
