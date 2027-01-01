@@ -16,6 +16,7 @@ export type Tool = {
   url: string | null;
   otherHosts: readonly string[];
   door: SignInDoor | null;
+  sharePage: string | null;
   tone: CellTone;
   tile: string;
   page: string;
@@ -27,17 +28,24 @@ type Look = {
   trace?: string;
   page: string;
   door?: SignInDoor;
+  sharePage?: string;
 };
 
 const BUILT_IN: Record<string, Look> = {
-  hive: { name: "Hive", glow: "#F05A35", page: "#0C0C0C" },
+  hive: {
+    name: "Hive",
+    glow: "#F05A35",
+    page: "#0C0C0C",
+    sharePage: "/phone/?new=share",
+  },
   polen: {
     name: "Pólen",
     glow: "#F2B533",
     page: "#121210",
     door: { path: "/gateway/app-sign-in", returnField: "next" },
+    sharePage: "/?compose=share",
   },
-  zumzum: { name: "ZumZum", glow: "#FFC21A", page: "#121210" },
+  zumzum: { name: "ZumZum", glow: "#FFC21A", page: "#121210", sharePage: "/share" },
   favo: {
     name: "Favo",
     glow: "#3FC3CF",
@@ -57,12 +65,14 @@ const BUILT_IN: Record<string, Look> = {
     trace: "#FFD3B0",
     page: "#1E1A18",
     door: { path: "/auth/app", returnField: "return_to" },
+    sharePage: "/new?share=1",
   },
   revoada: {
     name: "Revoada",
     glow: "#F2B533",
     page: "#2C2D32",
     door: { path: "/auth/app", returnField: "return_to" },
+    sharePage: "/#share",
   },
 };
 
@@ -70,7 +80,7 @@ const DARK = "#1F1D18";
 const OWN_LOOK = { glow: "#F08A43", page: "#121210" };
 
 function toolOf(id: ToolId, own: Partial<CompanyTool>): Tool {
-  const { name, glow, trace, page, door }: Look = BUILT_IN[id] ?? {
+  const { name, glow, trace, page, door, sharePage }: Look = BUILT_IN[id] ?? {
     name: own.name ?? id,
     glow: own.color ?? OWN_LOOK.glow,
     page: own.background ?? OWN_LOOK.page,
@@ -81,6 +91,7 @@ function toolOf(id: ToolId, own: Partial<CompanyTool>): Tool {
     url: own.url ?? null,
     otherHosts: own.otherHosts ?? [],
     door: own.signIn ?? door ?? null,
+    sharePage: sharePage ?? null,
     tone: { top: "#33302A", bottom: DARK, ink: "#FFFFFF", glow, trace: trace ?? glow },
     tile: DARK,
     page,

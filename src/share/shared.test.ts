@@ -1,5 +1,12 @@
 import type { SharedBatch } from "../../modules/share-inbox";
-import { forgetShared, giveShared, isShareReady, openedByShare, partScript } from "./shared";
+import {
+  forgetShared,
+  giveShared,
+  openedByShare,
+  partScript,
+  shareAddress,
+  shareEventOf,
+} from "./shared";
 
 let mockBatch: SharedBatch | null = null;
 const mockRead = jest.fn<Promise<string>, [string, number, number, number]>();
@@ -16,13 +23,13 @@ jest.mock("../../modules/share-inbox", () => ({
 
 const PIECE = 512 * 1024;
 
-function batchOf(files: SharedBatch["files"], text = ""): SharedBatch {
-  return { id: "batch-1", text, files };
+function batchOf(files: SharedBatch["files"], text = "", tool = "polen"): SharedBatch {
+  return { id: "batch-1", tool, text, files };
 }
 
-async function given(): Promise<unknown[]> {
+async function given(tool = "polen"): Promise<unknown[]> {
   const parts: unknown[] = [];
-  await giveShared((script) => {
+  await giveShared(tool, "toolsappshared", (script) => {
     const detail = /\{detail:(.*)\}\)\);true;$/.exec(script)?.[1] ?? "null";
     parts.push(JSON.parse(detail));
   });
@@ -57,9 +64,22 @@ describe("what a person shares into the app", () => {
     expect(mockRemove).toHaveBeenCalledWith("batch-1");
   });
 
-  it("says nothing when nothing waits", async () => {
+  it("tells the page when nothing waits, so it does not wait either", async () => {
     expect(openedByShare()).toBe(false);
-    expect(await given()).toEqual([]);
+    expect(await given()).toEqual([{ kind: "end" }]);
+  });
+
+  it("goes only to the tool the person chose", async () => {
+    mockBatch = batchOf([{ name: "voice.m4a", mime: "audio/mp4", size: 3 }], "", "zumzum");
+    expect(await given("hive")).toEqual([{ kind: "end" }]);
+    expect(mockRemove).not.toHaveBeenCalled();
+    expect(await given("zumzum")).toHaveLength(3);
+    expect(mockRemove).toHaveBeenCalledWith("batch-1");
+  });
+
+  it("goes to the first tool when the phone does not say which one", async () => {
+    mockBatch = batchOf([], "text", "");
+    expect(await given("polen")).toEqual([{ kind: "text", text: "text" }, { kind: "end" }]);
   });
 
   it("goes once when the page asks twice in a row", async () => {
@@ -98,25 +118,46 @@ describe("what a person shares into the app", () => {
   it("keeps quotes and line breaks inside the script", () => {
     const text = `"a"\n'b' </script>`;
     let received: unknown;
-    const page = { dispatchEvent: (event: { detail: unknown }) => (received = event.detail) };
+    const page = { dispatchEvent: (event: unknown) => (received = event) };
     class PageEvent {
-      detail: unknown;
-      constructor(_name: string, options: { detail: unknown }) {
-        this.detail = options.detail;
-      }
+      constructor(
+        readonly name: string,
+        readonly options: { detail: unknown },
+      ) {}
     }
-    new Function("window", "CustomEvent", partScript({ kind: "text", text }))(page, PageEvent);
-    expect(received).toEqual({ kind: "text", text });
+    const script = partScript("toolsappshared", { kind: "text", text });
+    new Function("window", "CustomEvent", script)(page, PageEvent);
+    expect(received).toEqual({ name: "toolsappshared", options: { detail: { kind: "text", text } } });
   });
 });
 
 describe("the page that is ready to receive", () => {
   it.each([
-    ['{"type":"polen-share-ready"}', true],
-    ['{"type":"page"}', false],
-    ["null", false],
-    ["not json", false],
-  ])("reads %s", (data, ready) => {
-    expect(isShareReady(data)).toBe(ready);
+    ['{"type":"tools-app-share-ready"}', "toolsappshared"],
+    ['{"type":"polen-share-ready"}', "polen-shared-content"],
+    ['{"type":"page"}', null],
+    ['{"type":"constructor"}', null],
+    ["null", null],
+    ["not json", null],
+  ])("reads %s", (data, event) => {
+    expect(shareEventOf(data)).toBe(event);
+  });
+});
+
+describe("the page each tool opens with what was shared", () => {
+  it.each([
+    ["polen", "https://polen.northwind.example/?compose=share"],
+    ["zumzum", "https://zumzum.northwind.example/share"],
+    ["propolis", "https://propolis.northwind.example/new?share=1"],
+    ["hive", "https://hive-ana.northwind.example/phone/?new=share"],
+    ["revoada", "https://revoada.northwind.example/#share=batch-1"],
+  ])("is known for %s", (tool, address) => {
+    const hive = "https://hive-ana.northwind.example/phone/";
+    expect(shareAddress({ id: "batch-1", tool }, hive)).toBe(address);
+  });
+
+  it("is missing when there is no Hive yet, or when the tool takes nothing", () => {
+    expect(shareAddress({ id: "batch-1", tool: "hive" }, null)).toBeNull();
+    expect(shareAddress({ id: "batch-1", tool: "wiki" }, null)).toBeNull();
   });
 });

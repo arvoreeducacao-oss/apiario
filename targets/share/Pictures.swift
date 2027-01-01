@@ -41,6 +41,16 @@ enum Pictures {
     return Incoming.size(of: file)
   }
 
+  static func thumbnail(of file: URL, side: Int) -> CGImage? {
+    let options: [CFString: Any] = [
+      kCGImageSourceCreateThumbnailFromImageAlways: true,
+      kCGImageSourceCreateThumbnailWithTransform: true,
+      kCGImageSourceThumbnailMaxPixelSize: side,
+    ]
+    return CGImageSourceCreateWithURL(file as CFURL, nil)
+      .flatMap { CGImageSourceCreateThumbnailAtIndex($0, 0, options as CFDictionary) }
+  }
+
   private static func write(_ picture: CGImage, to target: URL, quality: Double) -> Bool {
     guard
       let writer = CGImageDestinationCreateWithURL(target as CFURL, UTType.jpeg.identifier as CFString, 1, nil)

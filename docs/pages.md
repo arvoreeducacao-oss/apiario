@@ -37,10 +37,27 @@ On iOS 26 the app lends a page the tab bar of the system, with its Liquid Glass 
 - The iPhone keyboard comes without the grey bar on top. A page that needs its arrows and its button asks with `window.toolsAppKeyboard.plain(false)`, from `src/toolview/pageKeyboard.ts`. The page hears `toolsappkeyboardready` when it arrives.
 - Without the bar, the keyboard closes when the person drags the page down or touches it outside the field. A touch on a button or a link does not close it. A list of options and a date have their own way to confirm.
 
-## Share with Pólen
+## Share with a tool
 
-Both phones list Pólen in the share sheet for text, links, photos and files. The app opens a new chat with everything in the message box, and nothing is sent until the person sends it.
+The share sheet of both phones takes text, links, photos, audio, video and files to a tool. Nothing is sent or saved until the person says so on the page of that tool.
 
-- `modules/share-inbox` keeps what was shared on the phone until the page takes it, for one hour at most. On Android it also holds the activity in the share sheet. On iOS the share sheet runs `targets/share`.
-- Up to 10 files go at a time, each one up to 30 MB. Photos the page cannot read, or above 5 MB, become a JPEG first.
-- `src/share` gives it to the page in pieces.
+| Shared | Tools that take it | Page that opens |
+|---|---|---|
+| Audio | ZumZum, Pólen, Revoada, Hive | ZumZum `/share` |
+| Photo | Pólen, Hive, Revoada, Própolis | Própolis `/new?share=1` |
+| Text, link, video, any other file | Pólen, Hive, Revoada | Pólen `/?compose=share`, Hive `/phone/?new=share`, Revoada `/#share=<id>` |
+
+- Only the tools of `company.json` show up. The page of each one is `sharePage`, in `src/tools/tools.ts`.
+- On Android each tool is its own target in the share sheet, an `activity-alias` in `modules/share-inbox`. `app.config.ts` hands the list of tools to Gradle, which turns off the others.
+- On iOS there is one target, the app, and `targets/share` asks where it goes. `Destination.swift` says which tool takes what. With a single tool to choose, it goes straight there.
+- `modules/share-inbox` keeps what was shared on the phone until the page takes it, for one hour at most.
+- Up to 10 files go at a time. A photo may have 100 MB, audio and video 96 MB, and any other file 30 MB. Photos a page cannot read, or above 5 MB, become a JPEG first. Each page still refuses what is too much for it.
+- Revoada takes the `id` after the `#` because a new address there would end a call. Only what comes after the `#` changes, so the page stays.
+
+The page asks, and `src/share` answers in pieces:
+
+1. The page listens to `toolsappshared` and posts `{"type":"tools-app-share-ready"}` through `window.ReactNativeWebView`.
+2. Each piece comes in the `detail` of the event: `{kind:"text",text}`, `{kind:"file",name,mime}`, then `{kind:"chunk",base64}` with up to 512 KB of that file, as many as it takes.
+3. `{kind:"end"}` closes it. When nothing waits for that tool, `end` comes alone.
+
+Only the host of the tool the person chose is heard. Pólen asks with `polen-share-ready` and hears `polen-shared-content`, with the same pieces.

@@ -9,7 +9,12 @@ import android.webkit.MimeTypeMap
 import androidx.core.content.IntentCompat
 import java.io.File
 
-internal class Incoming(val text: String, val files: List<Uri>, private val type: String) {
+internal class Incoming(
+  private val tool: String,
+  private val text: String,
+  private val files: List<Uri>,
+  private val type: String,
+) {
   data class Outcome(val kept: Boolean, val tooLarge: List<String>, val unread: List<String>, val tooMany: Boolean)
 
   private sealed interface Taken {
@@ -31,15 +36,14 @@ internal class Incoming(val text: String, val files: List<Uri>, private val type
       }
     }
     val useful = text.isNotEmpty() || kept.isNotEmpty()
-    if (useful) SharedInbox.keep(context, folder, text, kept) else folder.deleteRecursively()
+    if (useful) SharedInbox.keep(context, folder, tool, text, kept) else folder.deleteRecursively()
     return Outcome(useful, tooLarge, unread, files.size > MOST_FILES)
   }
 
   private fun take(resolver: ContentResolver, uri: Uri, target: File): Taken {
-    val mime = mimeOf(resolver, uri)
+    val mime = mimeOf(resolver, uri).let { if (it == "application/ogg") "audio/ogg" else it }
     val name = nameOf(resolver, uri, mime)
-    val most = if (mime.startsWith("image/")) LARGEST_PHOTO else LARGEST_FILE
-    val fits = runCatching { copy(resolver, uri, target, most) }.getOrNull()
+    val fits = runCatching { copy(resolver, uri, target, largestOf(mime)) }.getOrNull()
     if (fits != true) {
       target.delete()
       return if (fits == null) Taken.Unread(name) else Taken.TooLarge(name)
@@ -48,6 +52,12 @@ internal class Incoming(val text: String, val files: List<Uri>, private val type
       return Taken.Kept(SharedFile("${name.substringBeforeLast('.')}.jpg", "image/jpeg", target.length()))
     }
     return Taken.Kept(SharedFile(name, mime, target.length()))
+  }
+
+  private fun largestOf(mime: String): Long = when (mime.substringBefore('/')) {
+    "image" -> LARGEST_PHOTO
+    "audio", "video" -> LARGEST_RECORDING
+    else -> LARGEST_FILE
   }
 
   private fun copy(resolver: ContentResolver, uri: Uri, target: File, most: Long): Boolean {
@@ -92,6 +102,8 @@ internal class Incoming(val text: String, val files: List<Uri>, private val type
     const val MOST_FILES = 10
     private const val LARGEST_FILE = 30L * 1024 * 1024
     private const val LARGEST_PHOTO = 100L * 1024 * 1024
+    private const val LARGEST_RECORDING = 96L * 1024 * 1024
+    private const val ALIAS = "ShareTo"
 
     fun of(context: Context, intent: Intent?): Incoming? {
       val type = intent?.type ?: return null
@@ -102,6 +114,7 @@ internal class Incoming(val text: String, val files: List<Uri>, private val type
         else -> return null
       }
       return Incoming(
+        intent.component?.className?.substringAfterLast(ALIAS, "")?.lowercase().orEmpty(),
         intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim().orEmpty(),
         files.filter { it.scheme == ContentResolver.SCHEME_CONTENT && !isOurs(context, it) },
         type,

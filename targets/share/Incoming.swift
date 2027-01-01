@@ -1,16 +1,22 @@
 import Foundation
 import UniformTypeIdentifiers
 
-struct Outcome {
-  let kept: Bool
+struct Draft {
+  let folder: URL
+  let text: String
+  let files: [SharedFile]
   let tooLarge: [String]
   let tooMany: Bool
+
+  var isEmpty: Bool { text.isEmpty && files.isEmpty }
 }
 
 struct Incoming {
   private static let mostFiles = 10
   private static let largestFile = 30 * 1024 * 1024
   private static let largestPhoto = 100 * 1024 * 1024
+  private static let largestRecording = 96 * 1024 * 1024
+  private static let soundsWithoutType = ["opus": "audio/ogg", "ogg": "audio/ogg", "oga": "audio/ogg"]
 
   private enum Taken {
     case kept(SharedFile)
@@ -24,8 +30,7 @@ struct Incoming {
     providers = items.compactMap { $0 as? NSExtensionItem }.flatMap { $0.attachments ?? [] }
   }
 
-  func keep(in inbox: SharedInbox) async throws -> Outcome {
-    let folder = try inbox.newFolder()
+  func take(into folder: URL) async -> Draft {
     var texts: [String] = []
     var files: [SharedFile] = []
     var tooLarge: [String] = []
@@ -49,14 +54,13 @@ struct Incoming {
       }
     }
 
-    let batch = SharedBatch(text: texts.joined(separator: "\n"), files: files)
-    let useful = !batch.text.isEmpty || !files.isEmpty
-    if useful {
-      try inbox.keep(batch, in: folder)
-    } else {
-      try? FileManager.default.removeItem(at: folder)
-    }
-    return Outcome(kept: useful, tooLarge: tooLarge, tooMany: seen > Self.mostFiles)
+    return Draft(
+      folder: folder,
+      text: texts.joined(separator: "\n"),
+      files: files,
+      tooLarge: tooLarge,
+      tooMany: seen > Self.mostFiles
+    )
   }
 
   private static func text(of provider: NSItemProvider) async -> String? {
@@ -79,11 +83,10 @@ struct Incoming {
     guard let type = fileType(of: provider) else {
       return .unread
     }
-    let most = type.conforms(to: .image) ? largestPhoto : largestFile
     let suggested = provider.suggestedName
     let taken: Taken = await withCheckedContinuation { done in
       provider.loadFileRepresentation(forTypeIdentifier: type.identifier) { source, _ in
-        done.resume(returning: copy(source, named: suggested, as: type, to: target, most: most))
+        done.resume(returning: copy(source, named: suggested, as: type, to: target))
       }
     }
     guard case .kept(let file) = taken, Pictures.needsJpeg(file), let size = Pictures.turnIntoJpeg(target) else {
@@ -103,14 +106,14 @@ struct Incoming {
     _ source: URL?,
     named suggested: String?,
     as type: UTType,
-    to target: URL,
-    most: Int
+    to target: URL
   ) -> Taken {
     guard let source, let size = size(of: source) else {
       return .unread
     }
     let name = name(for: source, suggested: suggested, type: type)
-    guard size <= most else {
+    let mime = mime(of: type, name: name)
+    guard size <= largest(mime) else {
       return .tooLarge(name)
     }
     do {
@@ -118,8 +121,23 @@ struct Incoming {
     } catch {
       return .unread
     }
-    let known = UTType(filenameExtension: (name as NSString).pathExtension)?.preferredMIMEType
-    return .kept(SharedFile(name: name, mime: type.preferredMIMEType ?? known ?? "application/octet-stream", size: size))
+    return .kept(SharedFile(name: name, mime: mime, size: size))
+  }
+
+  private static func mime(of type: UTType, name: String) -> String {
+    let ending = (name as NSString).pathExtension.lowercased()
+    return soundsWithoutType[ending]
+      ?? type.preferredMIMEType
+      ?? UTType(filenameExtension: ending)?.preferredMIMEType
+      ?? "application/octet-stream"
+  }
+
+  private static func largest(_ mime: String) -> Int {
+    switch SharedKind(mime: mime) {
+    case .photo: largestPhoto
+    case .sound, .video: largestRecording
+    case .text, .file: largestFile
+    }
   }
 
   private static func name(for source: URL, suggested: String?, type: UTType) -> String {

@@ -40,7 +40,7 @@ The version is in `app.config.ts`.
 
 The app knows seven tools: `hive`, `polen`, `zumzum`, `favo`, `colmeia`, `propolis` and `revoada`. Each one has its logo, its color and its way in. List the ones you have, with the `url` of each. The Hive has no `url`, because each person connects their own. `otherHosts` are other addresses of the same tool.
 
-What needs a tool that is not in the list does not show up: no Pólen, no Pólen widget; no ZumZum, no recorder.
+What needs a tool that is not in the list does not show up: no Pólen, no Pólen widget; no ZumZum, no recorder; and the share sheet offers only the tools of the list.
 
 ### Your own tool
 

@@ -46,7 +46,7 @@ import { RecordPanel } from "@/recorder/RecordPanel";
 import { canRecord, type RecordedMeeting } from "@/recorder/recordings";
 import { isRecording, useRecordings } from "@/recorder/useRecordings";
 import type { ChangePreferences, Preferences } from "@/settings/preferences";
-import { onShared, SHARE_ADDRESS } from "@/share/shared";
+import { onShared, type Shared, shareAddress } from "@/share/shared";
 import { isLight, parseCssColor, toHex } from "@/theme/luminance";
 import { colors } from "@/theme/theme";
 import { isTool, TOOLS, type ToolId } from "@/tools/tools";
@@ -464,12 +464,15 @@ export function Shell({
     [locked],
   );
 
-  const openShared = useEffectEvent(() => {
+  const openShared = useEffectEvent((shared: Shared) => {
     setRecordOpen(false);
-    openPage("polen", SHARE_ADDRESS);
+    openPage(shared.tool, shareAddress(shared, hiveAddress));
   });
 
-  useEffect(() => (locked ? undefined : onShared(() => openShared())), [locked]);
+  useEffect(
+    () => (locked ? undefined : onShared((shared) => openShared(shared))),
+    [locked],
+  );
 
   useEffect(() => {
     if (locked) {

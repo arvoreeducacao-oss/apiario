@@ -2,10 +2,10 @@
 module.exports = (config) => ({
   type: "share",
   name: "ApiarioShare",
-  displayName: "Pólen",
+  displayName: "Apiário",
   bundleIdentifier: ".share",
   deploymentTarget: "16.4",
-  frameworks: ["UIKit", "UniformTypeIdentifiers", "ImageIO"],
+  frameworks: ["SwiftUI", "UIKit", "UniformTypeIdentifiers", "ImageIO"],
   entitlements: {
     "com.apple.security.application-groups":
       config.ios.entitlements["com.apple.security.application-groups"],

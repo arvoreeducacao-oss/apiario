@@ -1,8 +1,12 @@
 <resources>
-  <string name="share_name">Pólen</string>
-  <string name="share_preparing">Levando para o Pólen…</string>
+  <string name="share_to_polen">Pólen</string>
+  <string name="share_to_hive">Hive</string>
+  <string name="share_to_zumzum">ZumZum</string>
+  <string name="share_to_revoada">Revoada</string>
+  <string name="share_to_propolis">Própolis</string>
+  <string name="share_preparing">Preparando o que você compartilhou…</string>
   <string name="share_nothing">Não deu para ler o que você compartilhou. Tente de novo.</string>
   <string name="share_unread">Não deu para ler: %1$s.</string>
-  <string name="share_too_large">Passa de 30 MB e ficou de fora: %1$s.</string>
-  <string name="share_too_many">O Pólen recebe até 10 arquivos por vez. Os outros ficaram de fora.</string>
+  <string name="share_too_large">É grande demais e ficou de fora: %1$s.</string>
+  <string name="share_too_many">Vão até 10 arquivos por vez. Os outros ficaram de fora.</string>
 </resources>
