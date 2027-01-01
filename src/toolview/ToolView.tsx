@@ -10,7 +10,14 @@ import { Linking, Platform, StyleSheet, View } from "react-native";
 import type { SharedValue } from "react-native-reanimated";
 
 import { useAccount } from "@/account/AccountProvider";
-import { type Entry, isDoorClosed, isLoginPage, needsAccount } from "@/account/entry";
+import {
+  type Entry,
+  hashAfter,
+  isDoorClosed,
+  isLoginPage,
+  needsAccount,
+  putHashScript,
+} from "@/account/entry";
 import { company } from "@/company/company";
 import {
   ASK_HIVE_CODE_SCRIPT,
@@ -131,6 +138,7 @@ export function ToolView({
   const lastEntry = useRef(-ENTRY_PAUSE_MS);
   const fallback = useRef<ReturnType<typeof setTimeout>>(undefined);
   const askedHiveKey = useRef(false);
+  const hashToPut = useRef("");
   const [outside, setOutside] = useState(ready && !entered && needsAccount(tool));
   const [status, setStatus] = useState<Status>("web");
   const [entry, setEntry] = useState<{ url: string; source: Entry } | null>(null);
@@ -207,6 +215,7 @@ export function ToolView({
         return;
       }
       lastEntry.current = Date.now();
+      hashToPut.current = hashAfter(source);
       setEntry({ url: current, source });
       setAttempt((count) => count + 1);
       setOutside(false);
@@ -320,6 +329,10 @@ export function ToolView({
     }
     onPage(tool, page);
     if (page.painted) {
+      if (hashToPut.current) {
+        web.current?.injectJavaScript(putHashScript(hashToPut.current));
+        hashToPut.current = "";
+      }
       onReady(tool);
     }
   };

@@ -46,7 +46,7 @@ internal class Drawer(
   private val card = LinearLayout(context)
   private val header = WhatHeader(context, close)
   private val reason = context.text(Weight.REGULAR, 15f, Look.QUIET, lines = 6)
-  private val field = EditText(context)
+  private val searchField = EditText(context)
   private val wipe = context.icon(R.drawable.share_icon_x)
   private val search = LinearLayout(context)
   private val body = FrameLayout(context)
@@ -57,7 +57,7 @@ internal class Drawer(
   private var searching = false
   private var hasDock = false
 
-  val asked: String get() = field.text.toString()
+  val asked: String get() = searchField.text.toString()
 
   init {
     background = ColorDrawable(Look.SHADE)
@@ -95,7 +95,7 @@ internal class Drawer(
     chosen: Target?,
   ) {
     search.visibility = if (hasTalks && searches) VISIBLE else GONE
-    field.isEnabled = chosen == null
+    searchField.isEnabled = chosen == null
     list.visibility = if (hasTalks) VISIBLE else GONE
     rows.removeAllViews()
     if (hasTalks) {
@@ -132,7 +132,7 @@ internal class Drawer(
   }
 
   private fun makeSearch() {
-    field.run {
+    searchField.run {
       background = null
       hint = context.getString(R.string.share_search)
       setHintTextColor(Look.QUIET)
@@ -155,14 +155,14 @@ internal class Drawer(
       contentDescription = context.getString(R.string.share_search_clear)
       importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
       setPadding(dp(15), dp(15), dp(15), dp(15))
-      setOnClickListener { field.setText("") }
+      setOnClickListener { searchField.setText("") }
     }
     search.run {
       gravity = Gravity.CENTER_VERTICAL
       background = context.box(Look.FIELD, 22)
       setPadding(dp(16), 0, 0, 0)
       addView(context.icon(R.drawable.share_icon_search, Look.QUIET), LinearLayout.LayoutParams(dp(19), dp(19)))
-      addView(field, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { marginStart = dp(10); marginEnd = dp(8) })
+      addView(searchField, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { marginStart = dp(10); marginEnd = dp(8) })
       addView(wipe, LinearLayout.LayoutParams(dp(44), dp(44)))
     }
     card.addView(search, LinearLayout.LayoutParams(MATCH_PARENT, dp(44)).apply { setMargins(dp(14), 0, dp(14), dp(8)) })
