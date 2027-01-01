@@ -38,6 +38,14 @@ export function shareAddress(
   return `${new URL(home).origin}${path}`;
 }
 
+export function talkAddress(tool: ToolId, talk: string, hiveAddress: string | null): string | null {
+  const { url, openTalkPage } = TOOLS[tool];
+  const home = tool === "hive" ? hiveAddress : url;
+  return home && openTalkPage
+    ? `${new URL(home).origin}${openTalkPage.replace("{talk}", encodeURIComponent(talk))}`
+    : null;
+}
+
 export function openedByShare(): boolean {
   return Boolean(shareInbox?.waiting());
 }

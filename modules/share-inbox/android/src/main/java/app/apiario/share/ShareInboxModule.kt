@@ -24,7 +24,7 @@ class ShareInboxModule : Module() {
     Function("keepTalks") { tool: String, told: List<Map<String, Any?>> ->
       val talks = told.mapNotNull { Talk.of(tool, it) }
       Talks.keep(context, tool, talks)
-      if (talks.isEmpty()) Shortcuts.forget(context, tool) else Shortcuts.offerNewest(context, talks)
+      Shortcuts.follow(context, tool, talks)
     }
 
     Function("offerTalk") { tool: String, id: String ->
@@ -33,7 +33,7 @@ class ShareInboxModule : Module() {
 
     Function("forgetTalks") {
       Talks.clear(context)
-      Shortcuts.forget(context, null)
+      Shortcuts.forget(context)
     }
   }
 }

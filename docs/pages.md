@@ -55,9 +55,9 @@ The share sheet of both phones takes text, links, photos, audio, video and files
 | Própolis | `/new?share=1` | `/r/<talk>?share=1` |
 | Revoada | `/#share=<id>` | `/#share=<id>&to=<talk>` |
 
-- Only the tools of `company.json` show up. The pages of each one are `sharePage` and `talkPage`, in `src/tools/tools.ts`.
+- Only the tools of `company.json` show up. The pages of each one are `sharePage`, `talkPage` and `openTalkPage`, in `src/tools/tools.ts`.
 - The app is one target in the share sheet, and a drawer asks where it goes: the recent conversations of every tool that takes what was shared, a search, and a bar that starts something new. It is `targets/share` on iOS and `ShareActivity`, in `modules/share-inbox`, on Android. `Destination` says which tool takes what. With a single tool and no conversation to choose, it goes straight there.
-- The phone also shows some conversations in its own share sheet, and choosing one there skips the drawer. On iOS the app donates an `INSendMessageIntent`, and on Android it pushes a sharing shortcut. Both happen when a page tells its newest conversations and when the person shares into one.
+- The phone also shows some conversations in its own share sheet, and choosing one there skips the drawer. On iOS the app donates an `INSendMessageIntent`, and on Android it pushes a sharing shortcut. Android also lists these shortcuts when the person holds the icon of the app, and there they open the conversation, in the `openTalkPage` of the tool. Both happen when a page tells its newest conversations and when the person shares into one.
 - `modules/share-inbox` keeps what was shared on the phone until the page takes it, for one hour at most.
 - Up to 10 files go at a time. A photo may have 100 MB, audio and video 96 MB, and any other file 30 MB. Photos a page cannot read, or above 5 MB, become a JPEG first. Each page still refuses what is too much for it.
 - Revoada takes the `id` after the `#` because a new address there would end a call. Only what comes after the `#` changes, so the page stays.

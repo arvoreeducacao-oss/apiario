@@ -6,6 +6,7 @@ import {
   partScript,
   shareAddress,
   shareEventOf,
+  talkAddress,
 } from "./shared";
 
 let mockBatch: SharedBatch | null = null;
@@ -189,6 +190,16 @@ describe("the page each tool opens with what was shared", () => {
   ])("opens the conversation the person chose in %s", (tool, address) => {
     const hive = "https://hive-ana.northwind.example/phone/";
     expect(shareAddress({ id: "batch-1", tool, talk: "a/b" }, hive)).toBe(address);
+  });
+
+  it.each([
+    ["polen", "https://polen.northwind.example/c/a%2Fb"],
+    ["propolis", "https://propolis.northwind.example/r/a%2Fb"],
+    ["hive", "https://hive-ana.northwind.example/phone/?open=a%2Fb"],
+    ["revoada", "https://revoada.northwind.example/#channel=a%2Fb"],
+    ["zumzum", null],
+  ])("knows the page of a conversation in %s with nothing to share", (tool, address) => {
+    expect(talkAddress(tool, "a/b", "https://hive-ana.northwind.example/phone/")).toBe(address);
   });
 
   it("is missing when there is no Hive yet, or when the tool takes nothing", () => {
