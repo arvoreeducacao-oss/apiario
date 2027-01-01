@@ -55,6 +55,7 @@ struct KeyboardView: View {
     }
     .buttonStyle(.plain)
     .frame(height: 48)
+    .padding(.top, 1)
     .frame(height: KeyStyle.bar, alignment: .top)
   }
 

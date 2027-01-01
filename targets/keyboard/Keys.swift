@@ -45,20 +45,26 @@ struct KeyLayout {
   let keys: [PlacedKey]
   let globe: CGRect?
 
-  init(plane: KeyPlane, showsGlobe: Bool, size: CGSize, style: KeyStyle = .current) {
+  init(plane: KeyPlane, showsGlobe: Bool, size: CGSize, scale: CGFloat, style: KeyStyle = .current) {
     let gap = KeyStyle.gap
     let side = style.side
     let between = KeyStyle.between(isShort: size.height < 180)
     let pitch = (size.height - KeyStyle.foot + between) / 4
     let height = pitch - between
     let width = (size.width - 2 * side - 9 * gap) / 10
-    let wide = 1.35 * width
+    let wide = 1.36 * width
     let middle = 7 * width + 6 * gap
     let edge = (size.width - middle) / 2
     var keys: [PlacedKey] = []
 
+    func sharp(_ x: CGFloat, _ row: Int, _ width: CGFloat) -> CGRect {
+      let left = (x * scale).rounded() / scale
+      let right = ((x + width) * scale).rounded() / scale
+      return CGRect(x: left, y: CGFloat(row) * pitch, width: right - left, height: height)
+    }
+
     func place(_ key: Key, _ x: CGFloat, _ row: Int, _ width: CGFloat) {
-      keys.append(PlacedKey(key: key, frame: CGRect(x: x, y: CGFloat(row) * pitch, width: width, height: height)))
+      keys.append(PlacedKey(key: key, frame: sharp(x, row, width)))
     }
 
     for (row, letters) in plane.rows.enumerated() {
@@ -83,7 +89,7 @@ struct KeyLayout {
     if showsGlobe {
       let half = (foot - gap) / 2
       place(change, side, 3, half)
-      globe = CGRect(x: side + half + gap, y: 3 * pitch, width: half, height: height)
+      globe = sharp(side + half + gap, 3, half)
     } else {
       place(change, side, 3, foot)
       globe = nil

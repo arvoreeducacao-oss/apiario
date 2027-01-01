@@ -25,7 +25,7 @@ final class KeyPadView: UIView {
   private var plane = KeyPlane.letters
   private var showsGlobe = false
   private var look = KeyLook()
-  private var layout = KeyLayout(plane: .letters, showsGlobe: false, size: .zero)
+  private var layout = KeyLayout(plane: .letters, showsGlobe: false, size: .zero, scale: 1)
   private var caps: [KeyCap] = []
   private var drawn = CGSize.zero
   private var holds: [UITouch: Hold] = [:]
@@ -65,7 +65,9 @@ final class KeyPadView: UIView {
       return
     }
     drawn = bounds.size
-    layout = KeyLayout(plane: plane, showsGlobe: showsGlobe, size: bounds.size)
+    layout = KeyLayout(
+      plane: plane, showsGlobe: showsGlobe, size: bounds.size, scale: max(traitCollection.displayScale, 1)
+    )
     caps.forEach { $0.removeFromSuperview() }
     caps = layout.keys.map { KeyCap($0, look: look) { [weak self] key in self?.onKey(key) } }
     caps.forEach { insertSubview($0, at: 0) }

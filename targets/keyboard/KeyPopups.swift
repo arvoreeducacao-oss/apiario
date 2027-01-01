@@ -28,7 +28,7 @@ final class KeyBalloon: UIView {
     layer.shadowOffset = .zero
 
     let glyph = KeyGlyph(letter)
-    let font = UIFont.systemFont(ofSize: glyph.size * 1.52)
+    let font = glyph.face.font(times: 1.54)
     let label = UILabel()
     label.text = glyph.text
     label.font = font
@@ -112,7 +112,7 @@ final class AlternatesView: UIView {
     for (slot, option) in slots.order.enumerated() {
       let label = labels[option]
       label.text = KeyGlyph.shown(options[option])
-      label.font = .systemFont(ofSize: 22)
+      label.font = KeyFace(size: 21.75).font()
       label.textAlignment = .center
       label.frame = CGRect(x: Self.inset + CGFloat(slot) * each, y: pad, width: each, height: height - 2 * pad)
       label.layer.cornerRadius = 8.5

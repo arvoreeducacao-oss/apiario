@@ -124,7 +124,7 @@ final class KeyCap: UIView {
     case .plane(.letters): write(KeyGlyph(word: "ABC"), saying: "Letras")
     case .plane(.numbers):
       write(KeyGlyph(word: "123", size: bounds.width < 60 && style.isGlass ? 15 : 18), saying: "Números")
-    case .plane(.symbols): write(KeyGlyph(word: "#+=", size: 14), saying: "Símbolos")
+    case .plane(.symbols): write(KeyGlyph(word: "#+=", size: 13), saying: "Símbolos")
     }
     highlight(false)
   }
