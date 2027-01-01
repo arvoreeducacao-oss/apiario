@@ -4,6 +4,7 @@ enum AppSettings {
   static let group = "group.\(app.bundleIdentifier ?? "")"
   static let scheme = value("scheme")
   static let notices = value("notices")
+  static let keyboardKeychain = value("keyboardKeychain")
   static let tools = value("tools").split(separator: " ").map(String.init)
 
   private static let app: Bundle = {

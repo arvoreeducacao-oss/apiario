@@ -30,7 +30,7 @@ These become part of the app on the phone. Choose them once: a phone treats anot
 | `app.id` | The bundle identifier and the Android package. The app group is `group.` and this |
 | `app.scheme` | The scheme of the links that open the app |
 | `app.slug`, `app.owner`, `app.easProjectId` | The project on [EAS](https://docs.expo.dev/eas/), only if you build there |
-| `app.appleTeamId` | The team that signs the iPhone app |
+| `app.appleTeamId` | The team that signs the iPhone app. It also names the keychain the app shares with its keyboard |
 | `app.androidWidgetPackage` | The package of the Android widget classes. Leave it out in a new app |
 | `app.twilioCalls` | `true` downloads the Twilio Voice SDK, which is not open source. See [calls](calls.md) |
 

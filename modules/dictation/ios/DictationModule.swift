@@ -5,6 +5,8 @@ public final class DictationModule: Module {
   public func definition() -> ModuleDefinition {
     Name("Dictation")
 
+    OnCreate { Self.forgetFormerInstall() }
+
     Function("state") { () -> [String: Any] in
       let keyboard = Self.isKeyboardOn
       return [
@@ -28,6 +30,15 @@ public final class DictationModule: Module {
     Function("clear") {
       DictationStore.access.clear()
     }
+  }
+
+  private static func forgetFormerInstall() {
+    let seen = "dictation-installed"
+    guard !UserDefaults.standard.bool(forKey: seen) else {
+      return
+    }
+    DictationStore.forget()
+    UserDefaults.standard.set(true, forKey: seen)
   }
 
   private static var isKeyboardOn: Bool {

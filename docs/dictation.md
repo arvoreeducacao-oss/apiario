@@ -7,15 +7,15 @@ On the iPhone, the app brings a keyboard that types and also writes what the per
 - It lives in `targets/keyboard`. The person adds it once in the settings of the iPhone, turns on full access and reaches it by the globe key. The setup is in Settings, Ditado, in `src/dictation/DictationPanel.tsx`.
 - It looks like the keyboard of the iPhone. The measures in `KeyStyle.swift`, `KeyPopups.swift` and the table in `KeyGlyph` come from screenshots of iOS 26, at 402 and 440 points wide. Before iOS 26 the keys follow the older look: gray action keys and words on the space and return keys.
 - The keyboard of the system writes with SF Compact, which other apps cannot use. `KeyFace` narrows the system font, and gives it a little more weight, until each letter and sign matches.
-- iOS does not give a keyboard the touches that land on a transparent point. The whole keyboard has a background nobody can see, so the gaps between the keys and the hollow of the microphone work too.
+- iOS does not give a keyboard the touches that land on a transparent point. The whole keyboard has a background nobody can see, so the gaps between the keys and the gaps of the mark work too.
 - iOS puts its own globe and its own microphone under every keyboard. Right after a change of keyboard it also leaves 17 points above, until the keyboard opens again.
-- The bar on top has three suggestions and the microphone. The suggestions come from the spell checker of the system, in `Words.swift`. By itself, the keyboard only fixes accents and the text replacements of the person. The delete key undoes the fix.
+- The bar on top has the mark of the notes tool and three suggestions. The mark starts the dictation. It sits where the keyboard of the system has Apple Intelligence, and it is not a microphone because iOS keeps its own right below. The suggestions come from the spell checker of the system, in `Words.swift`. By itself, the keyboard only fixes accents and the text replacements of the person. The delete key undoes the fix.
 - Nothing typed is stored or sent. Only the audio of a dictation leaves the phone, and the file is erased when the text arrives, when the person cancels and when the keyboard closes.
 - iOS may refuse the microphone to a keyboard. The bar then shows the code of the error.
 
 ## The key
 
-`modules/dictation` gives the keyboard the address and the token of the notes tool, in the app group. The token stays in the keychain of the phone, like the one of the notices. Signing out erases it.
+`modules/dictation` gives the keyboard the address and the token of the notes tool. Both stay in the keychain of the phone, in the group of the keyboard, which the app can reach too. The keyboard has no app group, so its identifier needs no capability at Apple. Signing out erases the key, and so does the first time a new install opens, because the keychain outlives the app.
 
 ## The server
 

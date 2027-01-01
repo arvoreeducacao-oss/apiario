@@ -1,1 +1,0 @@
-../../../../targets/notices/shared/PhoneSecret.swift

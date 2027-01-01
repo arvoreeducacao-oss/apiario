@@ -126,7 +126,7 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
               multiline
               onChangeText={look}
               onFocus={look}
-              placeholder="Segure o globo do teclado, escolha ZumZum e toque no microfone"
+              placeholder="Segure o globo do teclado, escolha ZumZum e toque no símbolo dele, no canto de cima"
               placeholderTextColor={colors.textFaint}
               style={styles.field}
             />

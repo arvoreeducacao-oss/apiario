@@ -20,7 +20,7 @@ Apple reads the compiled app and refuses a build with no purpose string for some
 
 ## The five parts of the iPhone app
 
-The app and its four extensions, widgets, notices, share and keyboard, use one app group, `group.` and the `app.id`. Each one has its own identifier and its own profile. The identifier of the app needs App Groups, Push Notifications with the broadcast capability, and Communication Notifications, which lets a notice show the initials of who wrote. The other four need App Groups. The extensions read the scheme and the notices address from the Info.plist of the app, in `targets/widgets/_shared/AppSettings.swift`.
+The app has four extensions: widgets, notices, share and keyboard. Each part has its own identifier and its own profile. All but the keyboard use one app group, `group.` and the `app.id`. The identifier of the app needs App Groups, Push Notifications with the broadcast capability, and Communication Notifications, which lets a notice show the initials of who wrote. The widgets, the notices and the share need App Groups. The keyboard needs nothing: what it reads is in its own keychain, in `targets/keyboard/shared/DictationAccess.swift`. The extensions read the scheme and the notices address from the Info.plist of the app, in `targets/widgets/_shared/AppSettings.swift`.
 
 ## Checks
 

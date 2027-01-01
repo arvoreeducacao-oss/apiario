@@ -24,6 +24,19 @@ struct KeyboardView: View {
 
   private var bar: some View {
     HStack(spacing: 0) {
+      Button {
+        typist.forget()
+        dictation.leave()
+        dictation.start()
+      } label: {
+        DictationMark()
+          .opacity(typist.dark ? 0.64 : 0.76)
+          .frame(width: 18, height: 18)
+          .frame(width: 54, height: 48)
+          .contentShape(Rectangle())
+      }
+      .accessibilityLabel("Ditar")
+      line
       if case .stuck(let reason, let again) = dictation.step {
         problem(reason, again: again)
       } else if !typist.written.isEmpty {
@@ -42,16 +55,6 @@ struct KeyboardView: View {
           }
         }
       }
-      line
-      Button {
-        typist.forget()
-        dictation.leave()
-        dictation.start()
-      } label: {
-        Image(systemName: typist.dark ? "mic.fill" : "mic").font(.system(size: 22)).frame(width: 52, height: 48)
-          .contentShape(Rectangle())
-      }
-      .accessibilityLabel("Ditar")
     }
     .buttonStyle(.plain)
     .frame(height: 48)
@@ -97,6 +100,24 @@ struct KeyboardView: View {
         .contentShape(Rectangle())
     }
     .accessibilityLabel("Fechar o aviso")
+  }
+}
+
+private struct DictationMark: Shape {
+  private static let bars: [(x: CGFloat, top: CGFloat, bottom: CGFloat)] = [
+    (5, 37, 51), (22.5, 22, 66), (40, 7, 81), (57.5, 26, 62),
+  ]
+
+  func path(in rect: CGRect) -> Path {
+    let unit = rect.width / 88
+    var bars = Path()
+    for bar in Self.bars {
+      bars.move(to: CGPoint(x: bar.x * unit, y: bar.top * unit))
+      bars.addLine(to: CGPoint(x: bar.x * unit, y: bar.bottom * unit))
+    }
+    var mark = bars.strokedPath(StrokeStyle(lineWidth: 9 * unit, lineCap: .round))
+    mark.addEllipse(in: CGRect(x: 67 * unit, y: 34 * unit, width: 20 * unit, height: 20 * unit))
+    return mark.offsetBy(dx: rect.minX, dy: rect.minY)
   }
 }
 
