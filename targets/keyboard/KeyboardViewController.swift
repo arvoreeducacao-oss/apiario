@@ -50,7 +50,7 @@ final class KeyboardViewController: UIInputViewController {
 
   override func viewWillAppear(_ animated: Bool) {
     super.viewWillAppear(animated)
-    if hasFullAccess { DictationStore.hasOpenAccess = true }
+    DictationStore.hasOpenAccess = hasFullAccess
     host?.rootView = content(showsGlobe: needsInputModeSwitchKey)
     typist.refresh(style: traitCollection.userInterfaceStyle)
   }
