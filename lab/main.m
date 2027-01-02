@@ -27,6 +27,7 @@ static id ModeOf(id me, SEL at) { return Mode(); }
 @implementation Root {
   WKWebView *page;
   Note *note;
+  Note *plainNote;
   NSArray *steps;
 }
 - (void)viewDidLoad {
@@ -39,6 +40,12 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   [self.view addSubview:page];
   note = [[Note alloc] initWithFrame:CGRectMake(20, 400, 300, 60)];
   [self.view addSubview:note];
+  note.accessibilityLabel = @"note";
+  plainNote = [[Note alloc] initWithFrame:CGRectMake(20, 480, 300, 60)];
+  plainNote.autocorrectionType = UITextAutocorrectionTypeNo;
+  plainNote.spellCheckingType = UITextSpellCheckingTypeNo;
+  plainNote.backgroundColor = UIColor.darkGrayColor;
+  [self.view addSubview:plainNote];
   [NSNotificationCenter.defaultCenter addObserverForName:UIKeyboardDidChangeFrameNotification object:nil queue:nil usingBlock:^(NSNotification *n) {
     CGRect f = [n.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     printf("FRAME %.1f %.1f\n", f.origin.y, f.size.height); fflush(stdout);
@@ -74,9 +81,9 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   double wait = 1.2;
   if ([what isEqual:@"apple"] || [what isEqual:@"ours"]) {
     wantsOurs = [what isEqual:@"ours"];
-    if ([arg isEqual:@"note"]) [note becomeFirstResponder];
+    if ([arg isEqual:@"note"] || [arg isEqual:@"plain"]) { Note *field = [arg isEqual:@"note"] ? note : plainNote; if (field.isFirstResponder) [field reloadInputViews]; else [field becomeFirstResponder]; }
     else { [[self content] becomeFirstResponder]; [page evaluateJavaScript:[NSString stringWithFormat:@"document.getElementById('%@').focus()", arg] completionHandler:nil]; }
-    wait = 2.4;
+    wait = 3.2;
   } else if ([what isEqual:@"blur"]) {
     [page evaluateJavaScript:@"document.activeElement.blur()" completionHandler:nil];
     [self.view endEditing:YES];
