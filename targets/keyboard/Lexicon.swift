@@ -3,7 +3,7 @@ import Foundation
 final class Lexicon {
   static let steps: Float = 12
   static let letterCount = 26
-  private static let longest = 24
+  static let longest = 24
   private static let quiet = UInt8(ascii: "!")
 
   let count: Int

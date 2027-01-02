@@ -14,6 +14,8 @@ final class Typist: ObservableObject {
     case locked
   }
 
+  private typealias Fix = (typed: String, whole: String, end: String)
+
   private static let doubleTap = 0.35
   private static let fullStop = 0.7
   private static let enders = ".!?…"
@@ -35,7 +37,7 @@ final class Typist: ObservableObject {
   private let proxy: () -> UITextDocumentProxy
   private var shiftAt = Date.distantPast
   private var spaceAt = Date.distantPast
-  private var fixed: (typed: String, whole: String)?
+  private var fixed: Fix?
   private var taps: [Tap] = []
   private var reading: (word: String, before: String?, whole: Speller.Reading)?
   private var spacedByItself = false
@@ -99,7 +101,7 @@ final class Typist: ObservableObject {
     }
     forget()
     let document = proxy()
-    let undoable = fixed
+    let correction = fixed
     let wasSpaced = spacedByItself
     if key.writes {
       fixed = nil
@@ -112,7 +114,7 @@ final class Typist: ObservableObject {
     case .shift:
       turnShift()
     case .delete:
-      delete(in: document, undoing: undoable)
+      delete(in: document, after: correction)
     case .space:
       space(in: document)
     case .enter:
@@ -129,11 +131,13 @@ final class Typist: ObservableObject {
 
   func accept(_ suggestion: Suggestion) {
     let document = proxy()
-    let word = currentWord(in: document)
+    let back = suggestion.isTyped ? wayBack(in: document)?.whole : nil
+    let word = back ?? currentWord(in: document)
     if suggestion.isTyped {
-      words.keep(word)
+      words.keep(suggestion.text)
       reading = nil
-    } else {
+    }
+    if suggestion.text != word {
       word.forEach { _ in document.deleteBackward() }
       document.insertText(suggestion.text)
     }
@@ -212,16 +216,12 @@ final class Typist: ObservableObject {
     taps = taps.suffix(Self.mostTaps) + [tap ?? Tap(letter: first, across: 0, down: 0)]
   }
 
-  private func delete(in document: UITextDocumentProxy, undoing correction: (typed: String, whole: String)?) {
+  private func delete(in document: UITextDocumentProxy, after correction: Fix?) {
     if !taps.isEmpty, document.documentContextBeforeInput?.last?.isLetter == true { taps.removeLast() }
-    guard let correction, document.documentContextBeforeInput?.hasSuffix(correction.whole) == true else {
-      document.deleteBackward()
-      return
+    if let correction, !correction.end.isEmpty, ends(document, with: correction.whole + correction.end) {
+      fixed = (typed: correction.typed, whole: correction.whole, end: "")
     }
-    correction.whole.forEach { _ in document.deleteBackward() }
-    document.insertText(correction.typed)
-    words.keep(correction.typed)
-    reading = nil
+    document.deleteBackward()
   }
 
   private func space(in document: UITextDocumentProxy) {
@@ -247,7 +247,7 @@ final class Typist: ObservableObject {
     }
     word.forEach { _ in document.deleteBackward() }
     document.insertText(whole)
-    fixed = (typed: word, whole: whole + end)
+    fixed = (typed: word, whole: whole, end: end)
   }
 
   private func read(_ word: String, in document: UITextDocumentProxy) -> Speller.Reading {
@@ -274,6 +274,10 @@ final class Typist: ObservableObject {
 
   private func options(in document: UITextDocumentProxy) -> [Suggestion] {
     let word = currentWord(in: document)
+    if let back = wayBack(in: document) {
+      let others = word.isEmpty ? [] : read(word, in: document).others
+      return [Suggestion(text: back.typed, isTyped: true)] + others.prefix(2).map { Suggestion(text: $0) }
+    }
     guard !word.isEmpty else {
       return words.next(after: wordBefore(word, in: document)).map {
         Suggestion(text: shift == .off ? $0 : $0.prefix(1).uppercased() + $0.dropFirst())
@@ -293,6 +297,14 @@ final class Typist: ObservableObject {
     case .emailAddress, .URL, .asciiCapableNumberPad, .numberPad, .phonePad, .decimalPad: false
     default: true
     }
+  }
+
+  private func wayBack(in document: UITextDocumentProxy) -> Fix? {
+    fixed.flatMap { $0.end.isEmpty && ends(document, with: $0.whole) ? $0 : nil }
+  }
+
+  private func ends(_ document: UITextDocumentProxy, with text: String) -> Bool {
+    document.documentContextBeforeInput?.hasSuffix(text) == true
   }
 
   private func currentWord(in document: UITextDocumentProxy) -> String {

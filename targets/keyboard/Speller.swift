@@ -33,6 +33,8 @@ final class Speller {
     let isAccent: Bool
   }
 
+  private static let longest = Lexicon.longest + 4
+
   private let lexicons: [Lexicon]
   private let pairs: Pairs
 
@@ -53,6 +55,9 @@ final class Speller {
   }
 
   func read(_ word: String, taps: [Tap] = [], after before: String? = nil, limit: Int = 3) -> Reading {
+    guard word.count <= Self.longest else {
+      return Reading()
+    }
     let typed = TypedWord(word, taps: taps)
     guard typed.count > 0 else {
       return Reading()
