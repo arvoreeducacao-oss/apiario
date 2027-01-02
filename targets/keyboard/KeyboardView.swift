@@ -45,9 +45,9 @@ struct KeyboardView: View {
         Color.clear
       } else {
         ForEach(0..<3, id: \.self) { place in
-          if place > 0 { line }
+          if place > 0 { line.opacity(isFix(place) || isFix(place - 1) ? 0 : 1) }
           if let suggestion = typist.suggestions.dropFirst(place).first {
-            slot(suggestion.isTyped ? "“\(suggestion.text)”" : suggestion.text) { typist.accept(suggestion) }
+            slot(suggestion)
           } else {
             Color.clear
           }
@@ -79,13 +79,31 @@ struct KeyboardView: View {
       .frame(width: 1, height: 24)
   }
 
-  private func slot(_ text: String, action: @escaping () -> Void) -> some View {
+  private func isFix(_ place: Int) -> Bool {
+    typist.suggestions.indices.contains(place) && typist.suggestions[place].isFix
+  }
+
+  private func slot(_ suggestion: Suggestion) -> some View {
+    slot(
+      suggestion.isTyped ? "“\(suggestion.text)”" : suggestion.text,
+      opacity: suggestion.isFix ? typist.dark ? 1 : 0.81 : suggestion.isTyped && typist.dark ? 0.79 : nil
+    ) {
+      typist.accept(suggestion)
+    }
+    .background {
+      if suggestion.isFix {
+        Capsule(style: .continuous).fill(Color.white.opacity(typist.dark ? 0.26 : 0.31)).frame(height: 38)
+      }
+    }
+  }
+
+  private func slot(_ text: String, opacity: Double? = nil, action: @escaping () -> Void) -> some View {
     Button(action: action) {
       Text(text)
         .font(.system(size: 17))
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-        .opacity(typist.dark ? 0.64 : 0.76)
+        .opacity(opacity ?? (typist.dark ? 0.64 : 0.76))
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .contentShape(Rectangle())

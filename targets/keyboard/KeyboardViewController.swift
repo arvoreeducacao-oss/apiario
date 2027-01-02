@@ -45,7 +45,7 @@ final class KeyboardViewController: UIInputViewController {
     ])
     host.didMove(toParent: self)
     requestSupplementaryLexicon { [weak self] lexicon in
-      DispatchQueue.main.async { self?.typist.words.learn(lexicon) }
+      DispatchQueue.main.async { self?.typist.learn(lexicon) }
     }
     self.host = host
     self.height = height
