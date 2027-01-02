@@ -1,3 +1,4 @@
+import type { StartProblem } from "@/recorder/questions";
 import type { RecordingsView, StoredRecording } from "@/recorder/recordings";
 import { TOOLS } from "@/tools/tools";
 
@@ -24,13 +25,14 @@ export type PageRecorderView = {
 };
 
 export type RecorderRequest =
-  | { do: "arrive" | "take" | "pause" | "resume" | "stop" | "settings" }
-  | { do: "start"; ask: number }
+  | { do: "arrive" | "pause" | "resume" | "stop" | "settings" }
+  | { do: "take"; problems: boolean }
+  | { do: "start"; ask: number; again: boolean }
   | { do: "retry" | "discard"; id: string };
 
 export const recordingPage = (): string => `${TOOLS.zumzum.url}/?view=recording`;
 
-const PLAIN = ["arrive", "take", "pause", "resume", "stop", "settings"] as const;
+const PLAIN = ["arrive", "pause", "resume", "stop", "settings"] as const;
 const WITH_ID = ["retry", "discard"] as const;
 
 export const PAGE_RECORDER_SCRIPT = `
@@ -49,16 +51,16 @@ export const PAGE_RECORDER_SCRIPT = `
     version: 1,
     taken: false,
     view: null,
-    take: function () {
+    take: function (draws) {
       recorder.taken = true;
-      ask({ do: "take" });
+      ask({ do: "take", problems: Boolean(draws && draws.problems) });
     },
-    start: function () {
+    start: function (asks) {
       asked += 1;
       var mine = asked;
       return new Promise(function (resolve) {
         answers[mine] = resolve;
-        ask({ do: "start", ask: mine });
+        ask({ do: "start", ask: mine, again: Boolean(asks && asks.again) });
       });
     },
     pause: function () { ask({ do: "pause" }); },
@@ -75,6 +77,7 @@ export const PAGE_RECORDER_SCRIPT = `
       tell("toolsapprecorder", view);
     },
     level: function (level) { tell("toolsapprecorderlevel", level); },
+    problem: function (problem) { tell("toolsapprecorderproblem", problem); },
     answer: function (mine, outcome) {
       var resolve = answers[mine];
       delete answers[mine];
@@ -87,7 +90,7 @@ export const PAGE_RECORDER_SCRIPT = `
 true;
 `;
 
-function calling(name: "show" | "level" | "answer", ...values: unknown[]): string {
+function calling(name: "show" | "level" | "problem" | "answer", ...values: unknown[]): string {
   const given = values.map((value) => JSON.stringify(value)).join(",");
   return `window.__toolsAppRecorderApp&&window.__toolsAppRecorderApp.${name}(${given});true;`;
 }
@@ -96,6 +99,8 @@ export const showingView = (view: PageRecorderView): string => calling("show", v
 
 export const tellingLevel = (level: number): string =>
   calling("level", Number(Math.min(Math.max(level, 0), 1).toFixed(3)));
+
+export const tellingProblem = (problem: StartProblem): string => calling("problem", problem);
 
 export const answeringStart = (ask: number, outcome: string): string =>
   calling("answer", ask, outcome);
@@ -110,12 +115,15 @@ export function readRecorderRequest(data: string): RecorderRequest | null {
     if (message?.type !== "recorder") {
       return null;
     }
-    const { do: wanted, ask, id } = message;
+    const { do: wanted, ask, id, problems, again } = message;
     if (isOneOf(PLAIN, wanted)) {
       return { do: wanted };
     }
+    if (wanted === "take") {
+      return { do: wanted, problems: problems === true };
+    }
     if (wanted === "start" && typeof ask === "number") {
-      return { do: wanted, ask };
+      return { do: wanted, ask, again: again === true };
     }
     if (isOneOf(WITH_ID, wanted) && typeof id === "string") {
       return { do: wanted, id };

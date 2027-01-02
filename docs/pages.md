@@ -8,12 +8,20 @@ The app records, keeps, seals and sends the audio. The page of ZumZum may draw t
 
 - `PAGE_RECORDER_SCRIPT`, in `src/toolview/pageRecorder.ts`, gives the page `window.toolsAppRecorder`. The page hears `toolsapprecorderready` when it arrives.
 - The page calls `take()` to say it draws the recording. From then on the app does not open its panel over ZumZum, does not show the time over it, and leaves the record button to the page. A page that never calls it keeps the panel of the app.
-- The record button of a widget and of the card of a meeting starts the recording at once, and opens ZumZum at `?view=recording`, where the page draws it. The panel of the app shows only when the recording does not start, to say why, or when the page does not draw it.
+- The record button of a widget and of the card of a meeting starts the recording at once, and opens ZumZum at `?view=recording`, where the page draws it. When it does not start, the page says why, and the panel of the app shows only if the page does not draw it.
 - Each recording the page hears about has `title`, the name of the meeting of the calendar it started from, or `null`.
+- A page that calls `take({ problems: true })` also draws why a recording of the widget did not start. It hears `toolsapprecorderproblem` with the word of the problem, and `start({ again: true })` tries again with the same meeting. With no connection or no account the page may not open, so the panel of the app says it at once. In the other cases the app waits 8 seconds for the page before it shows its panel.
 - `start()` answers with one word, such as `started`, `not-allowed`, `no-key`, `offline` or `canceled`. The page also asks to `pause`, `resume`, `stop`, `retry`, `discard` and `openSettings`.
 - `toolsapprecorder` tells the state at each change, and `toolsapprecorderlevel` tells the voice level ten times a second while the page is on the screen.
 - The sign-in, the check of a new key and the question before the audio is deleted are always of the app. The page never receives the key.
 - Only the host of ZumZum is heard. A new page starts without the recording, and calls `take()` again.
+
+## The trial call of the Hive
+
+Where the phone can ring, `PAGE_TRIAL_SCRIPT`, in `src/toolview/pageTrial.ts`, gives the page of the Hive `window.toolsAppTrialCall`. The page hears `toolsapptrialcallready` when it arrives.
+
+- `ring()` rings a call that talks to nobody but the phone, and answers `rings`, `deaf` when the microphone or the speech is not allowed, or `failed`. Each call asks for the microphone and the speech recognition, which iOS does not ask for on a locked screen.
+- Only the host of the person's own Hive is heard.
 
 ## The bottom bar
 

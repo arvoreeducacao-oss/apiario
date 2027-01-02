@@ -15,7 +15,7 @@ A chat of the Hive can call the person, now or at an hour they asked for. Only t
 - A meeting that is being recorded waits while a call is on, and comes back when CallKit lets the audio go (`CallMicrophone` tells, `MicrophoneLoan` in `modules/meeting-recorder` listens). If the phone does not let it come back from the background, a notice asks the person to open the app.
 - `src/calls` draws the call over the app, even over the PIN, because the phone already says it aloud. It shows only what the call says.
 - The person hangs up, or 30 seconds of silence do, or the chat does: it writes a `hung_up` note, and the phone ends the call after the last words are heard.
-- "Testar", in the settings, rings a call that talks to nobody but the phone. It also asks for the microphone and the speech recognition, which iOS does not ask for on a locked screen.
+- The page of the Hive has the button that rings a trial call, in "Este aparelho". See "The trial call of the Hive" in `docs/pages.md`.
 - The simulator has no call screen, so there the call is picked up at once. Start the app with `SIMCTL_CHILD_HIVE_RING=<url of the notice>` to make one come in. `SIMCTL_CHILD_HIVE_HEARS=<sound file>` speaks for the person.
 
 ## A call of a tool

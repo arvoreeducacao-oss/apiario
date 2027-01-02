@@ -8,6 +8,7 @@ import {
   recordingPage,
   showingView,
   tellingLevel,
+  tellingProblem,
 } from "./pageRecorder";
 
 type Heard = { type: string; detail: unknown };
@@ -15,8 +16,8 @@ type Heard = { type: string; detail: unknown };
 type PageRecorder = {
   taken: boolean;
   view: unknown;
-  take: () => void;
-  start: () => Promise<string>;
+  take: (draws?: { problems: boolean }) => void;
+  start: (asks?: { again: boolean }) => Promise<string>;
   pause: () => void;
   resume: () => void;
   stop: () => void;
@@ -95,8 +96,8 @@ it("carries each thing the page asks", () => {
   expect(recorder.taken).toBe(true);
   expect(sent.map(readRecorderRequest)).toEqual([
     { do: "arrive" },
-    { do: "take" },
-    { do: "start", ask: 1 },
+    { do: "take", problems: false },
+    { do: "start", ask: 1, again: false },
     { do: "pause" },
     { do: "resume" },
     { do: "stop" },
@@ -173,6 +174,18 @@ it("separates the recording that runs from the ones that wait", () => {
     offline: true,
     waiting: [{ id: "two", refused: "status 413" }],
   });
+});
+
+it("tells the page that draws it why the recording did not start, and takes the new try", () => {
+  const { heard, recorder, run, sent } = openPage();
+  recorder.take({ problems: true });
+  run(tellingProblem("not-allowed"));
+  void recorder.start({ again: true });
+  expect(heard).toContainEqual({ type: "toolsapprecorderproblem", detail: "not-allowed" });
+  expect(sent.map(readRecorderRequest).slice(-2)).toEqual([
+    { do: "take", problems: true },
+    { do: "start", ask: 1, again: true },
+  ]);
 });
 
 it("tells the name of the meeting the recording started from", () => {

@@ -18,6 +18,7 @@ import {
   needsAccount,
   putHashScript,
 } from "@/account/entry";
+import { tryCall } from "@/calls/calls";
 import { company } from "@/company/company";
 import {
   ASK_HIVE_CODE_SCRIPT,
@@ -33,6 +34,7 @@ import { ToolIcon } from "@/tools/ToolIcon";
 import { TOOLS, type ToolId } from "@/tools/tools";
 import { addToHome, readNewWidget, widgetAddingScript } from "@/widgets/widgetPhone";
 
+import { hiveCalls } from "../../modules/hive-replies/calls";
 import { toolCalls } from "../../modules/hive-replies/tool-calls";
 import { InsetShield } from "../../modules/inset-shield";
 import { KeyboardLook } from "../../modules/keyboard-look";
@@ -56,12 +58,13 @@ import {
   reportPageScript,
 } from "./pageReporter";
 import { PAGE_ROOM_SCRIPT, readRoomRequest } from "./pageRoom";
+import { answeringTrial, PAGE_TRIAL_SCRIPT, readTrialRequest } from "./pageTrial";
 import { isRecordRequest, RECORD_BUTTON_SCRIPT } from "./recordButton";
 import { SignIn } from "./SignIn";
 import { ToolBar } from "./ToolBar";
 import { usePageBar } from "./usePageBar";
 import { usePageCall } from "./usePageCall";
-import { usePageRecorder } from "./usePageRecorder";
+import { type FailedStart, usePageRecorder } from "./usePageRecorder";
 import { usePageRoom } from "./usePageRoom";
 
 export type ToolViewHandle = { goBack: () => boolean; putKeyboardAway: () => void };
@@ -96,6 +99,8 @@ type ToolViewProps = {
   onPageHold: () => void;
   onDemo: () => void;
   onRecord?: () => void;
+  failedStart: FailedStart | null;
+  onFailedStartTold: () => void;
   onRecorderTaken?: (taken: boolean) => void;
 };
 
@@ -127,6 +132,8 @@ export function ToolView({
   onPageHold,
   onDemo,
   onRecord,
+  failedStart,
+  onFailedStartTold,
   onRecorderTaken,
 }: ToolViewProps) {
   const { ready, person, enter } = useAccount();
@@ -164,9 +171,10 @@ export function ToolView({
   };
   const followRecorder = usePageRecorder(
     web,
-    { open: pageOpen, shown },
+    { open: pageOpen, shown, failed: failedStart, onTold: onFailedStartTold },
     record && onRecorderTaken,
   );
+  const trials = hiveCalls !== null && tool === "hive";
   const calls = toolCalls !== null && tool !== "hive";
   const followCall = usePageCall(web, tool, calls && pageOpen);
   const rooms = roomCard !== null && tool === "revoada";
@@ -401,6 +409,18 @@ export function ToolView({
     return true;
   };
 
+  const handleTrial = (data: string, from: string): boolean => {
+    const ask = readTrialRequest(data);
+    if (ask === null || !isSameHost(from, source.uri)) {
+      return false;
+    }
+    void tryCall()
+      .then((hears) => (hears ? "rings" : "deaf"))
+      .catch(() => "failed" as const)
+      .then((heard) => web.current?.injectJavaScript(answeringTrial(ask, heard)));
+    return true;
+  };
+
   const handleRoom = (data: string, from: string): boolean => {
     const request = readRoomRequest(data);
     if (!request || (request.do !== "arrive" && !isSameHost(from, source.uri))) {
@@ -443,6 +463,7 @@ export function ToolView({
                   Platform.OS === "ios" ? KEYBOARD_AWAY_SCRIPT : "",
                   calls ? PAGE_CALL_SCRIPT : "",
                   rooms ? PAGE_ROOM_SCRIPT : "",
+                  trials ? PAGE_TRIAL_SCRIPT : "",
                   record ? PAGE_RECORDER_SCRIPT + RECORD_BUTTON_SCRIPT : "",
                   reportPageScript(tool),
                 ].join("")}
@@ -474,6 +495,8 @@ export function ToolView({
                     handleShare(data, from) ||
                     handleTalks(data, from)
                   ) {
+                    return;
+                  } else if (trials && handleTrial(data, from)) {
                     return;
                   } else if (tool === "hive") {
                     handleHive(data, new URL(source.uri).host);
