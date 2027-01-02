@@ -4,7 +4,6 @@ import { Linking, ScrollView, type ScrollViewInstance, StyleSheet, Text } from "
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAccount } from "@/account/AccountProvider";
-import { tryCall } from "@/calls/calls";
 import { company } from "@/company/company";
 import { describePlaces } from "@/home/places";
 import { startChange } from "@/lock/lock";
@@ -15,20 +14,11 @@ import { colors, fonts } from "@/theme/theme";
 import { ToolIcon } from "@/tools/ToolIcon";
 import { TOOLS, TOOL_ORDER } from "@/tools/tools";
 
-import { hiveCalls } from "../../modules/hive-replies/calls";
 import { Panel, type PanelHandle } from "./Panel";
 import { SignOut, type SignOutStep } from "./SignOut";
 
 const APP_NAME = "Apiário";
 const APP_VERSION = Constants.expoConfig?.version ?? "";
-
-type Trial = "idle" | "coming" | "deaf";
-
-const TRIALS: Record<Trial, string> = {
-  idle: "Um chat pode ligar para você. Faça um teste, e o app pede o microfone.",
-  coming: "Tocando em instantes. Pode bloquear a tela.",
-  deaf: "Toca em instantes, mas o app não pode ouvir você. Libere o microfone e a fala nos ajustes do celular.",
-};
 
 const PROBLEMS: Partial<Record<NoticeProblem, { label: string; detail: string }>> = {
   "sign-in": {
@@ -79,14 +69,7 @@ export function SettingsPanel({
   const notices = useNotices();
   const account = useAccount();
   const [signOut, setSignOut] = useState<SignOutStep>("idle");
-  const [trial, setTrial] = useState<Trial>("idle");
   const problem = notices.problem ? PROBLEMS[notices.problem] : undefined;
-
-  const callMe = async () => {
-    setTrial("coming");
-    const hears = await tryCall().catch(() => false);
-    setTrial(hears ? "coming" : "deaf");
-  };
 
   const leave = async () => {
     setSignOut("leaving");
@@ -205,15 +188,6 @@ export function SettingsPanel({
                 onChange={(value) => notices.choose(tool, value)}
               />
             ))}
-            {hiveCalls && hiveAddress ? (
-              <ActionRow
-                divided
-                label="Ligações do Hive"
-                detail={TRIALS[trial]}
-                action="Testar"
-                onPress={() => void callMe()}
-              />
-            ) : null}
           </SettingGroup>
         )}
         <SettingGroup title="Geral">

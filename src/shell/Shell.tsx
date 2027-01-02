@@ -42,7 +42,7 @@ import { ArrangePanel } from "@/panels/ArrangePanel";
 import type { PanelHandle } from "@/panels/Panel";
 import { SearchPanel } from "@/panels/SearchPanel";
 import { SettingsPanel } from "@/panels/SettingsPanel";
-import { startAsPerson, type StartProblem } from "@/recorder/questions";
+import { startAsPerson } from "@/recorder/questions";
 import { RecordChip } from "@/recorder/RecordChip";
 import { RecordPanel } from "@/recorder/RecordPanel";
 import { canRecord, type RecordedMeeting } from "@/recorder/recordings";
@@ -57,6 +57,7 @@ import type { PageColors } from "@/toolview/pageColors";
 import { recordingPage } from "@/toolview/pageRecorder";
 import type { PageReport } from "@/toolview/pageReporter";
 import { ToolView, type ToolViewHandle } from "@/toolview/ToolView";
+import type { FailedStart } from "@/toolview/usePageRecorder";
 import { type Asked, askHive, askPolen, onAsked } from "@/widgets/asked";
 import { useWidgetPhone } from "@/widgets/useWidgetPhone";
 import { useWidgetState } from "@/widgets/useWidgetState";
@@ -77,6 +78,8 @@ const GROW = { duration: 500, easing: Easing.bezier(0.32, 0, 0.12, 1) };
 const SHRINK = { duration: 440, easing: Easing.bezier(0.3, 0, 0.1, 1) };
 const MENU_SPRING = { damping: 17, stiffness: 95, mass: 0.7 };
 const CHIP_SPACE = 84;
+const KEEPS_PAGE_AWAY: readonly string[] = ["offline", "signed-out"];
+const PAGE_TELLS_WITHIN_MS = 8000;
 
 function frameOrigin(frame: CellFrame): BloomOrigin {
   return {
@@ -157,8 +160,8 @@ export function Shell({
   const [arranging, setArranging] = useState(false);
   const [widgets, setWidgets] = useState<{ target: number | null } | null>(null);
   const [recordOpen, setRecordOpen] = useState(false);
-  const [recordProblem, setRecordProblem] = useState<StartProblem>();
-  const [recordMeeting, setRecordMeeting] = useState<RecordedMeeting>();
+  const [failedStart, setFailedStart] = useState<FailedStart | null>(null);
+  const [recordFailure, setRecordFailure] = useState<FailedStart | null>(null);
   const [pageRecords, setPageRecords] = useState(false);
   const [ready, setReady] = useState<Partial<Record<ToolId, boolean>>>({});
   const [pageColors, setPageColors] = useState(lastColors);
@@ -218,10 +221,11 @@ export function Shell({
   const openWidgets = useCallback(() => setWidgets({ target: null }), []);
 
   const openRecorder = useCallback(() => {
-    setRecordProblem(undefined);
-    setRecordMeeting(undefined);
+    setRecordFailure(null);
     setRecordOpen(true);
   }, []);
+
+  const forgetFailedStart = useCallback(() => setFailedStart(null), []);
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
@@ -341,16 +345,31 @@ export function Shell({
   };
 
   const recordNow = async (meeting?: RecordedMeeting) => {
+    setFailedStart(null);
     openPage("zumzum", recordingPage());
     const result = await startAsPerson(signIn, meeting).catch(() => "failed" as const);
     if (result === "started") {
       vibrateHold();
     } else if (result !== "canceled") {
-      setRecordProblem(result);
-      setRecordMeeting(meeting);
-      setRecordOpen(true);
+      setFailedStart({ problem: result, meeting });
     }
   };
+
+  useEffect(() => {
+    if (!failedStart) {
+      return;
+    }
+    const pageIsComing = pageRecords || !KEEPS_PAGE_AWAY.includes(failedStart.problem);
+    const timer = setTimeout(
+      () => {
+        setFailedStart(null);
+        setRecordFailure(failedStart);
+        setRecordOpen(true);
+      },
+      pageIsComing ? PAGE_TELLS_WITHIN_MS : 0,
+    );
+    return () => clearTimeout(timer);
+  }, [failedStart, pageRecords]);
 
   const leaveRecorder = () => {
     if (front !== "zumzum" || pageRecords) {
@@ -845,6 +864,8 @@ export function Shell({
                       onBackground={handleBackground}
                       onRecord={canRecord() ? openRecorder : undefined}
                       onRecorderTaken={setPageRecords}
+                      failedStart={failedStart}
+                      onFailedStartTold={forgetFailedStart}
                       onPageHold={leaveToPage}
                       onDemo={() => onDemo(true)}
                       onOpenTool={openPage}
@@ -894,8 +915,8 @@ export function Shell({
           <RecordPanel
             ref={recordHandle}
             recordings={recordings}
-            failed={recordProblem}
-            meeting={recordMeeting}
+            failed={recordFailure?.problem}
+            meeting={recordFailure?.meeting}
             onStarted={leaveRecorder}
             onOpenMeeting={(path) => {
               setRecordOpen(false);
