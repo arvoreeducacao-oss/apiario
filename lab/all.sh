@@ -10,8 +10,6 @@ xcrun simctl ui "$U" appearance dark
 s launchctl stop com.apple.SpringBoard; sleep 15
 fresh() { local p; p=$(s launchctl list | grep com.apple.InputUI | awk '{print $1}'); [ -n "$p" ] && [ "$p" != "-" ] && kill -9 "$p"; sleep 2; }
 clean() { for k in KeyboardLastUsed KeyboardLastUsedForLanguage KeyboardsCurrentAndNext; do s defaults delete com.apple.keyboard.preferences $k 2>/dev/null; done; fresh; }
-clean; bash lab/hand.sh "$U" shots photo 0 t globe q space photos t q space
-clean; bash lab/hand.sh "$U" shots away 0 t globe q space home t q space
-clean; bash lab/hand.sh "$U" shots searchphoto 0 s globe photos t q space
-clean; bash lab/hand.sh "$U" shots cycle 0 t globe q globe globe globe t space
-clean; bash lab/hand.sh "$U" shots native 0 note globe q photos note q home note
+clean; bash lab/hand.sh "$U" shots photo 0 s globe t q space q space photos t q space
+clean; bash lab/hand.sh "$U" shots away 0 s globe t q space home t q space
+clean; bash lab/hand.sh "$U" shots back 0 s t globe q space close t globe globe t
