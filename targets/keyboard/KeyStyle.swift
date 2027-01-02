@@ -9,7 +9,7 @@ struct KeyStyle {
   static let gap: CGFloat = 6
   static let strip: CGFloat = current.isGlass ? 17 : 0
   static let bar: CGFloat = 52 - strip
-  static let barLift: CGFloat = current.isGlass ? 7 : 2
+  static let barLift: CGFloat = current.isGlass ? 5 : 2
   static let foot: CGFloat = 3
 
   static let current: KeyStyle = {
