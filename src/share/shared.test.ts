@@ -1,5 +1,6 @@
 import type { SharedBatch } from "../../modules/share-inbox";
 import {
+  filesWaiting,
   forgetShared,
   giveShared,
   openedByShare,
@@ -74,6 +75,13 @@ describe("what a person shares into the app", () => {
       { kind: "end" },
     ]);
     expect(mockRemove).toHaveBeenCalledWith("batch-1");
+  });
+
+  it("says how many files wait, only for the tool they go to", () => {
+    expect(filesWaiting("polen")).toBe(0);
+    mockBatch = batchOf([{ name: "board.png", mime: "image/png", size: 3 }]);
+    expect(filesWaiting("polen")).toBe(1);
+    expect(filesWaiting("hive")).toBe(0);
   });
 
   it("tells the page when nothing waits, so it does not wait either", async () => {

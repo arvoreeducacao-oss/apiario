@@ -10,7 +10,8 @@ final class ShareViewController: UIViewController {
     openApp: { [weak self] in await self?.openApp() ?? false },
     close: { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
   )
-  private var started = false
+  private var appeared = false
+  private var waiting: [CheckedContinuation<Void, Never>] = []
 
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -29,16 +30,18 @@ final class ShareViewController: UIViewController {
       sheet.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
     ])
     sheet.didMove(toParent: self)
+    Task { await model.start() }
   }
 
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
-    guard !started else {
+    guard !appeared else {
       return
     }
-    started = true
+    appeared = true
     UIAccessibility.post(notification: .screenChanged, argument: nil)
-    Task { await model.start() }
+    waiting.forEach { $0.resume() }
+    waiting = []
   }
 
   override func viewDidDisappear(_ animated: Bool) {
@@ -46,7 +49,15 @@ final class ShareViewController: UIViewController {
     model.cancel()
   }
 
+  private func onScreen() async {
+    guard !appeared else {
+      return
+    }
+    await withCheckedContinuation { waiting.append($0) }
+  }
+
   private func openApp() async -> Bool {
+    await onScreen()
     guard let app = application(), let door = URL(string: "\(AppSettings.scheme)://share") else {
       return false
     }
