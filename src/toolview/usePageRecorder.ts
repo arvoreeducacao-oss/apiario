@@ -2,10 +2,11 @@ import { type RefObject, useEffect, useRef, useState, useSyncExternalStore } fro
 import { AppState, Linking } from "react-native";
 
 import { useAccount } from "@/account/AccountProvider";
-import { askDiscard, startAsPerson } from "@/recorder/questions";
+import { askDiscard, startAsPerson, type StartProblem } from "@/recorder/questions";
 import {
   currentView,
   pauseRecording,
+  type RecordedMeeting,
   recordingLevel,
   resumeRecording,
   retryRecording,
@@ -20,7 +21,10 @@ import {
   type RecorderRequest,
   showingView,
   tellingLevel,
+  tellingProblem,
 } from "./pageRecorder";
+
+export type FailedStart = { problem: StartProblem; meeting?: RecordedMeeting | undefined };
 
 const LEVEL_MS = 100;
 
@@ -28,12 +32,19 @@ const isListening = () => currentView().status?.state === "recording";
 
 export function usePageRecorder(
   web: RefObject<BrowserHandle | null>,
-  { open, shown }: { open: boolean; shown: boolean },
+  {
+    open,
+    shown,
+    failed,
+    onTold,
+  }: { open: boolean; shown: boolean; failed: FailedStart | null; onTold: () => void },
   onTaken: ((taken: boolean) => void) | undefined,
 ): (request: RecorderRequest) => void {
   const { signIn } = useAccount();
   const takes = useRef(0);
   const [take, setTake] = useState(0);
+  const [drawsProblems, setDrawsProblems] = useState(false);
+  const meeting = useRef<RecordedMeeting>(undefined);
   const taken = open && take > 0;
   const listening = useSyncExternalStore(subscribe, isListening);
 
@@ -59,6 +70,15 @@ export function usePageRecorder(
   }, [onTaken, take, taken, web]);
 
   useEffect(() => {
+    if (!taken || !drawsProblems || !failed) {
+      return;
+    }
+    meeting.current = failed.meeting;
+    web.current?.injectJavaScript(tellingProblem(failed.problem));
+    onTold();
+  }, [drawsProblems, failed, onTold, taken, web]);
+
+  useEffect(() => {
     if (!taken || !shown || !listening) {
       return;
     }
@@ -70,8 +90,10 @@ export function usePageRecorder(
     return () => clearInterval(timer);
   }, [listening, shown, taken, web]);
 
-  const start = async (ask: number) => {
-    const outcome = await startAsPerson(signIn).catch(() => "failed");
+  const start = async (ask: number, again: boolean) => {
+    const outcome = await startAsPerson(signIn, again ? meeting.current : undefined).catch(
+      () => "failed",
+    );
     web.current?.injectJavaScript(answeringStart(ask, outcome));
   };
 
@@ -83,9 +105,10 @@ export function usePageRecorder(
       case "take":
         takes.current += 1;
         setTake(takes.current);
+        setDrawsProblems(request.problems);
         return;
       case "start":
-        void start(request.ask);
+        void start(request.ask, request.again);
         return;
       case "pause":
         void pauseRecording().catch(() => undefined);
