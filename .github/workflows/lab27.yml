@@ -11,7 +11,6 @@ jobs:
       matrix:
         include:
           - { runner: xcode-27, system: iOS-27-2, phone: iPhone 18 Pro Max, name: "27" }
-          - { runner: macos-26, system: iOS-26, phone: iPhone 17 Pro Max, name: "26" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
