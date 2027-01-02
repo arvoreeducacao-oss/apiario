@@ -46,5 +46,5 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/keyboard"
           cp scripts/keyboard/check.swift "$RUNNER_TEMP/keyboard/main.swift"
-          swiftc -O -wmo targets/keyboard/{Lexicon,Pairs,Speller,TypedWord}.swift "$RUNNER_TEMP/keyboard/main.swift" -o "$RUNNER_TEMP/keyboard/check"
+          swiftc -O -wmo targets/keyboard/{Before,Lexicon,Pairs,Speller,Tongue,TypedWord}.swift "$RUNNER_TEMP/keyboard/main.swift" -o "$RUNNER_TEMP/keyboard/check"
           "$RUNNER_TEMP/keyboard/check" targets/keyboard/assets scripts/keyboard/slips.tsv

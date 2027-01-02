@@ -2,10 +2,15 @@ import Foundation
 
 let folder = URL(fileURLWithPath: CommandLine.arguments[1])
 let list = URL(fileURLWithPath: CommandLine.arguments[2])
-let speller = Speller(
-  [Lexicon(try Data(contentsOf: folder.appendingPathComponent("words.txt")))],
-  pairs: Pairs(try Data(contentsOf: folder.appendingPathComponent("pairs.txt")))
-)
+
+func asset(_ name: String) throws -> Data {
+  try Data(contentsOf: folder.appendingPathComponent("\(name).txt"))
+}
+
+let speller = Speller([
+  .portuguese(Lexicon(try asset("words-pt")), Pairs(try asset("pairs-pt"))),
+  .english(Lexicon(try asset("words-en")), Pairs(try asset("pairs-en"))),
+])
 
 var wrong = 0
 var all = 0
