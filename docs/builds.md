@@ -18,9 +18,9 @@ npx eas-cli build --profile preview --platform android
 
 Apple reads the compiled app and refuses a build with no purpose string for something the code mentions, even in a library. The photo text in `app.config.ts` is there for that: the app never asks for the photo library.
 
-## The four parts of the iPhone app
+## The five parts of the iPhone app
 
-The app and its three extensions, widgets, notices and share, use one app group, `group.` and the `app.id`. Each one has its own identifier and its own profile. The identifier of the app needs App Groups, Push Notifications with the broadcast capability, and Communication Notifications, which lets a notice show the initials of who wrote. The other three need App Groups. The extensions read the scheme and the notices address from the Info.plist of the app, in `targets/widgets/_shared/AppSettings.swift`.
+The app has four extensions: widgets, notices, share and keyboard. Each part has its own identifier and its own profile. All but the keyboard use one app group, `group.` and the `app.id`. The identifier of the app needs App Groups, Push Notifications with the broadcast capability, and Communication Notifications, which lets a notice show the initials of who wrote. The widgets, the notices and the share need App Groups. The keyboard needs nothing: what it reads is in its own keychain, in `targets/keyboard/shared/DictationAccess.swift`. The extensions read the scheme and the notices address from the Info.plist of the app, in `targets/widgets/_shared/AppSettings.swift`.
 
 ## Checks
 

@@ -1,0 +1,23 @@
+# Dictation
+
+On the iPhone, the app brings a keyboard that types and also writes what the person says, in any app. The audio goes to the notes tool, which answers with clean text, and the keyboard puts it where the cursor is.
+
+## The keyboard
+
+- It lives in `targets/keyboard`. The person adds it once in the settings of the iPhone, turns on full access and reaches it by the globe key. The setup is a page of the notes tool, because the dictation is hers. Settings, Ditado opens it, and the app lends it what it needs: see "The setup of the keyboard" in `docs/pages.md`. iOS does not tell the app that full access is on. The keyboard writes it down each time it opens, and the app looks for it every second while the page is on the screen.
+- It looks like the keyboard of the iPhone. The measures in `KeyStyle.swift`, `KeyPopups.swift` and the table in `KeyGlyph` come from screenshots of iOS 26, at 402 and 440 points wide. On iOS 27 the emoji key has the filled face of `Grin.swift` and 123 is bigger. Before iOS 26 the keys follow the older look: gray action keys and words on the space and return keys.
+- The keyboard of the system writes with SF Compact, which other apps cannot use. `KeyFace` narrows the system font, and gives it a little more weight, until each letter and sign matches.
+- iOS does not give a keyboard the touches that land on a transparent point. The whole keyboard has a background nobody can see, so the gaps between the keys and the gaps of the mark work too.
+- iOS puts its own globe and its own microphone under every keyboard. Right after a change of keyboard it also leaves 17 points above, until the keyboard opens again.
+- The bar on top has the mark of the notes tool and three suggestions. The mark sits at the right end and starts the dictation. It is not a microphone because iOS keeps its own right below. The suggestions come from the spell checker of the system, in `Words.swift`. By itself, the keyboard only fixes accents and the text replacements of the person. The delete key undoes the fix.
+- The key next to 123 opens the emojis, in `EmojiPad.swift`, with the measures of the iPhone panel. iOS does not let a keyboard open the one of the system. Holding an emoji offers its skin tones. The list in `EmojiList.swift` comes from `emoji-test.txt` of Unicode, without the ones an older iOS cannot draw. On iOS 27 the panel has the look of that version: bigger emojis in four rows, the icons of `TabIcon.swift` and the search on top. The search is in `EmojiSearch.swift` and `EmojiFinder.swift`. What the person types there stays in the keyboard, and the words in `EmojiWords.swift` are the Portuguese names and keywords of Unicode CLDR. Before iOS 27 there is no search.
+- The keyboard sends nothing of what the person types, and keeps only the last emojis and their skin tones, on the phone. Only the audio of a dictation leaves the phone, and the file is erased when the text arrives, when the person cancels and when the keyboard closes.
+- iOS does not let a keyboard record by itself. The recording happens in a web page nobody can see, in `EarPage.swift`, because WebKit captures the sound in a process of its own. The page asks for the microphone when the person touches the mark, sends the sound to `Ear.swift`, which writes the file, and stops by itself when the keyboard goes away. If iOS refuses the microphone, the bar shows the name of the error.
+
+## The key
+
+`modules/dictation` gives the keyboard the address and the token of the notes tool. Both stay in the keychain of the phone, in the group of the keyboard, which the app can reach too. The keyboard has no app group, so its identifier needs no capability at Apple. Signing out erases the key, and so does the first time a new install opens, because the keychain outlives the app.
+
+## The server
+
+`POST /api/app/dictation` of the notes tool takes a form with `audio`, `ms` and `language`, and `Authorization: Bearer` with the token of the app. It answers `{ "text": "..." }`, 401 when the token is no longer good and 422 when nobody spoke.

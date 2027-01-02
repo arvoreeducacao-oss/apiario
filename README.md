@@ -34,7 +34,7 @@ Copy `config/northwind.json` to `company.json` and change the values. [Every fie
 
 ## Learn more
 
-[Notices](docs/notices.md) · [Widgets](docs/widgets.md) · [Calls](docs/calls.md) · [What the app gives a page](docs/pages.md) · [The PIN](docs/pin.md) · [The demo](docs/demo.md) · [Builds](docs/builds.md) · [Working on Apiário](AGENTS.md)
+[Notices](docs/notices.md) · [Widgets](docs/widgets.md) · [Calls](docs/calls.md) · [Dictation](docs/dictation.md) · [What the app gives a page](docs/pages.md) · [The PIN](docs/pin.md) · [The demo](docs/demo.md) · [Builds](docs/builds.md) · [Working on Apiário](AGENTS.md)
 
 ## License
 

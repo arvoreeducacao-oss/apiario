@@ -20,6 +20,7 @@ import {
 } from "@/account/entry";
 import { tryCall } from "@/calls/calls";
 import { company } from "@/company/company";
+import { dictation } from "@/dictation/access";
 import {
   ASK_HIVE_CODE_SCRIPT,
   needsHiveKey,
@@ -46,6 +47,7 @@ import { destinationFor, homeOf, isSameHost } from "./navigation";
 import { Notice } from "./Notice";
 import { PAGE_BAR_SCRIPT, readBarRequest } from "./pageBar";
 import { PAGE_CALL_SCRIPT, readCallRequest } from "./pageCall";
+import { PAGE_DICTATION_SCRIPT, readDictationRequest } from "./pageDictation";
 import { PAGE_EDGES_SCRIPT, readEdgesRequest } from "./pageEdges";
 import { feel, PAGE_HAPTIC_SCRIPT, readPageTouch } from "./pageHaptic";
 import { isPageHold, PAGE_HOLD_SCRIPT } from "./pageHold";
@@ -64,6 +66,7 @@ import { SignIn } from "./SignIn";
 import { ToolBar } from "./ToolBar";
 import { usePageBar } from "./usePageBar";
 import { usePageCall } from "./usePageCall";
+import { usePageDictation } from "./usePageDictation";
 import { type FailedStart, usePageRecorder } from "./usePageRecorder";
 import { usePageRoom } from "./usePageRoom";
 
@@ -179,6 +182,8 @@ export function ToolView({
   const followCall = usePageCall(web, tool, calls && pageOpen);
   const rooms = roomCard !== null && tool === "revoada";
   const followRoom = usePageRoom(web, rooms && pageOpen);
+  const dictates = dictation !== null && tool === "zumzum";
+  const followDictation = usePageDictation(web, { open: dictates && pageOpen, shown });
 
   useImperativeHandle(ref, () => ({
     goBack: () => {
@@ -430,6 +435,15 @@ export function ToolView({
     return true;
   };
 
+  const handleDictation = (data: string, from: string): boolean => {
+    const request = readDictationRequest(data);
+    if (!request || !isSameHost(from, source.uri)) {
+      return false;
+    }
+    followDictation(request);
+    return true;
+  };
+
   return (
     <View style={[styles.fill, spaced]}>
       <View style={styles.fill}>
@@ -455,7 +469,9 @@ export function ToolView({
                 hideKeyboardAccessoryView={plainKeyboard}
                 setSupportMultipleWindows={false}
                 webviewDebuggingEnabled={__DEV__}
-                injectedJavaScriptBeforeContentLoaded={EARLY_SCRIPTS}
+                injectedJavaScriptBeforeContentLoaded={
+                  dictates ? EARLY_SCRIPTS + PAGE_DICTATION_SCRIPT : EARLY_SCRIPTS
+                }
                 injectedJavaScript={[
                   PAGE_HOLD_SCRIPT,
                   PAGE_HAPTIC_SCRIPT,
@@ -503,6 +519,8 @@ export function ToolView({
                   } else if (calls && handleCall(data, from)) {
                     return;
                   } else if (rooms && handleRoom(data, from)) {
+                    return;
+                  } else if (dictates && handleDictation(data, from)) {
                     return;
                   } else if (record && handleRecorder(data, from)) {
                     return;

@@ -16,6 +16,16 @@ The app records, keeps, seals and sends the audio. The page of ZumZum may draw t
 - The sign-in, the check of a new key and the question before the audio is deleted are always of the app. The page never receives the key.
 - Only the host of ZumZum is heard. A new page starts without the recording, and calls `take()` again.
 
+## The setup of the keyboard
+
+On the iPhone the app brings the keyboard of `docs/dictation.md`, and the page of ZumZum draws what is missing to use it. `PAGE_DICTATION_SCRIPT`, in `src/toolview/pageDictation.ts`, gives the page `window.toolsAppDictation` before the page starts. An app without the keyboard does not give it.
+
+- `open()` says the setup is on the screen. The app then gives the keyboard its key, asks for the microphone and looks at the state every second. `close()` ends it.
+- `view` is `null` until the first answer. Then it has `microphone` (`granted`, `denied` or `undetermined`), `keyboard`, `openAccess` and `connected`. `connected` is `null` while the app brings the key and `false` when it could not. Calling `open()` again tries again.
+- `toolsappdictation` tells each change, and `toolsappdictationready` tells that the object arrived.
+- `openSettings()` opens the settings of the app on the iPhone.
+- The page never receives the key, and only the host of ZumZum is heard.
+
 ## The trial call of the Hive
 
 Where the phone can ring, `PAGE_TRIAL_SCRIPT`, in `src/toolview/pageTrial.ts`, gives the page of the Hive `window.toolsAppTrialCall`. The page hears `toolsapptrialcallready` when it arrives.

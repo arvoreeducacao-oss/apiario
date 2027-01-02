@@ -1,5 +1,7 @@
 import * as SecureStore from "expo-secure-store";
 
+import { dictation } from "@/dictation/access";
+
 import { chooseAccount, forgetGoogle, renewCredential } from "./google";
 import { type Credential, isCompanyAccount, isUsable, type Person, readCredential } from "./idToken";
 
@@ -82,6 +84,7 @@ export async function saveZumZumToken(token: string | null): Promise<void> {
 
 export async function signOut(): Promise<void> {
   current = null;
+  dictation?.clear();
   await Promise.allSettled([
     SecureStore.deleteItemAsync(PERSON),
     SecureStore.deleteItemAsync(ZUMZUM_TOKEN),

@@ -28,6 +28,7 @@ import { continuePages, pageToRemember } from "@/data/recents";
 import type { RecentPage } from "@/data/types";
 import { demoAddress } from "@/demo/content";
 import { DemoTool } from "@/demo/DemoTool";
+import { dictation, dictationPage } from "@/dictation/access";
 import { vibrateHold, vibrateSelection } from "@/feedback/haptics";
 import { type HomeGeometry, HomeScreen, type Notice } from "@/home/HomeScreen";
 import { slotOf } from "@/home/places";
@@ -329,6 +330,8 @@ export function Shell({
   const openPage = (tool: ToolId, url: string | null) =>
     openTool(tool, { x: width / 2, y: height / 2, width: CELL.width }, url);
 
+  const openDictation = () => openPage("zumzum", dictationPage());
+
   const openDemoRecorder = () => openPage("zumzum", demoAddress("zumzum", "record"));
 
   const followRecording = () => {
@@ -575,7 +578,17 @@ export function Shell({
       return true;
     });
     return () => subscription.remove();
-  }, [arranging, closeMenu, closeTool, front, locked, menuOpen, panel, recordOpen, widgets]);
+  }, [
+    arranging,
+    closeMenu,
+    closeTool,
+    front,
+    locked,
+    menuOpen,
+    panel,
+    recordOpen,
+    widgets,
+  ]);
 
   useAnimatedReaction(
     () => hover.get(),
@@ -754,6 +767,7 @@ export function Shell({
             }}
             onArrange={openArrange}
             onWidgets={homeWidgets ? openWidgets : undefined}
+            onDictation={dictation && person && !demo ? openDictation : undefined}
             onClosed={closePanel}
           />
         ) : null}

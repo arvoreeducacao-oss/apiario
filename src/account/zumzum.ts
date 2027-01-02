@@ -1,5 +1,6 @@
 import Constants from "expo-constants";
 
+import { renewDictation } from "@/dictation/access";
 import { TOOLS } from "@/tools/tools";
 
 import { freshToken, readZumZumToken, saveZumZumToken } from "./account";
@@ -27,6 +28,7 @@ async function newToken(): Promise<string> {
     throw new Error(`ZumZum answered ${response.status}`);
   }
   await saveZumZumToken(body.token);
+  renewDictation(body.token);
   return body.token;
 }
 
@@ -53,6 +55,11 @@ async function sessionUrl(): Promise<string> {
     throw new SignedOut();
   }
   return url;
+}
+
+export async function zumzumToken(): Promise<string> {
+  const saved = await readZumZumToken();
+  return saved && (await sessionWith(saved)) ? saved : newToken();
 }
 
 export async function openZumZumSession(): Promise<string> {

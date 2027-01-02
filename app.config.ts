@@ -30,6 +30,8 @@ const PROJECT_NAME = "Apiario";
 const APP_NAME = "Apiário";
 const BACKGROUND = "#0B0705";
 const APP_GROUP = `group.${app.id}`;
+const APP_KEYCHAIN = [app.appleTeamId, app.id].filter(Boolean).join(".");
+const KEYBOARD_KEYCHAIN = `${APP_KEYCHAIN}.keyboard`;
 const FIREBASE_FILE = "./google-services.json";
 
 const firebaseFile =
@@ -97,6 +99,7 @@ const config: ExpoConfig = {
     usesBroadcastPushNotifications: true,
     entitlements: {
       "com.apple.security.application-groups": [APP_GROUP],
+      "keychain-access-groups": [APP_KEYCHAIN, KEYBOARD_KEYCHAIN],
       "com.apple.developer.usernotifications.communication": true,
     },
     privacyManifests: {
@@ -117,10 +120,11 @@ const config: ExpoConfig = {
         scheme: app.scheme,
         notices: company.notices,
         tools: company.tools.map(({ id }) => id).join(" "),
+        keyboardKeychain: KEYBOARD_KEYCHAIN,
       },
       ITSAppUsesNonExemptEncryption: false,
       NSMicrophoneUsageDescription:
-        "O microfone grava as reuniões no ZumZum, leva a sua voz às salas da Revoada e às ligações das ferramentas, e ouve você quando um chat do Hive liga.",
+        "O microfone grava as reuniões no ZumZum, escreve o que você dita, leva a sua voz às salas da Revoada e às ligações das ferramentas, e ouve você quando um chat do Hive liga.",
       NSCameraUsageDescription:
         "A câmera lê o QR code que conecta o seu Hive e mostra você nas salas da Revoada.",
       NSSpeechRecognitionUsageDescription:
