@@ -27,7 +27,7 @@ import {
   readHiveMessage,
   takeHiveKey,
 } from "@/notices/hiveKey";
-import { giveShared, shareEventOf } from "@/share/shared";
+import { filesWaiting, giveShared, shareEventOf } from "@/share/shared";
 import { keepTalks, readTalks } from "@/share/talks";
 import { isLight } from "@/theme/luminance";
 import { colors } from "@/theme/theme";
@@ -67,6 +67,7 @@ import { ToolBar } from "./ToolBar";
 import { usePageBar } from "./usePageBar";
 import { usePageCall } from "./usePageCall";
 import { usePageDictation } from "./usePageDictation";
+import { usePageOpen } from "./usePageOpen";
 import { type FailedStart, usePageRecorder } from "./usePageRecorder";
 import { usePageRoom } from "./usePageRoom";
 
@@ -142,8 +143,14 @@ export function ToolView({
   onRecorderTaken,
 }: ToolViewProps) {
   const { ready, person, enter } = useAccount();
-  const url = address ? homeOf(tool, address) : null;
   const web = useRef<BrowserHandle>(null);
+  const {
+    loaded: { url, turn },
+    leave: leavePage,
+    follow: followOpening,
+  } = usePageOpen(web, { url: address ? homeOf(tool, address) : null, visit }, () =>
+    filesWaiting(tool),
+  );
   const connect = useRef<HiveConnectHandle>(null);
   const canGoBack = useRef(false);
   const lastPage = useRef(url);
@@ -373,6 +380,9 @@ export function ToolView({
     return true;
   };
 
+  const handleOpening = (data: string, from: string): boolean =>
+    isSameHost(from, source.uri) && followOpening(data);
+
   const handleTalks = (data: string, from: string): boolean => {
     const talks = readTalks(data);
     if (!talks || !isSameHost(from, source.uri)) {
@@ -453,7 +463,7 @@ export function ToolView({
           <InsetShield style={styles.fill}>
             <KeyboardLook style={styles.fill} look={look}>
               <Browser
-                key={`${visit}-${attempt}`}
+                key={`${turn}-${attempt}`}
                 ref={web}
                 source={source}
                 style={styles.web}
@@ -511,6 +521,7 @@ export function ToolView({
                   } else if (
                     handleBar(data, from) ||
                     handleShare(data, from) ||
+                    handleOpening(data, from) ||
                     handleTalks(data, from)
                   ) {
                     return;
@@ -532,6 +543,7 @@ export function ToolView({
                     handlePolen(data);
                   }
                 }}
+                onLoadStart={leavePage}
                 onLoadEnd={() => {
                   fallback.current = setTimeout(() => onReady(tool), PAINT_LIMIT_MS);
                 }}

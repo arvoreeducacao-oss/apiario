@@ -91,6 +91,16 @@ The page asks, and `src/share` answers in pieces:
 
 Only the host of the tool the person chose is heard. Pólen asks with `polen-share-ready` and hears `polen-shared-content`, with the same pieces.
 
+## Open an address without loading the page again
+
+The app opens an address of a tool for what was shared, for a notice, for a call and for a widget. When the page of that tool is already loaded, it can go there by itself, so the person does not see it load again.
+
+1. The page posts `{"type":"tools-app-opens"}` when it can take an address.
+2. The app sends `toolsappopen` with `{url, files}` in the `detail`. `files` is how many shared files wait for that tool, so the page can keep their place. The files come as always, when the page asks for them.
+3. The page opens the address and posts `{"type":"tools-app-opened","url":"..."}` with the same `url`. When it cannot open it, it says nothing.
+
+With no answer in 2 seconds the app loads the address. It also loads it when the page never said `tools-app-opens`, when the host is another one and after each new load of the page. `src/toolview/usePageOpen.ts` holds these rules.
+
 ## The recent conversations of a tool
 
 What the drawer lists comes from the pages. A page posts the conversations the person may share into, each time they change:
