@@ -24,6 +24,10 @@ jobs:
           xcrun simctl spawn "$U" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
           xcrun simctl shutdown "$U"; xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b | tail -1
           xcrun simctl ui "$U" appearance dark
+          xcrun simctl spawn "$U" pluginkit -e use -i northwind.lab.keyboard
+          xcrun simctl spawn "$U" pluginkit -m -p com.apple.keyboard-service
+          clang -fobjc-arc -Wno-everything -framework Foundation lab/hw.m -o "$RUNNER_TEMP/hw" && "$RUNNER_TEMP/hw" "$U" "$(xcode-select -p)" | tail -1
+          xcrun simctl spawn "$U" defaults read -g AppleKeyboards
       - name: Look
         run: |
           xcrun simctl spawn "$U" log stream --style compact --predicate 'eventMessage CONTAINS "ROOM"' > shots-room.log & L=$!
@@ -39,4 +43,12 @@ jobs:
         with:
           name: shots
           path: shots
+          retention-days: 2
+      - run: tar -czf "$RUNNER_TEMP/lab.tgz" -C "$RUNNER_TEMP/out" Lab.app
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-app
+          path: ${{ runner.temp }}/lab.tgz
           retention-days: 2

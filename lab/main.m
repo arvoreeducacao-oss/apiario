@@ -62,6 +62,7 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   class_addMethod(quiet, @selector(textInputMode), (IMP)ModeOf, "@@:");
   objc_registerClassPair(quiet);
   object_setClass(content, quiet);
+  for (UITextInputMode *mode in UITextInputMode.activeInputModes) printf("MODE %s\n", [[mode valueForKey:@"identifier"] UTF8String]);
   steps = [NSProcessInfo.processInfo.environment[@"STEPS"] componentsSeparatedByString:@" "];
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:0]; });
 }
