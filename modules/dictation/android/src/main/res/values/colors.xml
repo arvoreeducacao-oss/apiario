@@ -1,0 +1,8 @@
+<resources>
+  <color name="dictation_surface">#FFFFFF</color>
+  <color name="dictation_ink">#1F2023</color>
+  <color name="dictation_soft">#4B4D55</color>
+  <color name="dictation_touch">#1F000000</color>
+  <color name="dictation_board">#ECEEF3</color>
+  <color name="dictation_key">#DDE0E7</color>
+</resources>

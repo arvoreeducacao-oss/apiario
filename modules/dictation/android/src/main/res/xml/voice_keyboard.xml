@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://schemas.android.com/apk/res/android">
+  <subtype
+    android:imeSubtypeExtraValue="requireNetworkConnectivity"
+    android:imeSubtypeLocale="pt_BR"
+    android:imeSubtypeMode="voice"
+    android:label="@string/dictation_language"
+    android:languageTag="pt-BR" />
+</input-method>

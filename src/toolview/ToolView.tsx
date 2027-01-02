@@ -47,7 +47,7 @@ import { destinationFor, homeOf, isSameHost } from "./navigation";
 import { Notice } from "./Notice";
 import { PAGE_BAR_SCRIPT, readBarRequest } from "./pageBar";
 import { PAGE_CALL_SCRIPT, readCallRequest } from "./pageCall";
-import { PAGE_DICTATION_SCRIPT, readDictationRequest } from "./pageDictation";
+import { pageDictationScript, readDictationRequest } from "./pageDictation";
 import { PAGE_EDGES_SCRIPT, readEdgesRequest } from "./pageEdges";
 import { feel, PAGE_HAPTIC_SCRIPT, readPageTouch } from "./pageHaptic";
 import { isPageHold, PAGE_HOLD_SCRIPT } from "./pageHold";
@@ -78,6 +78,8 @@ const EARLY_SCRIPTS = [
   SystemBar ? PAGE_BAR_SCRIPT : "",
   Platform.OS === "ios" ? PAGE_EDGES_SCRIPT : "",
 ].join("");
+
+const DICTATION_SCRIPT = pageDictationScript(Platform.OS === "android" ? "android" : "ios");
 
 type ToolViewProps = {
   ref?: Ref<ToolViewHandle>;
@@ -470,7 +472,7 @@ export function ToolView({
                 setSupportMultipleWindows={false}
                 webviewDebuggingEnabled={__DEV__}
                 injectedJavaScriptBeforeContentLoaded={
-                  dictates ? EARLY_SCRIPTS + PAGE_DICTATION_SCRIPT : EARLY_SCRIPTS
+                  dictates ? EARLY_SCRIPTS + DICTATION_SCRIPT : EARLY_SCRIPTS
                 }
                 injectedJavaScript={[
                   PAGE_HOLD_SCRIPT,

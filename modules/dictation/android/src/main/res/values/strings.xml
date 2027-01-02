@@ -1,0 +1,17 @@
+<resources>
+  <string name="dictation_name">Ditado do ZumZum</string>
+  <string name="dictation_confirm">Escrever o que eu disse</string>
+  <string name="dictation_listening">Ouvindo</string>
+  <string name="dictation_writing">Escrevendo</string>
+  <string name="dictation_again">De novo</string>
+  <string name="dictation_copied">O campo fechou. Copiei o texto para você colar.</string>
+  <string name="dictation_sign_in">Abra o Apiário e ligue o ditado nas Configurações.</string>
+  <string name="dictation_microphone">Libere o microfone do Apiário nos Ajustes.</string>
+  <string name="dictation_busy">O microfone não abriu. Veja se outro app está usando.</string>
+  <string name="dictation_silence">Não ouvi nada. Fale de novo.</string>
+  <string name="dictation_signed_out">Abra o Apiário para entrar de novo no ZumZum.</string>
+  <string name="dictation_offline">O texto não chegou. Confira a internet.</string>
+  <string name="dictation_language">Português, por voz</string>
+  <string name="dictation_secret">O ditado não escreve em campo de senha.</string>
+  <string name="dictation_back">Voltar ao teclado</string>
+</resources>

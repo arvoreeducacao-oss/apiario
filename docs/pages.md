@@ -18,12 +18,13 @@ The app records, keeps, seals and sends the audio. The page of ZumZum may draw t
 
 ## The setup of the keyboard
 
-On the iPhone the app brings the keyboard of `docs/dictation.md`, and the page of ZumZum draws what is missing to use it. `PAGE_DICTATION_SCRIPT`, in `src/toolview/pageDictation.ts`, gives the page `window.toolsAppDictation` before the page starts. An app without the keyboard does not give it.
+The app brings the keyboards of `docs/dictation.md`, and the page of ZumZum draws what is missing to use them. `pageDictationScript`, in `src/toolview/pageDictation.ts`, gives the page `window.toolsAppDictation` before the page starts. An app without the keyboard does not give it.
 
+- `phone` is `ios` or `android`. `version` is 1 on the iPhone and 2 on Android, because a page that knows only version 1 draws the steps of the iPhone.
 - `open()` says the setup is on the screen. The app then gives the keyboard its key, asks for the microphone and looks at the state every second. `close()` ends it.
-- `view` is `null` until the first answer. Then it has `microphone` (`granted`, `denied` or `undetermined`), `keyboard`, `openAccess` and `connected`. `connected` is `null` while the app brings the key and `false` when it could not. Calling `open()` again tries again.
+- `view` is `null` until the first answer. Then it has `microphone` (`granted`, `denied` or `undetermined`), `keyboard`, `openAccess` and `connected`. Android has no full access, so there `openAccess` is always `true`. `connected` is `null` while the app brings the key and `false` when it could not. Calling `open()` again tries again.
 - `toolsappdictation` tells each change, and `toolsappdictationready` tells that the object arrived.
-- `openSettings()` opens the settings of the app on the iPhone.
+- `openSettings()` opens the settings of the app. On Android, with the microphone on and the keyboard off, it opens the list of keyboards of the phone.
 - The page never receives the key, and only the host of ZumZum is heard.
 
 ## The trial call of the Hive

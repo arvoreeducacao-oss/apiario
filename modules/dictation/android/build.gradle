@@ -1,0 +1,23 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+def listed = (findProperty('apiario.tools') ?: '').toString().split(' ') as List
+
+group = 'app.apiario'
+version = '1.0.0'
+
+android {
+  namespace "app.apiario.dictation"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    manifestPlaceholders.put('dictates', listed.contains('zumzum').toString())
+  }
+}
+
+dependencies {
+  implementation project(':home-widgets')
+  implementation 'androidx.core:core-ktx:1.17.0'
+}
