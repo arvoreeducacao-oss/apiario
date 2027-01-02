@@ -7,6 +7,7 @@ const SIZE = 30;
 const RING = 64;
 const MOVE = 0.2;
 const PRESS = 0.07;
+const REST = 0.25;
 
 export type Touch = { at: number; x: number; y: number; holds?: number };
 
@@ -20,18 +21,20 @@ export function GuideFinger({ at, touches }: GuideFingerProps) {
     if (!target) {
       return { opacity: 0 };
     }
-    const from = touches[next - 1] ?? target;
-    const way = interpolate(now, [target.at - MOVE - PRESS, target.at - PRESS], [0, 1], "clamp");
+    const before = touches[next - 1];
+    const from = before ?? target;
+    const leaves = target.at - MOVE - PRESS;
+    const way = interpolate(now, [leaves, target.at - PRESS], [0, 1], "clamp");
     const eased = way * way * (3 - 2 * way);
     const end = target.at + (target.holds ?? 0);
-    const seen = interpolate(
-      now,
-      [target.at - MOVE - PRESS, target.at - MOVE, end + PRESS, end + PRESS * 2],
-      [next > 0 ? 1 : 0, 1, 1, next === -1 ? 0 : 1],
-      "clamp",
-    );
+    const lifted = before ? before.at + (before.holds ?? 0) + PRESS : 0;
+    const rests = next === 0 || leaves - lifted > REST;
+    const arriving = rests ? interpolate(now, [leaves, leaves + PRESS], [0, 1], "clamp") : 1;
+    const leaving =
+      next === 0 ? 0 : interpolate(now, [lifted, lifted + PRESS], [1, 0], "clamp");
+    const gone = interpolate(now, [end + PRESS, end + PRESS * 2], [1, 0], "clamp");
     return {
-      opacity: seen,
+      opacity: next === -1 ? gone : Math.max(arriving, leaving),
       transform: [
         { translateX: from.x + (target.x - from.x) * eased - SIZE / 2 },
         { translateY: from.y + (target.y - from.y) * eased - SIZE / 2 },

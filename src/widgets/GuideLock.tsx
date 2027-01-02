@@ -12,10 +12,10 @@ import { type Clock, Pill, Sheet } from "./GuidePieces";
 const LANDS = 2.76;
 const TOUCHES: readonly Touch[] = [
   { at: 0.3, x: 179, y: 262, holds: 0.4 },
-  { at: 1.4, x: 179, y: 307 },
+  { at: 1.4, x: 238, y: 314 },
   { at: 2.14, x: 179, y: 181 },
-  { at: 2.64, x: 179, y: 164 },
-  { at: 3.62, x: 262, y: 304 },
+  { at: 2.64, x: 262, y: 186 },
+  { at: 3.62, x: 312, y: 306 },
 ];
 
 type GuideLockProps = Clock & { widget: GuideWidget };
@@ -92,7 +92,7 @@ export function GuideLock({ at, widget }: GuideLockProps) {
         </Animated.View>
       </Animated.View>
       <Animated.View style={[styles.customize, customize]}>
-        <Pill text="Personalizar" />
+        <Pill solid text="Personalizar" />
       </Animated.View>
       <Sheet at={at} from={2.18} to={2.7}>
         <View style={styles.offered}>

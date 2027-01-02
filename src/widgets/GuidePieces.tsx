@@ -95,10 +95,16 @@ export function Bubble({ at, from, to, x, y, width, rows }: BubbleProps) {
   );
 }
 
-export function Pill({ text, strong = false }: { text: string; strong?: boolean }) {
+type PillProps = { text: string; solid?: boolean; strong?: boolean };
+
+export function Pill({ text, solid = false, strong = false }: PillProps) {
   return (
-    <View style={[styles.pill, strong && styles.pillStrong]}>
-      <Text allowFontScaling={false} numberOfLines={1} style={[styles.pillText, strong && styles.pillTextStrong]}>
+    <View style={[styles.pill, solid && styles.pillSolid, strong && styles.pillStrong]}>
+      <Text
+        allowFontScaling={false}
+        numberOfLines={1}
+        style={[styles.pillText, strong && styles.pillTextStrong]}
+      >
         {text}
       </Text>
     </View>
@@ -117,7 +123,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    backgroundColor: "#241A15",
+    backgroundColor: "#40322B",
   },
   search: {
     alignSelf: "stretch",
@@ -155,6 +161,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: "rgba(255, 255, 255, 0.24)",
   },
+  pillSolid: { backgroundColor: "#4A4048" },
   pillStrong: { height: 44, paddingHorizontal: 24, borderRadius: 22, backgroundColor: "#FFF9F4" },
   pillText: { fontFamily: fonts.semibold, fontSize: 14, color: "#FFF9F4" },
   pillTextStrong: { fontSize: 15, color: "#1B120C" },

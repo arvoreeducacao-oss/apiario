@@ -56,6 +56,7 @@ import type { PageColors } from "@/toolview/pageColors";
 import { recordingPage } from "@/toolview/pageRecorder";
 import type { PageReport } from "@/toolview/pageReporter";
 import { ToolView, type ToolViewHandle } from "@/toolview/ToolView";
+import type { FailedStart } from "@/toolview/usePageRecorder";
 import { type Asked, askHive, askPolen, onAsked } from "@/widgets/asked";
 import { useWidgetPhone } from "@/widgets/useWidgetPhone";
 import { useWidgetState } from "@/widgets/useWidgetState";

@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     backgroundColor: "rgba(255, 255, 255, 0.2)",
   },
-  lockWide: { width: 142, height: 60, justifyContent: "center" },
+  lockWide: { height: 60, justifyContent: "center" },
   lockTitle: { fontFamily: fonts.extrabold, fontSize: 13, lineHeight: 18, color: "#FFFFFF" },
   lockText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 20, color: "#FFFFFF" },
   lockFaint: {

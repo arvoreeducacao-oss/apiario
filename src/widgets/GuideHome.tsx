@@ -16,14 +16,17 @@ const PLACES = [0, 1, 2, 3, 4, 5].map((place) => ({
 const ROOM = 136;
 const SMALL_WIDTH = 120;
 const LANDS = 2.76;
-const TOUCHES: readonly Touch[] = [
+const touchesOf = (held: number): readonly Touch[] => [
   { at: 0.3, x: 282, y: 290, holds: 0.4 },
-  { at: 1.32, x: 48, y: 27 },
-  { at: 1.74, x: 104, y: 71 },
-  { at: 2.62, x: 179, y: 292 },
-  { at: 3.28, x: 96, y: 116, holds: 0.2 },
-  { at: 3.76, x: 104, y: 205 },
+  { at: 1.32, x: 88, y: 34 },
+  { at: 1.74, x: 194, y: 73 },
+  { at: 2.08, x: 262, y: 70 },
+  { at: 2.62, x: 264, y: 304 },
+  { at: 3.28, x: held, y: 150, holds: 0.2 },
+  { at: 3.76, x: 172, y: 207 },
 ];
+
+const TOUCHES = { wide: touchesOf(252), small: touchesOf(122) };
 
 type GuideHomeProps = Clock & { widget: GuideWidget };
 
@@ -92,7 +95,7 @@ export function GuideHome({ at, widget }: GuideHomeProps) {
         </View>
       </Sheet>
       <Bubble at={at} from={3.44} to={3.82} x={20} y={184} width={180} rows={["Editar Widget"]} />
-      <GuideFinger at={at} touches={TOUCHES} />
+      <GuideFinger at={at} touches={wide ? TOUCHES.wide : TOUCHES.small} />
     </Animated.View>
   );
 }
