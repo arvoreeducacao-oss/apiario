@@ -39,6 +39,8 @@ class Dictation(
       onStep(next)
     }
 
+  val hasBarelyStarted: Boolean get() = step == Step.Listening && ear.elapsedMs < SHORTEST_MS
+
   val canSendAgain: Boolean get() = (step as? Step.Told)?.again == true
 
   private val beat = object : Runnable {

@@ -38,7 +38,7 @@ class Ear(private val context: Context) {
 
   fun open(onEnd: () -> Unit): Boolean {
     forget()
-    val opened = newRecorder()
+    val opened = runCatching(::newRecorder).getOrNull() ?: return false
     return runCatching {
       opened.run {
         setAudioSource(MediaRecorder.AudioSource.MIC)

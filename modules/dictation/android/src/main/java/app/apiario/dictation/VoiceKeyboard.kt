@@ -72,6 +72,7 @@ class VoiceKeyboard : InputMethodService() {
 
   override fun onFinishInputView(finishingInput: Boolean) {
     super.onFinishInputView(finishingInput)
+    if (isOpening || dictation?.hasBarelyStarted == true) hasListened = false
     isOpening = false
     dictation?.leave()
   }
