@@ -1,8 +1,8 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
-import { AppState, Linking } from "react-native";
+import { AppState } from "react-native";
 
 import { zumzumToken } from "@/account/zumzum";
-import { allowDictation, dictation } from "@/dictation/access";
+import { allowDictation, dictation, openDictationSettings } from "@/dictation/access";
 
 import type { BrowserHandle } from "./Browser";
 import { type DictationRequest, dictationView, showingDictation } from "./pageDictation";
@@ -74,7 +74,7 @@ export function usePageDictation(
         setAsked(false);
         return;
       case "settings":
-        void Linking.openSettings().catch(() => undefined);
+        openDictationSettings();
     }
   };
 }

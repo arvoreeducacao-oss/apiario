@@ -12,6 +12,7 @@ type DictationModule = {
   allowMicrophone: () => Promise<boolean>;
   save: (site: string, token: string) => void;
   clear: () => void;
+  openKeyboards?: () => void;
 };
 
 export const dictation = requireOptionalNativeModule<DictationModule>("Dictation");

@@ -64,9 +64,14 @@ internal object Cover : Application.ActivityLifecycleCallbacks {
 
   private fun putAwayDialogs(app: View) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
-    val dialogs = WindowInspector.getGlobalWindowViews().filter { it !== app && it.visibility == View.VISIBLE }
+    val dialogs = WindowInspector.getGlobalWindowViews().filter { it !== app && it.visibility == View.VISIBLE && it.isOfApp() }
     dialogs.forEach { it.visibility = View.GONE }
     putAway = (putAway.filter { it.isAttachedToWindow } + dialogs).distinct()
+  }
+
+  private fun View.isOfApp(): Boolean {
+    val type = (layoutParams as? WindowManager.LayoutParams)?.type ?: return true
+    return type <= WindowManager.LayoutParams.LAST_SUB_WINDOW
   }
 
   fun focusLost(app: View) {

@@ -6,9 +6,13 @@ export type PageDictationView = Pick<DictationState, "microphone" | "keyboard" |
 
 export type DictationRequest = { do: "open" | "close" | "settings" };
 
+export type DictationPhone = "ios" | "android";
+
 const ASKED = ["open", "close", "settings"] as const;
 
-export const PAGE_DICTATION_SCRIPT = `
+const VERSION: Record<DictationPhone, number> = { ios: 1, android: 2 };
+
+export const pageDictationScript = (phone: DictationPhone): string => `
 (function () {
   if (window.toolsAppDictation) { return true; }
   function ask(what) {
@@ -18,7 +22,8 @@ export const PAGE_DICTATION_SCRIPT = `
     window.dispatchEvent(new CustomEvent(name, { detail: detail }));
   }
   var dictation = {
-    version: 1,
+    version: ${VERSION[phone]},
+    phone: "${phone}",
     view: null,
     open: function () { ask("open"); },
     close: function () { ask("close"); },
