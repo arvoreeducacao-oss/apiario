@@ -30,8 +30,10 @@ export function hasOwnName({ tool, title }: Pick<RecentPage, "tool" | "title">):
 
 const LOGIN_PATH = /\/(login|log-in|signin|sign-in|auth|oauth|entrar)(\/|$)/i;
 
-function isSharePage(tool: ToolId, { pathname, search, hash }: URL): boolean {
-  const page = TOOLS[tool].sharePage?.replace("={share}", "");
+function isSharePage(tool: ToolId, { pathname, search, searchParams, hash }: URL): boolean {
+  const page = TOOLS[tool].sharePage
+    ?.replace("={share}", "")
+    .replace("{files}", searchParams.get("share") ?? "");
   return `${pathname}${search}${hash.split("=")[0]}` === page;
 }
 

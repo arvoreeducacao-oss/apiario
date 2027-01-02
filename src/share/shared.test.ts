@@ -182,22 +182,22 @@ describe("the page each tool opens with what was shared", () => {
     ["polen", "https://polen.northwind.example/?compose=share"],
     ["zumzum", "https://zumzum.northwind.example/share"],
     ["propolis", "https://propolis.northwind.example/new?share=1"],
-    ["hive", "https://hive-ana.northwind.example/phone/?new=share"],
+    ["hive", "https://hive-ana.northwind.example/phone/?new=share&share=2"],
     ["revoada", "https://revoada.northwind.example/#share=batch-1"],
   ])("is known for %s", (tool, address) => {
     const hive = "https://hive-ana.northwind.example/phone/";
-    expect(shareAddress({ id: "batch-1", tool, talk: null }, hive)).toBe(address);
+    expect(shareAddress({ id: "batch-1", tool, talk: null, files: 2 }, hive)).toBe(address);
   });
 
   it.each([
     ["polen", "https://polen.northwind.example/c/a%2Fb?compose=share"],
     ["propolis", "https://propolis.northwind.example/r/a%2Fb?share=1"],
-    ["hive", "https://hive-ana.northwind.example/phone/?open=a%2Fb&share=1"],
+    ["hive", "https://hive-ana.northwind.example/phone/?open=a%2Fb&share=2"],
     ["revoada", "https://revoada.northwind.example/#share=batch-1&to=a%2Fb"],
     ["zumzum", "https://zumzum.northwind.example/share"],
   ])("opens the conversation the person chose in %s", (tool, address) => {
     const hive = "https://hive-ana.northwind.example/phone/";
-    expect(shareAddress({ id: "batch-1", tool, talk: "a/b" }, hive)).toBe(address);
+    expect(shareAddress({ id: "batch-1", tool, talk: "a/b", files: 2 }, hive)).toBe(address);
   });
 
   it.each([
@@ -211,7 +211,7 @@ describe("the page each tool opens with what was shared", () => {
   });
 
   it("is missing when there is no Hive yet, or when the tool takes nothing", () => {
-    expect(shareAddress({ id: "batch-1", tool: "hive", talk: null }, null)).toBeNull();
-    expect(shareAddress({ id: "batch-1", tool: "wiki", talk: null }, null)).toBeNull();
+    expect(shareAddress({ id: "batch-1", tool: "hive", talk: null, files: 1 }, null)).toBeNull();
+    expect(shareAddress({ id: "batch-1", tool: "wiki", talk: null, files: 1 }, null)).toBeNull();
   });
 });

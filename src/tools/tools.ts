@@ -40,8 +40,8 @@ const BUILT_IN: Record<string, Look> = {
     name: "Hive",
     glow: "#F05A35",
     page: "#0C0C0C",
-    sharePage: "/phone/?new=share",
-    talkPage: "/phone/?open={talk}&share=1",
+    sharePage: "/phone/?new=share&share={files}",
+    talkPage: "/phone/?open={talk}&share={files}",
     openTalkPage: "/phone/?open={talk}",
   },
   polen: {

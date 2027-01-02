@@ -23,11 +23,14 @@ struct ShareSheet: View {
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    .opacity(model.shows ? 1 : 0)
+    .animation(still ? nil : .easeOut(duration: 0.2), value: model.shows)
     .background(Look.card.ignoresSafeArea())
     .foregroundStyle(Look.ink)
     .tint(Look.honey)
     .animation(motion, value: searching)
     .animation(motion, value: model.step)
+    .accessibilityHidden(!model.shows)
     .accessibilityAction(.escape, model.cancel)
   }
 

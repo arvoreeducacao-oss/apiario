@@ -20,12 +20,12 @@ type Part =
   | { kind: "chunk"; base64: string }
   | { kind: "end" };
 
-export type Shared = { id: string; tool: ToolId; talk: string | null };
+export type Shared = { id: string; tool: ToolId; talk: string | null; files: number };
 
 const toolOf = ({ tool }: SharedBatch): ToolId => (isTool(tool) ? tool : FIRST_TOOL);
 
 export function shareAddress(
-  { id, tool, talk }: Shared,
+  { id, tool, talk, files }: Shared,
   hiveAddress: string | null,
 ): string | null {
   const { url, sharePage, talkPage } = TOOLS[tool];
@@ -34,7 +34,10 @@ export function shareAddress(
   if (!home || !page) {
     return null;
   }
-  const path = page.replace("{share}", id).replace("{talk}", encodeURIComponent(talk ?? ""));
+  const path = page
+    .replace("{share}", id)
+    .replace("{files}", String(files))
+    .replace("{talk}", encodeURIComponent(talk ?? ""));
   return `${new URL(home).origin}${path}`;
 }
 
@@ -57,7 +60,12 @@ export function onShared(open: (shared: Shared) => void): () => void {
     const batch = shareInbox?.waiting();
     if (batch && batch.id !== last) {
       last = batch.id;
-      open({ id: batch.id, tool: toolOf(batch), talk: batch.talk || null });
+      open({
+        id: batch.id,
+        tool: toolOf(batch),
+        talk: batch.talk || null,
+        files: batch.files.length,
+      });
     }
   };
 
