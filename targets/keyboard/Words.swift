@@ -4,63 +4,77 @@ final class Words {
   static let openers = ["Eu", "Não", "O"]
   static let followers = ["de", "é", "e"]
 
-  private let checker = UITextChecker()
-  private let language: String
-  private var shortcuts: [String: String] = [:]
+  private static let keptKey = "kept-words"
+  private static let mostKept = 500
+  private static let nameCost = 132
+  private static let keptCost = 108
 
-  init(language: String = "pt_BR") {
-    let known = UITextChecker.availableLanguages
-    self.language = known.contains(language) ? language : known.first { $0.hasPrefix("pt") } ?? language
+  private let queue = DispatchQueue(label: "keyboard.words", qos: .userInitiated)
+  private var speller: Speller?
+  private var base: (words: Lexicon, pairs: Pairs)?
+  private var shortcuts: [String: String] = [:]
+  private var names: [String] = []
+  private var kept = UserDefaults.standard.stringArray(forKey: Words.keptKey) ?? []
+
+  func open(then ready: @escaping () -> Void) {
+    queue.async { [weak self] in
+      guard let words = Self.read("words"), let pairs = Self.read("pairs") else {
+        return
+      }
+      let base = (words: Lexicon(words), pairs: Pairs(pairs))
+      DispatchQueue.main.async {
+        self?.base = base
+        self?.gather()
+        ready()
+      }
+    }
   }
 
   func learn(_ lexicon: UILexicon) {
+    let entries = lexicon.entries.map { (typed: $0.userInput.lowercased(), whole: $0.documentText) }
     shortcuts = Dictionary(
-      lexicon.entries.map { ($0.userInput.lowercased(), $0.documentText) }, uniquingKeysWith: { first, _ in first }
+      entries.filter { $0.typed != $0.whole.lowercased() }.map { ($0.typed, $0.whole) },
+      uniquingKeysWith: { first, _ in first }
     )
+    names = entries.map(\.whole).filter { $0.count > 1 && $0.allSatisfy(\.isLetter) }
+    gather()
   }
 
-  func fix(_ word: String) -> String? {
-    if let whole = shortcuts[word.lowercased()], whole.lowercased() != word.lowercased() {
-      return whole
+  func keep(_ word: String) {
+    let word = word.lowercased()
+    guard word.count > 1, !kept.contains(word) else {
+      return
     }
-    guard word.count > 1, isUnknown(word) else {
-      return nil
+    kept = Array((kept + [word]).suffix(Self.mostKept))
+    UserDefaults.standard.set(kept, forKey: Self.keptKey)
+    gather()
+  }
+
+  func read(_ word: String, taps: [Tap], after before: String?) -> Speller.Reading {
+    var reading = speller?.read(word, taps: taps, after: before) ?? Speller.Reading()
+    if let whole = shortcuts[word.lowercased()] {
+      reading.fix = whole
+    } else if kept.contains(word.lowercased()) {
+      reading.fix = nil
     }
-    return guesses(word).first { Self.plain($0) == Self.plain(word) }
+    return reading
   }
 
-  func near(_ word: String, limit: Int) -> [String] {
-    let fixes = word.count > 1 && isUnknown(word) ? guesses(word) : []
-    let range = NSRange(location: 0, length: (word as NSString).length)
-    let longer = checker.completions(forPartialWordRange: range, in: word, language: language) ?? []
-    var seen: Set<String> = [word.lowercased()]
-    return (fixes + longer.map { Self.cased($0, like: word) })
-      .filter { seen.insert($0.lowercased()).inserted }
-      .prefix(limit)
-      .map { $0 }
+  func next(after word: String?) -> [String] {
+    let next = speller?.next(after: word, limit: 3) ?? []
+    return next.count == 3 ? next : word == nil ? Self.openers : Self.followers
   }
 
-  private func isUnknown(_ word: String) -> Bool {
-    let range = NSRange(location: 0, length: (word as NSString).length)
-    return checker.rangeOfMisspelledWord(in: word, range: range, startingAt: 0, wrap: false, language: language)
-      .location != NSNotFound
-  }
-
-  private func guesses(_ word: String) -> [String] {
-    let range = NSRange(location: 0, length: (word as NSString).length)
-    return (checker.guesses(forWordRange: range, in: word, language: language) ?? [])
-      .map { Self.cased($0, like: word) }
-  }
-
-  static func cased(_ guess: String, like word: String) -> String {
-    guard word.first?.isUppercase == true else {
-      return guess
+  private func gather() {
+    guard let base else {
+      return
     }
-    return word.count > 1 && word == word.uppercased()
-      ? guess.uppercased() : guess.prefix(1).uppercased() + guess.dropFirst()
+    let own = names.map { ($0, Self.nameCost) } + kept.map { ($0, Self.keptCost) }
+    speller = Speller(own.isEmpty ? [base.words] : [base.words, Lexicon(own)], pairs: base.pairs)
   }
 
-  private static func plain(_ word: String) -> String {
-    word.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "pt_BR"))
+  private static func read(_ name: String) -> Data? {
+    let bundle = Bundle(for: Words.self)
+    return bundle.url(forResource: name, withExtension: "txt").flatMap { try? Data(contentsOf: $0) }
   }
 }

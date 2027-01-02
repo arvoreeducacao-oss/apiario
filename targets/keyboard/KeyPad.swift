@@ -5,7 +5,8 @@ final class KeyPadView: UIView {
   private struct Hold {
     let key: Key
     let frame: CGRect
-    var start: CGFloat = 0
+    let at: CGPoint
+    var start: CGFloat
     var alternates: [String] = []
     var popup: UIView?
     var timer: Timer?
@@ -17,7 +18,7 @@ final class KeyPadView: UIView {
   private static let cursorDelay = 0.5
   private static let cursorStep: CGFloat = 9
 
-  var onKey: (Key) -> Void = { _ in }
+  var onKey: (Key, Tap?) -> Void = { _, _ in }
   var onGlobe: (UIView, UIEvent) -> Void = { _, _ in }
   var onCursor: (Int) -> Void = { _ in }
 
@@ -75,7 +76,7 @@ final class KeyPadView: UIView {
       scale: max(traitCollection.displayScale, 1)
     )
     caps.forEach { $0.removeFromSuperview() }
-    caps = layout.keys.map { KeyCap($0, look: look) { [weak self] key in self?.onKey(key) } }
+    caps = layout.keys.map { KeyCap($0, look: look) { [weak self] key in self?.onKey(key, nil) } }
     caps.forEach { insertSubview($0, at: 0) }
     let colors = KeyColors(dark: look.dark)
     globe.isHidden = layout.globe == nil
@@ -140,7 +141,8 @@ final class KeyPadView: UIView {
   private func begin(_ touch: UITouch, at index: Int) {
     let key = layout.keys[index].key
     let frame = layout.keys[index].frame
-    holds[touch] = Hold(key: key, frame: frame, start: touch.location(in: self).x)
+    let at = touch.location(in: self)
+    holds[touch] = Hold(key: key, frame: frame, at: at, start: at.x)
     caps[index].highlight(true)
     UIDevice.current.playInputClick()
     switch key {
@@ -155,10 +157,10 @@ final class KeyPadView: UIView {
         holds[touch]?.timer = after(Self.accentDelay) { [weak self] in self?.offer(alternates, to: touch) }
       }
     case .delete:
-      onKey(.delete)
+      onKey(.delete, nil)
       holds[touch]?.timer = after(Self.repeatDelay) { [weak self] in self?.keepDeleting(touch) }
     case .shift, .plane:
-      onKey(key)
+      onKey(key, nil)
     case .space:
       holds[touch]?.timer = after(Self.cursorDelay) { [weak self] in self?.holdCursor(touch) }
     case .enter, .emoji:
@@ -174,11 +176,21 @@ final class KeyPadView: UIView {
     switch hold.key {
     case .letter(let letter):
       let chosen = (hold.popup as? AlternatesView)?.chosen ?? 0
-      onKey(.letter(hold.alternates.isEmpty ? letter : hold.alternates[chosen]))
-    case .space: onKey(.space)
-    case .enter: onKey(.enter)
-    case .emoji: onKey(.emoji)
+      onKey(.letter(hold.alternates.isEmpty ? letter : hold.alternates[chosen]), chosen == 0 ? tap(letter, hold) : nil)
+    case .space: onKey(.space, nil)
+    case .enter: onKey(.enter, nil)
+    case .emoji: onKey(.emoji, nil)
     case .shift, .delete, .plane: break
+    }
+  }
+
+  private func tap(_ letter: String, _ hold: Hold) -> Tap? {
+    letter.first.map {
+      Tap(
+        letter: $0,
+        across: Float((hold.at.x - hold.frame.midX) / (hold.frame.width + KeyStyle.gap)),
+        down: Float((hold.at.y - hold.frame.midY) / layout.pitch)
+      )
     }
   }
 
@@ -235,7 +247,7 @@ final class KeyPadView: UIView {
     guard holds[touch] != nil else {
       return
     }
-    onKey(.delete)
+    onKey(.delete, nil)
     holds[touch]?.timer = after(Self.repeatEvery) { [weak self] in self?.keepDeleting(touch) }
   }
 

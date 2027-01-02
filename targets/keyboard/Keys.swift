@@ -45,12 +45,14 @@ struct PlacedKey {
 struct KeyLayout {
   let keys: [PlacedKey]
   let globe: CGRect?
+  let pitch: CGFloat
 
   init(plane: KeyPlane, showsGlobe: Bool, showsEmoji: Bool, size: CGSize, scale: CGFloat, style: KeyStyle = .current) {
     let gap = KeyStyle.gap
     let side = style.side
     let between = KeyStyle.between(isShort: size.height < 180)
     let pitch = (size.height - KeyStyle.foot + between) / 4
+    self.pitch = pitch
     let height = pitch - between
     let width = (size.width - 2 * side - 9 * gap) / 10
     let wide = 1.36 * width

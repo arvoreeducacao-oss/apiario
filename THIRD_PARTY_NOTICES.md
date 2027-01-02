@@ -108,6 +108,16 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
+## Android dictionaries
+
+The words of the iPhone keyboard (`targets/keyboard/assets/words.txt`) come from the Brazilian Portuguese and American English dictionaries of the Android keyboard, LatinIME. `scripts/keyboard/words.mjs` leaves the rare ones out and changes how each word is weighed.
+
+Copyright (c) 2008, The Android Open Source Project. Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+## Tatoeba
+
+How often each word appears, in `targets/keyboard/assets/words.txt`, and which word follows another, in `targets/keyboard/assets/pairs.txt`, were counted in the Portuguese sentences of [Tatoeba](https://tatoeba.org), by its contributors, under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). No sentence is included.
+
 ## Twilio Voice SDK, only if you turn it on
 
 The build downloads the Twilio Voice SDK when `app.twilioCalls` is `true` in `company.json`. It is not open source: it comes under the [Twilio Terms of Service](https://www.twilio.com/legal/tos). Without it, a tool still places and receives calls through its own server.

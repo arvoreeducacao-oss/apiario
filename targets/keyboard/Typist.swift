@@ -4,6 +4,7 @@ import UIKit
 struct Suggestion: Equatable {
   let text: String
   var isTyped = false
+  var isFix = false
 }
 
 final class Typist: ObservableObject {
@@ -13,8 +14,12 @@ final class Typist: ObservableObject {
     case locked
   }
 
+  private typealias Fix = (typed: String, whole: String, end: String)
+
   private static let doubleTap = 0.35
   private static let fullStop = 0.7
+  private static let enders = ".!?…"
+  private static let mostTaps = 40
   private static let closers = ".,?!:;)…"
 
   @Published private(set) var shift = Shift.off
@@ -27,17 +32,24 @@ final class Typist: ObservableObject {
   @Published private(set) var written = ""
   @Published private(set) var suggestions: [Suggestion] = []
 
-  let words = Words()
+  private let words = Words()
   let emojis = EmojiMemory()
   private let proxy: () -> UITextDocumentProxy
   private var shiftAt = Date.distantPast
   private var spaceAt = Date.distantPast
-  private var fixed: (typed: String, whole: String)?
-  private var kept: Set<String> = []
+  private var fixed: Fix?
+  private var taps: [Tap] = []
+  private var reading: (word: String, before: String?, whole: Speller.Reading)?
   private var spacedByItself = false
 
   init(proxy: @escaping () -> UITextDocumentProxy) {
     self.proxy = proxy
+    words.open { [weak self] in self?.settle() }
+  }
+
+  func learn(_ lexicon: UILexicon) {
+    words.learn(lexicon)
+    reading = nil
   }
 
   func refresh(style: UIUserInterfaceStyle) {
@@ -82,14 +94,14 @@ final class Typist: ObservableObject {
     settle()
   }
 
-  func press(_ key: Key) {
+  func press(_ key: Key, tap: Tap? = nil) {
     if let query {
       look(for: query, adding: key)
       return
     }
     forget()
     let document = proxy()
-    let undoable = fixed
+    let correction = fixed
     let wasSpaced = spacedByItself
     if key.writes {
       fixed = nil
@@ -98,10 +110,11 @@ final class Typist: ObservableObject {
     switch key {
     case .letter(let letter):
       type(letter, in: document, afterOwnSpace: wasSpaced)
+      touch(letter, tap)
     case .shift:
       turnShift()
     case .delete:
-      delete(in: document, undoing: undoable)
+      delete(in: document, after: correction)
     case .space:
       space(in: document)
     case .enter:
@@ -118,10 +131,13 @@ final class Typist: ObservableObject {
 
   func accept(_ suggestion: Suggestion) {
     let document = proxy()
-    let word = currentWord(in: document)
+    let back = suggestion.isTyped ? wayBack(in: document)?.whole : nil
+    let word = back ?? currentWord(in: document)
     if suggestion.isTyped {
-      kept.insert(word.lowercased())
-    } else {
+      words.keep(suggestion.text)
+      reading = nil
+    }
+    if suggestion.text != word {
       word.forEach { _ in document.deleteBackward() }
       document.insertText(suggestion.text)
     }
@@ -193,14 +209,19 @@ final class Typist: ObservableObject {
     if letter == "'" { plane = .letters }
   }
 
-  private func delete(in document: UITextDocumentProxy, undoing correction: (typed: String, whole: String)?) {
-    guard let correction, document.documentContextBeforeInput?.hasSuffix(correction.whole) == true else {
-      document.deleteBackward()
+  private func touch(_ letter: String, _ tap: Tap?) {
+    guard let first = letter.first, first.isLetter else {
       return
     }
-    correction.whole.forEach { _ in document.deleteBackward() }
-    document.insertText(correction.typed)
-    kept.insert(correction.typed.lowercased())
+    taps = taps.suffix(Self.mostTaps) + [tap ?? Tap(letter: first, across: 0, down: 0)]
+  }
+
+  private func delete(in document: UITextDocumentProxy, after correction: Fix?) {
+    if !taps.isEmpty, document.documentContextBeforeInput?.last?.isLetter == true { taps.removeLast() }
+    if let correction, !correction.end.isEmpty, ends(document, with: correction.whole + correction.end) {
+      fixed = (typed: correction.typed, whole: correction.whole, end: "")
+    }
+    document.deleteBackward()
   }
 
   private func space(in document: UITextDocumentProxy) {
@@ -221,12 +242,20 @@ final class Typist: ObservableObject {
 
   private func correct(in document: UITextDocumentProxy, adding end: String) {
     let word = currentWord(in: document)
-    guard helps(document), !word.isEmpty, !kept.contains(word.lowercased()), let whole = words.fix(word) else {
+    guard helps(document), !word.isEmpty, let whole = read(word, in: document).fix, whole != word else {
       return
     }
     word.forEach { _ in document.deleteBackward() }
     document.insertText(whole)
-    fixed = (typed: word, whole: whole + end)
+    fixed = (typed: word, whole: whole, end: end)
+  }
+
+  private func read(_ word: String, in document: UITextDocumentProxy) -> Speller.Reading {
+    let before = wordBefore(word, in: document)
+    if let reading, reading.word == word, reading.before == before { return reading.whole }
+    let whole = words.read(word, taps: Array(taps.suffix(Lexicon.key(word).count)), after: before)
+    reading = (word, before, whole)
+    return whole
   }
 
   private func settle() {
@@ -239,18 +268,25 @@ final class Typist: ObservableObject {
 
   private func suggest() {
     let document = proxy()
-    let next = helps(document) ? options(for: currentWord(in: document)) : []
+    let next = helps(document) ? options(in: document) : []
     if next != suggestions { suggestions = next }
   }
 
-  private func options(for word: String) -> [Suggestion] {
-    guard !word.isEmpty else {
-      return (shift == .off ? Words.followers : Words.openers).map { Suggestion(text: $0) }
+  private func options(in document: UITextDocumentProxy) -> [Suggestion] {
+    let word = currentWord(in: document)
+    if let back = wayBack(in: document) {
+      let others = word.isEmpty ? [] : read(word, in: document).others
+      return [Suggestion(text: back.typed, isTyped: true)] + others.prefix(2).map { Suggestion(text: $0) }
     }
-    let fix = kept.contains(word.lowercased()) ? nil : words.fix(word)
-    let others = words.near(word, limit: 3).filter { $0 != fix }
-    return [Suggestion(text: word, isTyped: true)]
-      + ((fix.map { [$0] } ?? []) + others).prefix(2).map { Suggestion(text: $0) }
+    guard !word.isEmpty else {
+      return words.next(after: wordBefore(word, in: document)).map {
+        Suggestion(text: shift == .off ? $0 : $0.prefix(1).uppercased() + $0.dropFirst())
+      }
+    }
+    let reading = read(word, in: document)
+    let fix = reading.fix.map { [Suggestion(text: $0, isFix: true)] } ?? []
+    let others = reading.others.map { Suggestion(text: $0) }
+    return [Suggestion(text: word, isTyped: true)] + (fix + others).prefix(2)
   }
 
   private func helps(_ document: UITextDocumentProxy) -> Bool {
@@ -263,9 +299,26 @@ final class Typist: ObservableObject {
     }
   }
 
+  private func wayBack(in document: UITextDocumentProxy) -> Fix? {
+    fixed.flatMap { $0.end.isEmpty && ends(document, with: $0.whole) ? $0 : nil }
+  }
+
+  private func ends(_ document: UITextDocumentProxy, with text: String) -> Bool {
+    document.documentContextBeforeInput?.hasSuffix(text) == true
+  }
+
   private func currentWord(in document: UITextDocumentProxy) -> String {
     let before = document.documentContextBeforeInput ?? ""
     return String(before.reversed().prefix { $0.isLetter || $0 == "-" }.reversed())
+  }
+
+  private func wordBefore(_ word: String, in document: UITextDocumentProxy) -> String? {
+    let before = (document.documentContextBeforeInput ?? "").dropLast(word.count)
+    let text = before.reversed().drop { $0 == " " }
+    guard let last = text.first, !last.isNewline, !Self.enders.contains(last) else {
+      return nil
+    }
+    return last.isLetter ? String(text.prefix { $0.isLetter || $0 == "-" }.reversed()) : String(last)
   }
 
   private func turnShift() {
@@ -303,6 +356,6 @@ final class Typist: ObservableObject {
     }
     if last.isNewline { return true }
     let word = before.reversed().first { !$0.isWhitespace }
-    return word.map { ".!?…".contains($0) } ?? true
+    return word.map { Self.enders.contains($0) } ?? true
   }
 }
