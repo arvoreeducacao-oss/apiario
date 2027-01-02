@@ -12,4 +12,4 @@ fresh() { local p; p=$(s launchctl list | grep com.apple.InputUI | awk '{print $
 clean() { for k in KeyboardLastUsed KeyboardLastUsedForLanguage KeyboardsCurrentAndNext; do s defaults delete com.apple.keyboard.preferences $k 2>/dev/null; done; fresh; }
 clean; bash lab/hand.sh "$U" shots photo 0 s globe t q space q space photos t q space
 clean; bash lab/hand.sh "$U" shots away 0 s globe t q space home t q space
-clean; bash lab/hand.sh "$U" shots back 0 s t globe q space close t globe globe t
+clean; bash lab/hand.sh "$U" shots back 0 s t globe q space close t

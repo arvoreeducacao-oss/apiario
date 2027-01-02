@@ -10,9 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { runner: xcode-27, system: iOS-27-0, phone: iPhone 18 Pro Max, name: "27" }
+          - { runner: xcode-27, system: iOS-27-2, phone: iPhone 18 Pro Max, name: "27" }
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Headers
