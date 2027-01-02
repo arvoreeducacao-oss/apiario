@@ -26,13 +26,19 @@ final class ShareModel: ObservableObject {
   }
 
   private static let settles: TimeInterval = 0.8
+  private static let patience: Duration = .milliseconds(900)
 
-  @Published private(set) var step = Step.choosing
+  @Published private(set) var step = Step.choosing {
+    didSet {
+      if case .leaving = step {} else { shows = true }
+    }
+  }
   @Published private(set) var draft: Draft?
   @Published private(set) var kind: SharedKind
   @Published private(set) var count: Int
   @Published private(set) var destinations: [Destination]
   @Published private(set) var suggested: Talk?
+  @Published private(set) var shows = true
   @Published private var shelf: TalkShelf
 
   private let incoming: Incoming
@@ -59,6 +65,7 @@ final class ShareModel: ObservableObject {
     if let suggested, destinations.contains(where: { $0.rawValue == suggested.tool }) {
       self.suggested = suggested
       step = .leaving(.talk(suggested))
+      shows = false
     }
   }
 
@@ -66,6 +73,14 @@ final class ShareModel: ObservableObject {
     async let news: Void = refresh()
     await read()
     await news
+  }
+
+  func showIfSlow() async {
+    guard !shows else {
+      return
+    }
+    try? await Task.sleep(for: Self.patience)
+    shows = true
   }
 
   func talks(_ asked: String) -> [Talk] {

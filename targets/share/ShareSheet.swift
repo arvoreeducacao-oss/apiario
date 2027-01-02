@@ -28,6 +28,9 @@ struct ShareSheet: View {
     .tint(Look.honey)
     .animation(motion, value: searching)
     .animation(motion, value: model.step)
+    .opacity(model.shows ? 1 : 0)
+    .animation(still ? nil : .easeOut(duration: 0.2), value: model.shows)
+    .accessibilityHidden(!model.shows)
     .accessibilityAction(.escape, model.cancel)
   }
 

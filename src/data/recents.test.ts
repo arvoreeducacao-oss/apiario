@@ -148,6 +148,7 @@ describe("stored pages", () => {
     const open = (tool: RecentPage["tool"], url: string) =>
       pageToRemember(tool, { title: "Áudio compartilhado", heading: "", url }, 0);
     expect(open("zumzum", "https://zumzum.northwind.example/share")).toBeNull();
+    expect(open("hive", "https://hive-ana.northwind.example/phone/?new=share&share=2")).toBeNull();
     expect(open("revoada", "https://revoada.northwind.example/#share=1f0c")).toBeNull();
     expect(open("revoada", "https://revoada.northwind.example/#share=1f0c&to=general")).toBeNull();
     expect(open("zumzum", "https://zumzum.northwind.example/meetings/7")).not.toBeNull();
