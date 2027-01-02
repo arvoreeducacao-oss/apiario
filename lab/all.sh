@@ -10,11 +10,10 @@ xcrun simctl ui "$U" appearance dark
 s launchctl stop com.apple.SpringBoard; sleep 15
 fresh() { local p; p=$(s launchctl list | grep com.apple.InputUI | awk '{print $1}'); [ -n "$p" ] && [ "$p" != "-" ] && kill -9 "$p"; sleep 2; }
 go() { fresh; bash lab/run.sh "$U" shots "$1" "$2" 0 "northwind.lab.${3:-keyboard}"; }
-go alone "ours:note blur ours:plain blur ours:note"
 go after "apple:note blur ours:note blur ours:plain blur ours:note"
-go afterplain "apple:plain blur ours:plain blur ours:note"
+go afterplain "apple:plain blur ours:plain blur ours:note blur ours:plain"
 go swap "apple:note ours:note blur ours:note"
-go back "ours:note blur apple:note blur ours:note blur ours:plain"
-for k in many closed symbols mute fixed; do go "$k" "apple:note blur ours:note blur ours:plain" "$k"; done
+go swapplain "apple:plain ours:plain blur ours:note"
+for k in many closed mute fixed; do go "$k" "apple:note blur ours:note blur ours:plain" "$k"; done
 s defaults write com.apple.keyboard.preferences KeyboardPrediction -bool false
 go quiet "apple:note blur ours:note blur ours:plain"
