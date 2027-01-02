@@ -110,13 +110,13 @@ authorization of the copyright holder.
 
 ## Android dictionaries
 
-The words of the iPhone keyboard (`targets/keyboard/assets/words.txt`) come from the Brazilian Portuguese and American English dictionaries of the Android keyboard, LatinIME. `scripts/keyboard/words.mjs` leaves the rare ones out and changes how each word is weighed.
+The words of the iPhone keyboard (`words-pt.txt` and `words-en.txt`, in `targets/keyboard/assets`) come from the Brazilian Portuguese and American English dictionaries of the Android keyboard, LatinIME. `scripts/keyboard/words.mjs` leaves the rare ones out and changes how each word is weighed.
 
 Copyright (c) 2008, The Android Open Source Project. Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
 
 ## Tatoeba
 
-How often each word appears, in `targets/keyboard/assets/words.txt`, and which word follows another, in `targets/keyboard/assets/pairs.txt`, were counted in the Portuguese sentences of [Tatoeba](https://tatoeba.org), by its contributors, under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). No sentence is included.
+How often each word appears, in the same two files, and which word follows another, in `pairs-pt.txt` and `pairs-en.txt`, were counted in the Portuguese and English sentences of [Tatoeba](https://tatoeba.org), by its contributors, under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). No sentence is included.
 
 ## Twilio Voice SDK, only if you turn it on
 

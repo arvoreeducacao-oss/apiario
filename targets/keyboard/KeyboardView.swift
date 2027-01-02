@@ -37,23 +37,22 @@ struct KeyboardView: View {
     HStack(spacing: 0) {
       if case .stuck(let reason, let again) = dictation.step {
         problem(reason, again: again)
+        line
       } else if !typist.written.isEmpty {
         slot("Desfazer", action: typist.undo)
-        line
         Color.clear
-        line
         Color.clear
       } else {
         ForEach(0..<3, id: \.self) { place in
-          if place > 0 { line.opacity(isFix(place) || isFix(place - 1) ? 0 : 1) }
+          if place > 0 { line.opacity(isParted(place) ? 1 : 0) }
           if let suggestion = typist.suggestions.dropFirst(place).first {
             slot(suggestion)
           } else {
             Color.clear
           }
         }
+        line.opacity(typist.suggestions.count > 2 ? 1 : 0)
       }
-      line
       Button {
         typist.forget()
         dictation.leave()
@@ -79,8 +78,9 @@ struct KeyboardView: View {
       .frame(width: 1, height: 24)
   }
 
-  private func isFix(_ place: Int) -> Bool {
-    typist.suggestions.indices.contains(place) && typist.suggestions[place].isFix
+  private func isParted(_ place: Int) -> Bool {
+    let sides = typist.suggestions.dropFirst(place - 1).prefix(2)
+    return sides.count == 2 && !sides.contains(where: \.isFix)
   }
 
   private func slot(_ suggestion: Suggestion) -> some View {
