@@ -7,7 +7,9 @@ struct KeyStyle {
   let isGlass: Bool
 
   static let gap: CGFloat = 6
-  static let bar: CGFloat = 52
+  static let strip: CGFloat = current.isGlass ? 17 : 0
+  static let bar: CGFloat = 52 - strip
+  static let barLift: CGFloat = current.isGlass ? 5 : 2
   static let foot: CGFloat = 3
 
   static let current: KeyStyle = {
@@ -22,7 +24,7 @@ struct KeyStyle {
     return false
   }()
 
-  static let emojiExtra: CGFloat = isNewest ? 52.5 : 0
+  static let emojiExtra: CGFloat = strip + (isNewest ? 52.5 : 0)
 
   static func height(width: CGFloat, isShort: Bool) -> CGFloat {
     let pitch: CGFloat = isShort ? 40 : width >= 414 ? 56 : 54

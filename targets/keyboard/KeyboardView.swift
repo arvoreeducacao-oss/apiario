@@ -61,21 +61,22 @@ struct KeyboardView: View {
         DictationMark()
           .opacity(typist.dark ? 0.64 : 0.76)
           .frame(width: 18, height: 18)
-          .frame(width: 54, height: 48)
+          .frame(width: 54)
+          .frame(maxHeight: .infinity)
+          .padding(.bottom, KeyStyle.barLift)
           .contentShape(Rectangle())
       }
       .accessibilityLabel("Ditar")
     }
     .buttonStyle(.plain)
-    .frame(height: 48)
-    .padding(.top, 1)
-    .frame(height: KeyStyle.bar, alignment: .top)
+    .frame(height: KeyStyle.bar)
   }
 
   private var line: some View {
     Rectangle()
       .fill(typist.dark ? Color.white.opacity(0.12) : Color.black.opacity(0.08))
       .frame(width: 1, height: 24)
+      .padding(.bottom, KeyStyle.barLift)
   }
 
   private func isParted(_ place: Int) -> Bool {
@@ -92,7 +93,10 @@ struct KeyboardView: View {
     }
     .background {
       if suggestion.isFix {
-        Capsule(style: .continuous).fill(Color.white.opacity(typist.dark ? 0.26 : 0.31)).frame(height: 38)
+        Capsule(style: .continuous)
+          .fill(Color.white.opacity(typist.dark ? 0.26 : 0.31))
+          .frame(height: KeyStyle.current.isGlass ? 28 : 38)
+          .padding(.bottom, KeyStyle.barLift)
       }
     }
   }
@@ -106,6 +110,7 @@ struct KeyboardView: View {
         .opacity(opacity ?? (typist.dark ? 0.64 : 0.76))
         .padding(.horizontal, 6)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.bottom, KeyStyle.barLift)
         .contentShape(Rectangle())
     }
   }
@@ -122,10 +127,11 @@ struct KeyboardView: View {
     if again {
       Button("Tentar de novo", action: dictation.send)
         .font(.system(size: 15, weight: .semibold))
-        .frame(minHeight: 44)
+        .frame(maxHeight: .infinity)
     }
     Button(action: dictation.leave) {
-      Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).frame(width: 44, height: 44)
+      Image(systemName: "xmark").font(.system(size: 15, weight: .semibold)).frame(width: 44)
+        .frame(maxHeight: .infinity)
         .contentShape(Rectangle())
     }
     .accessibilityLabel("Fechar o aviso")
