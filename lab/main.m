@@ -79,7 +79,7 @@ static id ModeOf(id me, SEL at) { return Mode(); }
     [page evaluateJavaScript:@"document.activeElement.blur()" completionHandler:nil];
     [self.view endEditing:YES];
   } else if ([what isEqual:@"text"]) {
-    [page evaluateJavaScript:[NSString stringWithFormat:@"document.execCommand('insertText',false,'%@')", @"Empty States ali "] completionHandler:nil];
+    [page evaluateJavaScript:[NSString stringWithFormat:@"document.execCommand('insertText',false,'%@')", [arg isEqual:@"en"] ? @"I think this is a good ide" : @"O teclado novo "] completionHandler:nil];
   } else if ([what isEqual:@"photos"]) {
     PHPickerViewController *picker = [[PHPickerViewController alloc] initWithConfiguration:[PHPickerConfiguration new]];
     picker.delegate = self;

@@ -1,9 +1,6 @@
 import UIKit
 
 final class Words {
-  static let openers = ["Eu", "Não", "O"]
-  static let followers = ["de", "é", "e"]
-
   private static let keptKey = "kept-words"
   private static let mostKept = 500
   private static let nameCost = 132
@@ -11,21 +8,23 @@ final class Words {
 
   private let queue = DispatchQueue(label: "keyboard.words", qos: .userInitiated)
   private var speller: Speller?
-  private var base: (words: Lexicon, pairs: Pairs)?
+  private var tongues: [Tongue] = []
   private var shortcuts: [String: String] = [:]
   private var names: [String] = []
   private var kept = UserDefaults.standard.stringArray(forKey: Words.keptKey) ?? []
 
   func open(then ready: @escaping () -> Void) {
     queue.async { [weak self] in
-      guard let words = Self.read("words"), let pairs = Self.read("pairs") else {
-        return
-      }
-      let base = (words: Lexicon(words), pairs: Pairs(pairs))
-      DispatchQueue.main.async {
-        self?.base = base
-        self?.gather()
-        ready()
+      for (name, tongue) in [("pt", Tongue.portuguese), ("en", Tongue.english)] {
+        guard let words = Self.read("words-\(name)"), let pairs = Self.read("pairs-\(name)") else {
+          continue
+        }
+        let tongue = tongue(Lexicon(words), Pairs(pairs))
+        DispatchQueue.main.async {
+          self?.tongues.append(tongue)
+          self?.gather()
+          ready()
+        }
       }
     }
   }
@@ -50,8 +49,8 @@ final class Words {
     gather()
   }
 
-  func read(_ word: String, taps: [Tap], after before: String?) -> Speller.Reading {
-    var reading = speller?.read(word, taps: taps, after: before) ?? Speller.Reading()
+  func read(_ word: String, taps: [Tap], after text: String) -> Speller.Reading {
+    var reading = speller?.read(word, taps: taps, after: text) ?? Speller.Reading()
     if let whole = shortcuts[word.lowercased()] {
       reading.fix = whole
     } else if kept.contains(word.lowercased()) {
@@ -60,17 +59,14 @@ final class Words {
     return reading
   }
 
-  func next(after word: String?) -> [String] {
-    let next = speller?.next(after: word, limit: 3) ?? []
-    return next.count == 3 ? next : word == nil ? Self.openers : Self.followers
-  }
+  func next(after text: String) -> [String] { speller?.next(after: text, limit: 3) ?? [] }
 
   private func gather() {
-    guard let base else {
+    guard !tongues.isEmpty else {
       return
     }
     let own = names.map { ($0, Self.nameCost) } + kept.map { ($0, Self.keptCost) }
-    speller = Speller(own.isEmpty ? [base.words] : [base.words, Lexicon(own)], pairs: base.pairs)
+    speller = Speller(tongues, own: own.isEmpty ? nil : Lexicon(own))
   }
 
   private static func read(_ name: String) -> Data? {

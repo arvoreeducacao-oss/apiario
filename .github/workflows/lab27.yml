@@ -26,9 +26,13 @@ jobs:
           xcrun simctl ui "$U" appearance dark
       - name: Look
         run: |
+          xcrun simctl spawn "$U" log stream --style compact --predicate 'eventMessage CONTAINS "ROOM"' > shots-room.log & L=$!
+          sleep 2
           bash lab/run.sh "$U" shots fresh "ours:s blur ours:t text blur ours:t"
           bash lab/run.sh "$U" shots after "apple:s blur ours:s blur ours:t text blur ours:t photos ours:t blur ours:note apple:t"
           bash lab/run.sh "$U" shots bar "ours:s blur ours:t" 1
+          bash lab/run.sh "$U" shots english "apple:t blur ours:t text:en"
+          kill $L; cp shots-room.log shots/room.log
           grep -h "^SHOT\|^FRAME" shots/*.log | head -80
       - uses: actions/upload-artifact@v4
         if: always()

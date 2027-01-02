@@ -1,6 +1,7 @@
 import Combine
 import SwiftUI
 import UIKit
+import os
 
 final class ClickingInputView: UIInputView, UIInputViewAudioFeedback {
   var enableInputClicksWhenVisible: Bool { true }
@@ -57,6 +58,7 @@ final class KeyboardViewController: UIInputViewController {
 
   override func viewWillAppear(_ animated: Bool) {
     super.viewWillAppear(animated)
+    room("will")
     DictationStore.hasOpenAccess = hasFullAccess
     host?.rootView = content(showsGlobe: needsInputModeSwitchKey)
     typist.refresh(style: traitCollection.userInterfaceStyle)
@@ -64,12 +66,26 @@ final class KeyboardViewController: UIInputViewController {
 
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
+    room("did")
+    for after in [0.3, 1.5] { DispatchQueue.main.asyncAfter(deadline: .now() + after) { [weak self] in self?.room("after \(after)") } }
     dictation.settle(in: view)
   }
 
   override func viewWillLayoutSubviews() {
     super.viewWillLayoutSubviews()
+    room("layout")
     fit()
+  }
+
+  private func room(_ when: String) {
+    var chain: [String] = []
+    var at: UIView? = view
+    while let now = at {
+      chain.append(String(format: "%@ %.1f+%.1f", String(describing: type(of: now)), now.frame.minY, now.bounds.height))
+      at = now.superview
+    }
+    let text = "ROOM \(when) const=\(height?.constant ?? 0) safe=\(view.safeAreaInsets.top)/\(view.safeAreaInsets.bottom) screen=\(view.window?.screen.bounds.height ?? 0) modes=\(UITextInputMode.activeInputModes.count) primary=\(primaryLanguage ?? "-") auto=\(textDocumentProxy.autocorrectionType?.rawValue ?? -1) pred=\(textDocumentProxy.inlinePredictionType?.rawValue ?? -1) type=\(textDocumentProxy.keyboardType?.rawValue ?? -1) | " + chain.joined(separator: " < ")
+    Logger(subsystem: "northwind.lab", category: "room").notice("\(text, privacy: .public)")
   }
 
   private func fit() {

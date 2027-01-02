@@ -1,0 +1,3824 @@
+Adriano	could 13
+Africa	and 22
+African	countries 31
+Algeria	is 30	and 32	for 35	become 36	to 36	in 38	have 39	has 44	was 44	need 45	a 47	with 49	are 53	on 53
+Algerian	government 28	economy 42	dinar 43	flag 44	army 46	city 46
+Algerians	are 19
+Algiers	to 26	for 29	is 31	and 35	in 36
+Alice	was 17	are 23	all 27	wasn't 31	were 34	to 38
+Amanda	to 24
+Amelia	to 23	was 34
+America	is 28
+American	and 43
+Americans	are 27
+Anna	to 28
+April	of 20
+Arabic	and 24
+Australia	with 21	for 26	next 27	last 35	in 40	to 42	now 43	until 43	this 45	on 46	a 47	by 48	three 49	is 49	when 50	all 51	and 52	anymore 52	as 52	at 52	before 54	together 54	tomorrow 55	the 55
+Berber	language 27	in 36	teacher 36	is 40	class 41	at 41	words 45	with 45	to 47	dictionary 47	and 47	word 48	as 49	vocabulary 50	for 51	dialect 52	classes 53	test 54	every 55	dialects 55	speakers 56
+Blida	Atlas 1
+Brazil	is 18
+Cairo	to 19
+Canadian	citizen 34
+Carlos	is 15
+Catholic	church 19
+China	and 22	is 30	are 32
+Chinese	food 21	restaurant 36	characters 38	and 40	people 42
+Christmas	tree 25	present 32	presents 33	Eve 34	with 38	party 42	is 43	in 43	shopping 44
+Christopher	Columbus 3
+Dan	Anderson 18
+Donald	Trump 11
+English	is 31	and 35	teacher 37	language 40	in 42	with 44	at 45	for 45	teacher's 45	as 46	to 46	well 47	words 47	very 52	speaker 53	speakers 53	fluently 53	sentences 55	are 56	word 56
+Europe	and 21
+European	Union 15	countries 32
+Facebook	account 22	page 25
+February	of 13
+Ferris	wheel 1
+France	and 28	in 28
+French	teacher 34	is 38	to 39	with 40	as 40	in 41	and 42	for 42	at 42	speaker 44	very 44	better 45	class 46	well 46	than 47	when 50	test 50	or 51	so 53	every 54	isn't 54	anymore 55	fluently 55	a 56
+Friday	night 21
+German	Shepherd 20	is 38	and 41
+Germany	and 25
+God	is 32	of 33	and 36	to 38	for 39	will 43	in 44
+Halloween	party 17	costume 18
+Harry	Potter 4
+I	don't 28	think 36	know 37	was 38	have 38	didn't 38	want 43	thought 44	can't 45	am 45	can 48	had 49	wonder 50	need 51	hope 52	knew 54	like 54	could 54	will 55	wish 55	just 55	told 56	should 56	saw 56
+I'd	like 13	be 30	rather 34	never 35	do 42	better 43	love 44	have 44	known 50	been 51	prefer 52	go 52	really 52	ever 54	had 55	help 57	say 58	done 59	buy 60	get 61	appreciate 61	want 63	hoped 63	just 65
+I'll	be 23	do 36	go 36	never 38	have 39	get 41	take 41	tell 42	give 42	try 45	see 45	call 46	come 48	make 48	let 49	buy 50	help 50	stay 51	ask 51	wait 56	show 56	leave 56	meet 56	find 58
+I'm	not 21	going 29	sure 37	a 39	sorry 41	glad 46	afraid 46	the 46	still 48	pretty 48	just 50	very 50	in 51	looking 53	really 54	trying 55	here 56	so 56	getting 58	tired 58	doing 60	too 60	happy 61	on 62
+I've	been 20	never 26	got 27	ever 34	already 36	always 40	seen 43	had 44	just 45	heard 46	decided 46	done 46	lost 52	made 52	known 55	found 56	told 56	only 57	read 59	come 59	forgotten 60	asked 61	tried 61	lived 61
+India	and 16
+Internet	is 23
+Isabella	to 23	was 31
+Islam	is 24	in 25	and 28	was 35
+Italian	food 30
+Jackson	is 16	was 24
+January	of 18
+Japan	is 24	for 32	and 33	to 37
+Japanese	food 38	people 39	are 41	and 45	is 46
+Jessica	to 32
+Jesus	Christ 17
+Jewish	people 28
+Jews	are 24	and 27
+June	of 19
+Korea	is 16
+Latin	America 25
+Linda	to 28	was 33
+Lord	said 25	God 29
+Los	Angeles 0
+March	of 12
+Mars	is 25
+Martha	to 24	in 37
+Melissa	to 25
+Mexican	food 13
+Mira	are 17
+Monday	to 23	evening 25	night 27	afternoon 30	morning 30	and 34
+Mr	Smith 25
+Muslim	and 25	woman 32	community 35
+Muslims	are 21	in 26
+October	of 38	twentieth 39
+Olivia	to 23
+Ouija	board 0
+Paris	for 29
+Quran	is 19	in 27
+Roman	Catholic 19
+Russia	and 21
+Russian	language 36
+Sahara	is 16
+San	Francisco 7
+Sandra	to 23	a 35
+Santa	Claus 5
+Saturday	night 18
+Saudi	Arabia 2
+Shepherd	was 18
+Sherlock	Holmes 1
+Soviet	Union 8
+Spain	and 19
+Spanish	and 30
+States	is 27	and 28	of 30	has 33	in 39
+Sunday	morning 24
+TV	in 35	show 35	on 36	is 40	shows 41	last 42	when 42	and 44	set 44	all 45	now 45	with 45	series 45	tonight 46	off 46
+Thai	food 10
+Trump	is 19
+Western	Sahara 12
+York	is 28
+YouTube	channel 9	videos 20	video 28
+^	I 20	the 33	he 35	she 42	you 42	I'm 43	we 43	they 46	this 48	it 48	what 49	it's 50	do 50	how 51	my 53	why 54	don't 57	I've 57	there 57	if 57	he's 58	did 58	I'll 58	are 58
+a	lot 38	good 44	little 47	very 50	new 51	few 51	long 54	bit 57	big 58	great 59	man 61	bad 62	small 63	car 63	while 63	book 63	week 64	day 65	job 65	friend 66	nice 67	child 67	couple 67	chance 67
+abandon	the 22
+abandoned	house 25	his 30	the 32	building 35
+abducted	by 7
+abide	by 6
+ability	to 2
+able	to 0
+aboard	the 7
+about	that 28	the 28	it 28	what 36	this 36	to 39	his 40	her 42	you 43	your 46	him 46	me 48	a 49	my 51	Islam 52	how 52	three 53	them 56	their 57	something 58	anything 60	everything 61	us 62	thirty 62
+above	the 14	all 22	me 41
+abroad	for 25	in 28
+absence	of 7
+absent	from 10	today 25	because 28
+absolutely	no 25	nothing 27	sure 31	necessary 40	certain 40	right 43
+absorbed	in 5
+abstract	art 11
+abundance	of 3
+academic	writing 15
+accent	is 17
+accept	the 19	that 27	your 29	it 32	my 33	this 39	his 40	our 43
+acceptable	to 8
+accepted	the 15	Islam 32	his 33
+access	to 4
+accident	happened 23	was 31	on 33	at 35	and 36	in 37
+accidentally	shot 31
+accompanied	by 10
+accompany	you 15	the 20	me 20
+accordance	with 1
+according	to 0
+account	of 14	for 20
+accounts	for 14
+accused	of 8	me 29	him 29
+accustomed	to 1
+acquainted	with 1
+across	the 5	from 38	a 38	this 48	an 49	his 50	Europe 52
+act	like 20	of 24	as 28	in 40	on 41
+acted	like 16	as 22	in 30	alone 33
+acting	like 15	as 36
+action	is 28
+actions	are 24
+active	in 23
+actress	is 17
+acts	like 15	of 22	as 25
+actually	do 33	a 38	did 40	happened 46	have 47	want 48	very 49	see 50	done 50	not 50	the 50	been 51	has 52	going 53	in 54
+adapt	to 7
+adapted	to 11
+add	a 22	the 32	to 35	up 36	some 36	sentences 37
+added	to 19	a 24
+addicted	to 0
+addition	to 2
+address	the 27	on 29
+addressed	to 16	the 16
+adjust	to 14	the 14
+adjusted	the 11
+admire	your 15	the 23
+admired	the 12
+admit	that 10	it 24	I 32	he 37	his 43
+admits	that 12
+admitted	that 11	he 22	she 26	to 31	they 32	I 46	he'd 46	she'd 48
+adopt	a 13
+adopted	a 18	by 25
+adorned	with 8
+advantage	of 3
+advice	from 24	is 29	on 30	to 34
+advise	you 7
+advised	him 14	me 19	her 29	to 31
+affair	with 7
+affect	the 20
+affected	by 8
+affection	for 11
+afford	to 7	a 28	it 28	that 39	the 40
+afraid	of 10	to 19	that 25	I 37	he 49	the 56	you 57	we 58	she 58	it's 59	I'm 61
+after	the 24	a 33	all 39	school 41	his 42	that 43	he 43	I 45	you 46	tomorrow 46	dinner 47	her 48	lunch 48	dark 48	work 49	my 51	him 54	midnight 55	they 56	being 56	she 56	eating 57	this 57	another 57
+afternoon	with 32
+again	tomorrow 29	in 31	and 31	today 34	if 37	next 37	to 40	soon 41	for 42	this 43	after 43	on 43	the 44	later 45	sometime 49
+against	the 14	it 39	his 41	a 42	me 42	him 42	my 44	you 45	her 45	us 50	them 51	each 51	humanity 52	that 56	all 56	their 56	your 57	this 57
+age	of 12	as 25	is 36	and 40
+ago	and 25	in 27	did 29	that 33
+agree	with 9	to 11	on 32	that 42
+agreed	to 4	with 27	on 37	that 38
+agreeing	to 4
+agreement	with 16
+agrees	with 4
+agricultural	sector 17
+ahead	of 7	and 17	with 35
+aim	to 19	of 20	at 23	is 24
+aimed	at 8
+aims	to 6
+air	conditioner 24	is 30	conditioning 34	of 35	and 36	pollution 37	in 38	was 38
+airport	to 20
+alarm	clock 15
+alcohol	is 25
+alerted	the 4
+alien	organism 29
+alive	and 24
+all	the 20	of 32	day 36	that 42	over 44	this 45	his 45	night 47	right 47	my 48	I 49	these 53	you 53	about 54	your 54	by 56	afternoon 57	her 57	those 58	morning 58	in 60	we 60	week 61	have 62
+allergic	to 1
+allow	me 18	you 26	him 31	us 33	that 36	her 36	it 39	them 40	this 42	the 43
+allowed	to 3	in 37	me 49	the 53	here 53
+almost	every 30	never 32	always 36	all 39	as 41	everything 44	no 45	three 47	a 47	got 48	died 48	forgot 49	finished 51	everyone 51	ready 51	impossible 53	the 53	didn't 53	nothing 53	done 54	fell 54	anything 54	certain 55	killed 57
+alone	in 15	with 29	at 30	on 35	for 36	and 42	is 43	or 46	now 49
+along	with 11	the 15	well 33	very 43	a 45
+alphabet	consists 17
+already	told 34	been 36	know 38	knows 38	done 39	left 43	knew 45	decided 45	gone 47	have 48	in 49	had 51	finished 51	eaten 52	started 54	has 54	a 55	said 56	married 56	read 56	made 57	talked 58	tried 58	seen 58
+also	a 34	be 43	have 44	the 45	has 46	known 47	in 52	like 53	called 55	an 55	to 56	want 56	had 57	do 57	help 58	from 58	speak 59	know 60	said 60	been 60	don't 60
+although	I 24	the 25	he 26	it 31	she 34
+always	been 36	wanted 43	be 43	have 47	do 49	had 51	a 52	so 53	has 54	does 54	the 54	get 56	in 56	thought 57	seems 57	wore 57	on 59	wear 60	wears 60	gets 60	right 60	at 61	go 61	late 62
+am	I 22	not 29	a 34	going 38	very 45	the 46	in 48	afraid 53	sure 54	an 55	looking 55	so 56	learning 57	sorry 57	to 58	from 59	still 59	glad 60	at 61	your 61	on 62	happy 63	tired 63	too 64
+amazed	at 13
+amazes	me 1
+amazing	how 34
+amid	the 8
+among	the 12	us 35	them 36	other 39	you 43	themselves 44	those 45	his 46
+amongst	the 15
+amount	of 2	to 30
+amounts	of 4
+amused	by 4
+amusement	park 3
+an	hour 38	old 41	important 51	accident 51	Algerian 54	apple 55	interesting 55	idiot 55	eye 56	excellent 57	end 57	umbrella 58	answer 58	appointment 59	American 59	easy 59	apartment 59	expert 60	affair 61	amazing 61	expensive 61	adult 61	example 62	artist 63
+analysis	of 11
+analyzed	the 7
+ancient	times 34
+and	I 34	the 38	a 47	his 53	he 53	then 56	it 60	you 61	they 62	see 62	she 62	left 63	that 64	more 64	went 64	started 65	to 65	her 66	so 66	my 66	get 66	other 66	in 67	was 67
+anger	is 27
+angry	with 15	at 22	when 34	and 36	if 37	about 37	because 41	as 46	that 46
+animal	is 31	that 36
+animals	are 27	in 27	that 34	and 35	to 39	have 40
+anniversary	of 7
+announced	that 19	the 25	his 29
+annoy	me 9
+annoyed	by 15	with 21
+annoys	me 4
+another	chance 39	one 40	way 42	three 45	job 46	woman 48	man 49	week 49	day 49	cup 50	country 51	glass 53	person 53	beer 53	girl 54	planet 55	language 55	time 55	drink 56	car 56	word 57	piece 58	step 60	video 60
+answer	the 26	to 27	is 30	that 32	my 37	all 39	your 40	any 41	was 41	this 43	me 44	for 44	from 48	in 51	his 51
+answered	the 17	all 32	my 32
+answering	the 20
+answers	to 17
+anxious	to 10	about 15	for 23
+any	more 29	of 34	other 40	longer 41	idea 44	money 45	time 46	help 46	chance 48	better 52	way 53	good 53	problems 54	questions 54	friends 54	fun 55	trouble 57	sense 57	further 57	reason 58	case 62	problem 62	kind 62	attention 62
+anybody	else 26	to 32	who 33	in 37	here 38	would 40	can 43	about 44	that 45	know 48	do 49	could 50	help 51	has 51	really 51	what 52	there 52
+anyone	else 26	who 30	to 33	in 36	can 38	here 40	about 45	would 46	know 46	that 47	could 52	ever 52	tell 53	what 53	want 55	has 55	really 55	there 56	have 56	but 56	help 57	you 58	do 58	with 59
+anyone's	help 18
+anything	to 24	about 26	else 31	you 38	for 39	that 40	like 40	in 41	from 45	I 45	wrong 45	he 46	at 48	but 48	she 51	yet 54	they 54	more 54	we 56	with 56	today 57	new 59	right 59	without 60
+anytime	soon 3	you 28
+anywhere	else 25	in 31	near 32	without 34	you 35	with 35	to 35	today 36
+apart	from 6
+apartment	in 27	is 27	building 29	with 35	was 36	complex 36	to 41
+apologize	to 7	for 13
+apologized	to 8	for 12
+apparently	didn't 32
+appeal	to 6
+appealed	to 5
+appear	to 13	in 22	on 28
+appearance	of 15
+appeared	to 16	in 22	on 27
+appears	to 9	that 25
+apple	is 26	pie 27	trees 31	tree 31	juice 37
+apples	are 18	and 30	in 32
+application	form 14
+applied	for 10	to 19
+applies	to 4
+apply	for 12	to 17
+appointment	with 17	for 25	at 25	to 29
+appreciate	your 18	it 20	the 24	you 33	that 34	what 36
+appreciated	that 17
+approach	to 17	the 27
+approached	the 10
+approaching	the 16
+appropriate	for 17
+approve	of 4
+approved	the 18
+approximately	the 19
+apt	to 1
+are	you 19	the 41	not 45	a 47	going 48	in 49	very 49	still 51	we 52	there 53	they 54	both 55	all 55	many 57	no 58	so 59	your 59	my 61	on 61	more 61	some 61	too 62	always 63	really 63
+area	of 18	is 26	in 36	where 37	was 38
+areas	of 12
+aren't	you 14	they 32	going 36	as 42	the 46	very 47	planning 51	here 51	sure 51	any 54	really 54	supposed 54	allowed 55	in 55	a 56	ready 56	we 56	afraid 57	doing 57	many 59	happy 59	likely 59	there 61	careful 62
+argue	with 8	about 26
+argued	with 8
+arguing	with 9	about 19
+argument	with 14	is 27	was 29
+arm	and 21	around 24	in 27
+armed	with 20
+arms	around 22	and 22	folded 34
+army	is 27	of 29
+aroma	of 4
+around	the 14	here 26	and 38	for 43	to 43	him 43	in 44	her 46	his 47	me 47	a 48	with 50	you 52	town 53	us 56	it 58	my 59	this 59	them 59	that 60	at 61	like 61	on 63	your 65
+arranged	the 21	for 22
+arrested	for 17	in 30	and 32	the 34	if 35	by 36	on 37	at 39
+arrival	of 8
+arrive	at 18	in 21	on 22	late 38	soon 38
+arrived	at 16	in 22	on 35	home 39	yet 42	late 42	here 43	there 43	a 45	by 46	just 48	from 48	to 51
+arrives	at 14
+arriving	at 17	in 20
+arrogant	people 16
+art	of 22	is 35	museum 35	and 40	thou 40	teacher 42
+article	is 27	about 29	on 34
+artificial	intelligence 12
+as	a 25	I 34	well 36	he 37	you 37	the 38	soon 39	much 41	if 45	they 45	it 46	she 47	possible 48	long 48	an 50	we 51	far 54	many 54	fast 55	to 55	good 57	his 59	often 62	old 63
+ashamed	of 4	to 21
+aside	from 19	and 22	for 25
+ask	you 21	me 26	for 26	him 26	her 30	them 36	a 40	the 45	questions 47	your 49	that 50	us 51	someone 53	to 53	why 55	what 56	my 57	any 60	if 60	about 60
+asked	me 16	him 28	for 29	her 32	to 33	you 38	the 39	if 41	them 42	us 44	his 50	a 52	not 54	about 57	what 60	my 61	that 62	Amelia 62	Isabella 63	why 65	Martha 65	how 66	God 69	Melissa 69
+asking	for 20	me 22	you 27	questions 30	him 37	her 37	a 42	about 44	us 44
+asks	for 21	me 22	her 26	him 27
+asleep	in 20	on 25	when 31	while 34	at 35	by 37	during 38	with 38
+aspect	of 3
+aspects	of 2
+aspire	to 0
+assigned	to 10
+assist	you 16
+associate	with 11
+associated	with 2
+assume	that 8	you 25	you're 32
+assumed	that 9	you 31
+assure	you 2
+assured	me 12	us 20
+at	the 16	home 34	all 35	a 36	least 40	that 43	me 45	school 45	this 45	night 45	his 46	her 49	work 51	him 52	my 52	once 53	first 53	your 56	doing 57	it 57	last 59	you 59	French 60	six 62
+ate	a 23	the 26	all 37	lunch 39	some 42	dinner 43	my 44	at 44	it 45	too 45	his 46	an 49	three 50	breakfast 51	everything 54	one 55	something 56
+atmosphere	of 23	is 23
+atomic	number 11
+attached	to 5
+attack	on 29
+attacked	by 13	the 25	him 32
+attempt	to 6
+attempted	to 3
+attempting	to 1
+attempts	to 5
+attend	the 10	to 30	a 33	today's 34	that 37
+attended	the 12	a 20
+attending	the 14
+attention	to 5	in 35	of 40	on 41
+attracted	to 5
+attributed	to 7
+audience	was 27
+aunt	is 26
+author	of 14	is 28
+authority	to 16
+autumn	is 21
+available	in 21	for 23	to 24	at 33
+avoid	the 30	being 41	a 43	making 45	getting 45	using 45
+avoided	the 20
+avoiding	me 17
+awake	when 23	all 26	for 28	at 30
+aware	of 6	that 14
+away	from 11	with 30	the 39	in 40	for 43	and 45	by 45	to 45	on 46	at 50	a 50	all 50	is 52	as 54	your 54	his 54	when 54	my 57	without 59	that 60	last 60	everything 61
+awoke	to 12
+baby	is 25	was 32	in 33	to 40	goats 42	has 46	girl 46
+babysit	our 16
+back	to 14	in 31	home 34	from 37	on 38	of 42	into 43	here 45	and 45	at 47	soon 48	then 48	the 50	there 53	by 53	door 54	with 55	for 57	up 58	down 58	inside 58	together 58	tomorrow 59	later 60
+backed	away 19	up 21
+bad	for 34	idea 38	news 40	mood 40	at 41	weather 41	about 44	luck 45	things 46	person 47	as 47	day 49	habits 51	habit 51	cold 51	to 53	time 53	that 54	thing 54	guy 55	is 55	shape 55	people 56	feeling 57
+badly	injured 25	as 31
+bag	of 20	and 26	is 30	on 33	was 36	for 39	in 39
+bags	of 23	and 24
+bake	a 15
+baked	a 18	some 26
+balance	of 23
+ball	with 29	to 30	is 33	in 38	of 39
+ballet	dancer 12
+ballpoint	pen 2
+band	is 29
+banging	on 6
+bank	account 25	is 36	robbery 37	to 38
+banned	from 13	in 22
+bar	is 33
+bare	hands 13
+barely	had 28	see 41
+bark	at 16
+barking	at 18
+base	of 18
+baseball	team 27	game 27	player 27	bat 30	cap 34	is 36
+based	on 3	in 27
+basis	of 7
+basketball	team 18	player 23	coach 28	game 29
+bass	player 11
+bath	every 29	and 33
+bathed	in 7
+bathing	suit 9
+bathroom	and 26	is 28	door 29
+battery	is 18
+be	able 33	a 33	here 41	in 43	the 45	there 47	doing 49	done 50	very 51	back 51	late 52	happy 54	so 54	at 55	careful 55	more 56	as 56	allowed 57	better 60	an 61	ready 61	on 61	home 61	with 62
+beach	with 26	is 33	was 35	and 36
+bear	the 26	to 31	in 34	is 36	it 38
+bears	are 22
+beat	the 24	me 26	him 27	you 31	them 34	his 39	up 39	her 39
+beaten	up 18	by 24
+beautiful	woman 36	and 41	than 42	girl 42	as 43	in 46	day 49	city 49	language 50	women 51	country 51	flowers 53	house 54	when 55	eyes 55	song 56	dress 56	things 56	place 56	voice 57	young 57	thing 57
+beauty	of 18	is 22	in 29	and 32
+became	a 15	the 37	an 37	very 38	more 42	friends 47	famous 51	Muslim 52	so 58	interested 58
+because	of 19	I 24	he 24	it 32	they 33	she 37	the 37	you 41	it's 43	I'm 46	he's 47	we 47	there 53	his 54	my 54	they're 55	you're 55	she's 61	a 63	their 64	everyone 65	I've 66	her 66	that 68
+become	a 11	an 33	the 40	of 44	more 44	very 50	rich 54	famous 54	friends 55	so 55	one 55	fluent 56	Muslim 56
+becomes	a 20
+becoming	a 14	more 24	an 35
+bed	early 27	and 28	with 33	at 36	for 36	is 38	all 41	before 42	now 43	earlier 45	in 46	until 47	when 47	of 48
+bedroom	door 25	is 28	window 28	and 30
+been	to 36	a 37	in 41	here 46	doing 47	told 48	able 48	waiting 48	there 50	very 50	working 51	living 53	trying 53	looking 56	the 57	on 57	asked 58	so 58	more 58	arrested 59	married 60	sick 61	studying 61	busy 62
+beer	is 29	in 30	and 32	for 35	at 37	on 38
+bees	are 19
+before	the 26	you 28	he 31	I 31	we 40	it 40	they 43	she 43	going 44	yesterday 46	breakfast 52	dark 53	his 55	dinner 55	long 55	a 56	Monday 56	leaving 56	me 56	noon 57	my 57	midnight 57	her 57	him 58
+beg	you 13
+began	to 6	in 42	his 50	a 50	the 55
+begged	me 16	for 23
+begging	for 13
+begin	to 18	with 24	the 32	at 34
+beginning	to 8	of 13
+begins	to 20	at 21	with 22	in 25
+begun	to 7
+behalf	of 0
+behave	like 20	yourself 26
+behaving	like 12
+behavior	is 20	was 29	of 32
+behind	the 15	him 28	a 35	his 35	her 36	me 36	bars 39	you 42	us 42	schedule 45	in 46	my 46	them 48	this 49	that 51	it 51	your 51	their 53
+being	a 32	so 44	in 46	late 48	very 49	the 49	here 49	followed 51	able 52	alone 52	there 52	sarcastic 53	watched 55	treated 55	an 55	too 56	with 56	called 57	used 58	told 61	made 61	honest 61	paid 62	on 62
+beings	are 18
+belief	in 12	that 15
+believe	that 17	in 23	it 32	you 33	what 38	me 39	I 43	this 45	him 45	the 46	everything 49	her 49	he 51	anything 53	you're 53	they 54	a 55	his 55	it's 55	how 57	I'm 57	we 58	us 58	them 59
+believed	that 15	in 21	to 30	it 36	him 37	the 39	what 39	he 41
+believes	that 14	in 15	he 39
+believing	in 15	that 17
+bell	rang 19
+belly	button 4
+belong	to 3	here 30	in 34
+belonged	to 1
+belongs	to 1
+below	the 13	zero 27
+bench	in 22	and 25
+beneath	the 10
+benefit	of 15	from 16
+benefits	of 15
+bent	down 13	over 16
+beside	the 18	him 25	me 26	her 28
+best	to 27	friend 27	way 36	of 36	friends 40	for 43	thing 44	in 48	time 52	if 53	not 53	I 56	he 56	player 56	that 57	student 58	French 59	part 60	you 60	known 61	solution 61	singer 61	we 62	person 62
+bet	you 19	on 28	that 28	I 32
+betray	you 16
+betrayed	us 24	me 25
+better	than 16	at 35	to 35	not 39	if 40	go 46	now 48	today 48	for 48	get 49	off 50	do 54	in 55	way 57	take 57	be 58	tell 59	place 60	leave 60	life 61	things 61	of 61	next 61	with 62
+between	the 19	us 34	a 34	them 38	and 40	two 41	you 42	these 48	Algeria 50	his 52	meals 53	me 53	an 57	him 57	her 58
+beware	of 2
+beyond	the 19	my 31	our 35
+bicycle	to 26	is 28	for 32
+big	deal 38	mistake 42	as 47	problem 48	house 48	city 49	enough 49	and 49	for 49	trouble 50	fan 53	difference 54	is 55	brother 55	day 56	family 56	dog 57	cities 57	a 57	fish 58	one 60	mouth 60	eyes 60	tree 61
+bigger	than 11	and 37
+biggest	problem 30	mistake 35
+bike	to 24	is 31	and 34	ride 35
+bill	was 28	is 28
+billion	people 22	years 23	dollars 26
+billions	of 2
+billy	goat 5
+bird	is 24	in 33
+birds	are 24	and 31	in 33	fly 36	have 39	were 40
+birth	to 12	of 30	certificate 33
+birthday	party 16	present 22	is 24	cake 32	was 41	card 42	today 43
+bit	of 20	more 34	longer 41	too 44	tired 45	like 49	about 50	me 50	late 51	older 52	nervous 53	better 53	younger 54	strange 55	worried 56	his 57	later 57	crazy 57
+bite	you 23	to 27	of 28
+bitten	by 2
+black	and 30	hair 39	cat 40	tea 43	eye 43	hole 43	dog 48	holes 48	coffee 51	cats 52
+blacked	out 1
+blame	for 23	you 26	me 28	on 34	him 37	yourself 38	this 38
+blamed	for 19	the 26
+bless	you 15
+blessed	with 19	are 21
+blew	up 22	the 27	out 28	his 29
+blind	in 26
+blinded	by 6
+block	of 22
+blocked	the 20	by 22
+blocking	the 10
+blocks	away 16
+blond	hair 7
+blonde	hair 10
+blood	pressure 24	on 31	is 37	in 38	type 42	and 43	of 43
+bloom	in 8
+blow	to 25	your 28
+blown	off 15
+blue	eyes 28	dress 38	and 38	sky 39	shirt 42	one 42	jeans 44	car 44
+board	the 21
+boarded	the 5
+boarding	school 14
+boat	was 29	is 30
+bodies	of 22
+body	was 22	is 30	of 32	in 34	and 36	to 42	language 46
+boiling	water 10
+book	is 23	about 35	in 35	to 37	that 38	on 39	was 40	from 44	for 45	I 46	a 47	has 49	and 49	you 49	of 50	at 52	with 53	back 54	as 54	will 54	by 55	isn't 56	yet 59	when 61
+booked	a 11
+books	in 27	are 28	on 32	to 33	as 36	that 38	from 40	and 41	about 42	were 45	for 45	than 46	have 47	do 47	is 48	at 49	I 52
+border	with 18
+borders	with 16
+bored	with 21
+born	in 9	on 31	and 33	to 36	with 41	into 45	a 45
+borrow	your 20	her 22	his 27	some 30	my 31	money 34	a 34	this 40
+borrowed	a 22	money 23	from 24	the 32
+boss	is 23	for 36	was 38	has 41
+both	of 26	know 43	have 44	the 47	sides 48	in 49	very 51	want 52	are 54	my 54	a 56	like 57	been 57	hands 58	ways 59	still 59	his 60	said 61	at 62	good 62	got 62	from 62	wanted 62	looked 63
+bother	you 17	me 21	to 26	him 27	her 32	them 34
+bothered	by 18
+bothering	you 12	me 15
+bothers	me 7
+bottle	of 6	and 40
+bottles	of 7
+bottom	of 5
+bought	a 13	this 35	some 35	the 39	it 42	me 43	that 44	an 45	his 47	her 47	for 49	himself 50	three 50	everything 53	yesterday 53	him 54	what 55	two 55	herself 55	myself 56	something 58	my 58	one 58	you 58
+bound	to 7	for 23
+bouquet	of 6
+bowl	of 10
+bowling	with 10
+box	of 20	is 25	was 35	in 37	and 37	to 39	on 42
+boy	is 27	in 33	was 34	who 40	has 43	and 43	to 47	that 51	from 51	or 52
+boyfriend	is 20	was 31
+boys	are 23	and 31	were 32	in 34
+bragged	about 3
+brain	is 23
+branch	of 14
+brand	new 10	of 17
+brave	man 26
+bread	and 23	is 25	with 33	in 35	for 40	was 41
+break	the 24	up 24	a 39	into 39	your 39	from 39	out 40	down 40	in 41	it 42	his 42	my 46
+breakfast	at 28	in 29	is 32	for 35	with 36	every 38
+breaking	the 19	up 23
+breast	cancer 13
+breath	and 21	of 23
+breathed	a 14
+bridge	is 21	was 29
+bright	red 25	and 31	future 33
+brilliant	idea 22
+bring	me 27	the 32	a 33	your 34	you 36	it 37	them 38	him 40	my 41	her 42	us 47	back 48	his 48	up 49	himself 49	myself 50	some 50	that 51	about 53	this 53	anything 54
+bringing	the 26
+brings	you 28	me 29
+brink	of 0
+broke	the 20	up 26	his 28	into 29	out 30	down 31	my 35	her 41	a 45	it 49	off 49	in 51
+broken	into 34	the 35	up 36	leg 36	glass 38	down 39	by 41	in 43
+brother	is 20	and 32	has 39	was 40	to 40	in 42	who 49	lives 49
+brother's	name 22
+brothers	and 18	are 21
+brought	a 29	the 32	up 32	me 34	his 35	you 35	to 37	him 43	some 43	her 43	back 43	it 44	us 45	in 46	my 47	about 47	them 50	this 50	something 53
+brown	hair 25	eyes 29
+bruise	on 3
+brush	your 16	my 20	his 27	up 27
+brushed	the 16	his 19
+bucket	of 13
+build	a 12	the 34	up 39	his 42
+building	a 25	is 25	was 33	in 36	has 41	the 42
+buildings	in 20	are 25
+built	a 16	in 26	this 33	on 34	the 38	by 38	up 42
+bullied	at 18
+bullseye	in 4
+bumped	into 3
+bunch	of 0
+burden	to 16
+buried	in 15	the 27
+burn	the 26
+burned	down 22	the 27	all 30	his 32	out 34	to 35
+burning	house 29	the 30
+burst	into 9	out 15
+bus	stop 23	to 28	driver 36	was 37	is 37	and 41	will 46	station 47	or 50	stops 50	drivers 51
+busier	than 4
+business	in 29	is 30	with 34	trip 34	to 36	of 45	and 46	for 47	was 47
+busy	to 30	as 31	today 32	right 36	now 36	all 37	with 39	this 39	tomorrow 40	at 41	on 42	day 45	and 51	preparing 51	man 52	in 52	for 53	doing 54
+but	I 23	he 29	it 38	the 39	she 39	they 43	not 43	you 46	I'm 46	it's 47	a 48	to 49	we 51	also 53	in 54	he's 54	that 55	now 56	there 56	his 57	no 57	my 57	this 59	if 60
+butter	and 19	on 27	is 27
+button	piercing 24	on 25	to 26
+buy	a 18	that 31	some 33	it 37	the 37	this 38	what 39	everything 40	anything 44	one 45	something 46	me 46	you 47	her 51	him 52	any 53	bread 56	food 57	for 57	them 58	these 59	your 59	an 60	those 60
+buying	a 16	it 31	that 37	the 39	this 41
+by	the 21	himself 30	a 33	herself 34	themselves 41	myself 43	his 45	yourself 47	now 51	that 53	what 54	her 55	bus 55	ourselves 55	my 56	an 59	car 59	train 60	yourselves 60	this 61	your 62	their 62	tomorrow 65	all 65
+cab	driver 11
+cabin	in 21	was 26
+cake	for 21	is 27	and 31	with 32	was 38
+calculate	the 7
+call	me 21	you 27	the 28	him 32	a 37	from 39	her 39	it 40	for 44	them 45	this 47	my 49	his 50	on 50	your 50	to 51	back 51	us 54	an 57	that 59	in 59	and 59	at 60	tomorrow 60
+called	the 23	me 32	a 32	his 39	him 40	to 41	for 43	her 43	you 45	out 48	off 49	an 49	in 49	on 50	my 55	them 58	it 59	us 59	and 59	back 61
+calling	me 23	the 28	you 30	for 31	him 33	her 35	from 37	his 38
+calls	for 22	me 24
+calm	down 11	and 27
+calmed	down 3
+came	to 16	back 30	out 34	in 35	here 35	up 37	from 37	home 38	into 39	over 45	with 49	across 50	on 51	by 52	down 53	and 55	running 56	for 57	at 58	true 60	as 61	a 63	along 64	first 65
+camera	is 30	for 31	to 33	with 35	on 35
+camp	site 28
+camped	in 12
+camping	with 20	trip 20	in 28	by 36	next 37
+can	you 24	do 29	I 31	be 33	we 43	help 45	see 46	speak 47	get 48	take 50	go 51	make 54	tell 55	swim 56	only 56	find 57	come 57	understand 58	have 58	win 59	trust 60	play 60	hear 60	use 61
+can't	do 33	believe 34	be 37	go 43	you 44	get 44	help 45	speak 46	remember 46	see 46	afford 46	find 46	stand 47	tell 47	wait 48	make 51	let 51	understand 51	come 52	stop 53	just 53	even 54	have 54	keep 55
+cancel	the 15	my 25
+canceled	the 22	his 24
+candles	in 16	on 19
+cannot	be 22	do 43	have 45	help 45	see 48	afford 50	live 50	make 51	speak 52	get 52	take 52	go 53	tell 53	find 53	say 54	stand 54	understand 54	stop 54	come 56
+cap	on 20
+capable	of 1
+capacity	of 14	to 14
+capital	of 5	is 32	city 32
+captain	of 12
+capture	the 16
+captured	by 22	the 22
+car	is 26	and 35	was 35	in 36	to 38	for 43	accident 43	keys 47	with 49	has 49	that 52	broke 54	at 55	door 55	on 56	into 57	park 57	parked 57	key 58	isn't 59	here 59	from 60	like 61	fixed 61
+carbon	dioxide 10	footprint 24
+card	to 27	for 28
+cardboard	box 12
+cards	with 25
+care	of 8	about 26	what 31	if 36	for 37	whether 44	to 47	how 50	who 51	that 54	less 56	where 57	not 59	at 59	and 61	anymore 61
+cared	about 10	for 12
+career	in 22	as 26
+careful	not 17	with 27	when 28	in 34	about 36	of 38	the 39	what 42
+carefully	to 24	before 33
+careless	of 16
+cares	about 10	what 19
+carried	out 19	the 23	away 25	on 29	a 31
+carries	a 13	the 22
+carry	out 23	the 28	on 32	a 35	your 36	it 36	this 36	her 41	my 41	his 41	that 42
+carrying	a 11	out 30
+cars	are 24	in 29	and 29	on 37
+case	of 16	with 34	you 34	is 36	it 37	in 41
+cases	of 15
+cash	register 20	on 29
+cast	a 17
+castle	is 18
+cat	is 20	was 38	in 40	and 44	has 45	on 49	doesn't 52	out 52	to 52	likes 53
+catch	the 18	up 21	a 25	you 40	me 43	him 43	his 45	her 46	on 48
+catching	up 20	a 20
+cats	are 19	and 29	have 33
+caught	a 23	the 26	in 27	up 32	him 39	sight 40	me 41	on 42	by 45	fire 47	her 47	my 49	his 49	stealing 51
+cause	of 14	a 38	for 39	you 39	problems 39	the 42
+caused	by 18	the 20	a 23	this 37	you 39	him 42
+causes	of 22
+causing	the 23
+cease	to 5
+celebrate	Christmas 23	the 24
+celebrated	his 23
+cell	phone 7	phones 27
+center	of 5
+certain	that 16	to 43	of 45	things 46
+certainly	not 34	is 38	didn't 39	a 42	hope 42	doesn't 43	has 43	had 43
+chain	of 21
+chair	is 21	and 26
+chairman	of 7
+chance	to 10	that 18	of 25	I 52	he 52
+chances	of 15	are 18	to 23	that 24
+change	the 24	his 30	your 31	my 34	that 37	in 37	their 41	of 42	her 43	is 43	it 43	anything 44	a 46	for 51	our 51	this 53	into 54	things 54	trains 56	its 56	everything 57
+changed	his 24	the 25	my 32	a 32	her 37	into 39	your 40	in 40	their 42	since 42	so 48	jobs 50	over 50	for 50
+changes	in 20	to 34	his 34
+changing	the 20
+chapter	of 16
+character	of 23	in 25	is 25
+characteristic	of 6
+charge	of 10	my 34
+charged	with 7
+charges	against 16
+chased	the 18	after 21	by 23
+chasing	after 22
+chat	with 7
+chatting	with 10
+cheap	to 30
+cheaper	than 13	one 24
+cheat	on 9
+cheated	on 4
+cheating	on 3
+check	the 23	on 25	out 30	your 31	it 36	my 37	in 38	for 40	with 41	this 42	that 43	to 44	his 44	if 46
+checked	the 16	his 25	out 34	on 38	in 39
+checking	the 23
+cheer	up 18
+cheese	and 24	is 25	on 31
+chemical	element 24
+cherry	blossoms 17	trees 18	tree 22
+chess	player 17	with 23	players 31	is 32
+chewing	gum 9
+chicken	is 32
+child	is 26	was 33	in 39	to 42	has 42	who 44	of 44	can 45	anymore 50
+childhood	in 26
+children	are 26	to 27	were 35	in 39	of 42	and 46	have 46	like 50	with 50	do 53	should 53	don't 54	will 54	who 55	is 56	go 56	play 56	at 57	playing 57	love 57	from 57	need 57	can 57	that 58
+chip	in 15
+chocolate	cake 26	ice 28	is 35
+choice	but 9	of 26	is 34	to 35
+choose	to 24	a 26	the 27	between 31	your 35	one 39
+chopped	down 18
+chose	to 13	the 24	a 27	not 29
+chosen	to 19
+chuck	Norris 7
+church	on 27	is 29	every 31	with 34
+cinema	with 18
+circle	of 12
+cities	in 16	are 27
+citizen	of 7
+citizens	of 23	are 24
+city	of 23	is 27	in 28	was 37	has 41	and 45	hall 46	life 48	center 51	are 51
+civil	war 10	rights 23
+claim	that 14	to 22	they 23
+claimed	that 12	he 22	to 27	they 32	she 32
+claims	that 16	he 18	to 24	she 27	he's 35
+class	is 29	president 35	today 36	in 39	to 40	and 41	on 42	was 43	with 46	has 46
+classes	in 26	today 29	are 31
+classical	music 4
+clean	the 18	up 22	your 32	his 35	my 37	and 37	it 40	out 41	water 45	her 46	this 47	their 48
+cleaned	the 13	up 23	his 24	your 34	her 36
+cleaning	the 15	up 24	his 27	my 35	out 36
+clear	that 16	the 35	up 35	to 36	what 41	and 41	of 45	about 47
+cleared	the 15
+click	on 11
+clicked	on 12
+climate	change 8	is 32	here 34
+climb	the 21	up 30	that 30	trees 31	a 31
+climbed	the 20	up 22	into 29	a 32	to 35
+climbing	the 23
+clock	is 19
+close	to 12	the 20	friends 36	your 39	friend 39	by 46	attention 51	at 53	it 53
+closed	the 14	his 27	on 36	her 37	for 40	today 44	to 44	down 44	all 45	my 45	their 45
+closely	related 12
+closer	to 6	look 25	and 30
+closest	to 19
+closing	the 15
+clothes	on 29	are 30	in 31	and 32	for 36	were 36	that 41	off 41	to 41	at 45
+cloud	of 22
+clouds	are 23
+clue	what 13
+clung	to 2
+coast	of 9
+coat	on 25	and 25	is 29	of 34
+coffee	is 31	shop 33	with 34	and 35	in 38	on 40	to 44	or 45	for 45	at 46	without 48	table 48	mug 49	cup 50	every 50
+cold	in 32	water 33	and 33	weather 36	to 38	outside 41	today 43	here 44	day 46	as 47	that 48	is 49	this 49	last 50	winter 50	for 51	wind 52	yesterday 52
+colder	than 14
+collection	of 5
+college	student 29	students 31	in 33	and 39
+collided	with 4
+color	is 20	of 20	are 38
+colors	of 18
+combination	of 8
+come	to 20	back 26	here 33	from 37	with 37	in 37	on 38	and 41	over 41	home 42	up 43	out 43	tomorrow 49	true 50	by 52	into 55	at 55	again 58	down 58	today 59	if 60	along 60	when 62	you 62
+comes	to 18	from 18	here 34	back 35	in 40	out 41	with 42	home 44	up 46	the 49	into 52	after 52	at 53
+comfort	zone 23
+comfortable	with 23	in 31	here 33
+comic	book 8	books 12
+coming	to 20	back 23	from 28	home 38	over 39	with 39	here 39	out 40	in 41	up 41	down 46	on 49	for 49	today 52	tomorrow 54	along 55	soon 56	into 57	at 57	by 58	or 58	towards 58	right 59	this 59
+command	of 10
+comment	on 10
+comments	on 23
+commit	suicide 10
+commitment	to 5
+committed	suicide 16	to 20	a 28	the 33
+common	sense 26	in 30	with 33	to 42	language 44
+commonly	used 16
+communicate	with 10	in 23
+communication	is 21
+companies	are 20
+company	is 26	has 33	in 37	was 41	that 43	to 44	of 44	with 45	for 48
+compare	the 22
+compared	to 5	with 19
+compatible	with 4
+compelled	to 3
+compete	with 9	in 17
+competition	is 18
+complain	about 6
+complained	about 6	that 23	to 28	of 29
+complaining	about 8	of 26
+complains	about 4
+complete	the 27
+completed	the 17	his 24
+completely	different 33	forgot 46	lost 46	out 47	alone 48	wrong 48	empty 48	forgotten 52
+complicated	than 22
+comply	with 0
+composed	of 8
+computer	is 25	to 41	on 42	games 44	has 44	science 45	was 45	screen 46
+computers	are 20
+conceal	his 13
+concentrate	on 7
+concept	of 6
+concerned	about 5	with 24
+concert	was 22	with 29	hall 34	is 35
+concluded	that 6
+conclusion	that 9
+condition	is 21	that 25
+conditions	are 23
+conference	room 18	in 24
+confessed	to 10	that 18	his 24
+confidence	in 9	to 25	and 29
+confident	that 21	in 22
+confined	to 7
+confirm	that 18
+confirmed	that 16
+conflict	between 21
+confronted	with 15
+confused	by 23	with 26
+congratulate	you 8
+congratulations	on 7
+connect	with 14
+connected	to 9	with 21
+connection	with 17	to 18	between 24
+conscience	is 14
+conscious	of 10
+consent	to 7
+consequence	of 3
+consequences	of 10
+consider	the 27	doing 31	it 33	yourself 35	that 36	myself 37	this 38	him 41	my 45
+considered	a 25	the 30	to 31	an 39	doing 39	that 40	as 42
+considers	himself 15
+consist	of 3
+consists	of 2
+conspiracy	theories 16
+construction	of 20	site 23	worker 28
+consult	a 12
+consumed	by 15
+consumption	of 11
+contact	with 12	you 29	me 31	us 34	him 38	lenses 38	the 39
+contacted	the 14
+contain	the 27	a 28
+contains	a 25	the 29
+content	with 14
+contents	of 6
+continue	to 11	doing 30	working 34	the 39	this 39
+continued	to 9	his 34	walking 42
+continues	to 3
+continuing	to 10
+contrary	to 2
+contribute	to 6
+contributed	to 10
+contributing	to 6
+contribution	to 6
+control	of 21	his 30	the 31	over 31	her 40	your 41
+controlled	by 11
+convenience	store 3
+convenient	for 9
+conversation	with 15	was 32
+conversion	to 4
+convert	to 4
+converted	to 3
+converting	to 3
+convicted	of 7
+convince	him 19	me 23	her 26	you 27
+convinced	that 8	me 30	of 36
+cook	for 25	dinner 29	than 36	the 39	as 41
+cooked	dinner 24	a 28	the 28	for 32
+cookie	is 16
+cookies	for 21	are 25
+cooking	dinner 30	is 35
+cool	down 32	and 33
+cooperate	with 5
+cope	with 1
+copies	of 3
+cops	are 30	were 31
+copy	of 7
+corner	of 10	and 31
+corners	of 5
+correct	answer 27	the 32	it 35
+cost	of 22	me 28	you 28	to 29	a 31	him 37	us 38	more 41	much 45
+costs	a 24
+could	you 26	do 26	be 32	have 33	not 38	help 43	I 45	get 45	see 46	go 49	hear 49	borrow 50	speak 50	win 51	tell 54	use 54	to 56	make 57	probably 57	take 57	never 58	hardly 59	we 59	find 59
+could've	done 15	been 21	helped 41	gone 42	happened 45	seen 47	stayed 47	told 47
+couldn't	do 27	find 34	get 37	help 38	have 39	see 42	believe 43	understand 43	be 44	speak 45	go 46	remember 46	stop 47	make 48	wait 48	come 50	sleep 51	keep 51	hear 52	tell 52	afford 53	take 54	stand 55	swim 56
+count	on 10	to 25	the 33
+counted	the 17	on 19
+counting	on 7
+countries	in 27	are 29	have 30	that 37	of 39
+country	is 25	in 27	to 36	has 36	of 39	and 41	that 41	with 43	for 46	where 46	are 46	was 47	music 50
+couple	of 4	more 46
+courage	to 4	and 28
+course	of 18	I 23	you 37	not 38
+couscous	is 18
+cousin	is 19
+cover	the 24	up 28	of 30	your 31	for 34
+covered	with 14	in 15	the 30	by 33	his 34	her 39
+cowboy	hat 10
+cows	are 19
+crack	in 16
+crashed	into 12
+crawled	out 19	into 19
+crazy	about 20	to 28	as 34
+cream	in 27	and 31	for 33
+create	a 13	the 35	an 35
+created	a 17	by 26	the 29
+creates	a 17
+creating	a 16
+creation	of 5
+creature	was 25	had 31
+credit	card 8	cards 23	for 27
+cried	out 28	for 28	when 29	all 32
+crime	scene 22	is 33
+crimes	against 21
+criminal	record 26
+crisis	is 23	in 28
+critical	of 24
+cross	the 9	this 36	your 39	that 39
+crossed	the 7	my 32	his 34
+crossing	the 4
+crouched	down 6
+crowd	of 22
+crowded	with 25
+cruel	to 17
+crush	on 2
+crushed	the 14
+cry	when 32
+crying	in 27	and 34	out 35	for 35
+cultural	heritage 26
+culture	is 22	and 24	of 28
+cup	of 3	is 41
+cups	of 6
+cure	for 11
+curious	about 12	to 21
+curled	up 5
+curly	hair 5
+current	situation 34
+currently	in 30	living 34
+custody	of 5
+customer	service 16
+customers	in 25
+cut	the 21	down 27	off 30	his 37	out 39	it 42	my 42	your 43	himself 45	her 45	a 47	in 48	up 50	short 51	from 52	back 52	me 52
+cutting	the 24	board 26
+dad	is 21	was 36	in 40	to 41	and 41
+daily	life 20
+damage	to 16	the 29
+damaged	by 23
+damn	about 23
+dance	with 12	floor 34
+danced	with 16	in 24
+dancing	with 17	in 26	on 32	to 32
+danger	of 14	to 22
+dangerous	to 17	for 27	than 39
+dare	you 12	to 17
+dared	to 7
+dark	and 33	by 36	in 40	room 42	hair 42	side 43	clouds 43	to 43	blue 45	outside 46	figure 46
+data	is 26	from 29
+date	with 21	of 33	was 34	for 35	palm 38
+dated	a 20
+dates	back 23
+dating	a 20	for 37	each 37	someone 38
+daughter	is 22	to 31	of 33	was 36	has 39
+day	of 31	after 35	before 37	in 38	off 38	and 39	is 39	to 40	long 40	at 42	for 42	I 42	with 46	when 48	that 48	on 49	was 49	today 50	or 52	by 52	yesterday 53	he 53	tomorrow 56	will 57
+days	ago 25	of 30	in 34	are 35	to 36	later 38	a 40	after 41	off 43	before 45	have 45	and 45	will 47	when 49	left 50	do 52	were 52
+dead	in 30	body 32	for 40	and 44	man 44	or 44	to 45	on 45
+deal	with 5	of 27	to 43	is 47
+dealing	with 1
+deals	with 7
+dealt	with 3
+dear	to 25	friend 26
+death	of 23	is 25	was 33	penalty 35	in 36	and 43	will 46	has 46	row 48	by 48	to 48	with 48
+deceived	by 14
+decide	to 18	what 23	whether 29	which 36	who 37	for 37	that 38
+decided	to 4	not 28	that 34	what 45	he 48	on 50	he's 53	it 55	where 58	yet 60
+decision	to 17	was 27	is 34
+declared	a 25
+decline	in 15
+declined	to 14
+decorated	the 9	with 20
+dedicated	to 11	his 23
+deep	in 29	breath 32	into 35	down 35	sleep 40	and 42
+deeper	into 13
+deeply	in 26
+defeated	the 19
+defend	himself 22	themselves 27	the 28	herself 29
+definitely	not 28	won't 35	going 39	a 39	do 40	be 41
+definition	of 6
+degree	in 13	of 22	murder 25
+degrees	Celsius 11
+delete	this 17
+deleted	the 15
+delicious	meal 28
+delighted	to 10
+deliver	the 19
+delivered	to 21	the 21
+demand	for 18
+demanded	that 15
+democracy	is 13
+denied	that 14	the 29	he 29	having 31	it 36	any 38	she 38
+denies	that 14
+densely	populated 2
+deny	that 14	it 23	the 24
+department	store 12	of 24
+depend	on 2
+depended	on 0
+dependent	on 1
+depending	on 0
+depends	on 2
+deprived	of 10
+depth	of 6
+depths	of 2
+derived	from 2
+descended	from 7
+describe	the 18	it 27	your 30
+described	the 16	as 17
+description	of 6
+deserve	to 16	a 27	it 29	this 31	that 33	the 33
+deserves	to 17	a 20	the 27
+designed	to 12	for 27
+desire	to 5	for 27
+desk	is 23	and 30	drawer 31
+desperate	to 6	for 31
+despite	the 15	being 29	his 29	all 35
+destined	to 9	for 12
+destroy	the 17
+destroyed	by 19	the 20	in 31
+destruction	of 8
+details	of 17	about 26
+determine	the 16
+determined	to 3	by 36
+develop	a 21	its 23
+developed	a 17	by 34
+developing	countries 21
+development	of 10
+devised	a 5
+devoid	of 0
+devoted	to 13
+devoured	the 13
+diagnosed	with 2
+dialect	of 14
+dialed	the 4
+diamond	ring 12
+diary	in 17
+dictionary	is 20	to 32
+did	you 10	that 22	not 34	it 38	he 43	the 44	she 45	what 47	I 49	they 49	this 52	a 52	everything 55	was 60	something 60	his 61	all 62	nothing 63	your 65	to 66	we 66	anyone 70	her 70	for 71
+didn't	know 22	want 27	think 32	have 32	you 36	do 37	seem 44	like 44	tell 45	need 46	even 48	get 50	see 50	really 51	say 52	go 53	realize 55	come 57	expect 57	understand 57	feel 58	believe 59	look 59	mean 60
+die	in 24	of 32	for 33	than 34	soon 35	if 39	from 40
+died	in 17	of 26	from 35	a 35	when 37	on 37	at 41	last 42	three 44	before 46	after 51	for 52	yesterday 53	during 54	without 54	and 54
+diet	is 23
+differ	from 10
+difference	between 5	in 32	to 34	is 38
+differences	between 14
+different	from 24	things 43	ways 46	languages 47	person 48	now 48	than 50	types 50	way 51	kinds 51	countries 52	in 53	people 53	cultures 54	today 57
+differs	from 5
+difficult	to 9	for 25	than 41	time 44	language 44	situation 48	as 49	problem 51	times 53	decision 56
+difficulty	in 20
+dig	a 20
+digging	a 16
+dining	room 6
+dinner	with 22	tonight 28	for 30	at 32	together 37	is 41	in 43	last 44	was 44	party 45	table 47	yet 48
+diplomatic	relations 19
+direct	sunlight 24
+direction	of 12
+directly	to 19	into 27	at 28	from 29
+director	of 11
+dirt	road 19
+dirty	dishes 29	clothes 31	and 35
+disagree	with 2
+disagreed	with 3
+disappeared	into 18	from 25	in 26
+disappointed	if 19	in 23	with 25	that 30
+discharged	from 7
+discover	the 20
+discovered	a 22	that 22	the 26	in 32	by 38
+discovery	of 9
+discuss	the 19	this 20	it 25	that 26	with 31
+discussed	the 16	that 21	this 30
+discussing	the 21
+discussion	about 22
+disease	is 23	and 28	that 28
+disgusted	with 11	by 11
+dishes	in 21
+dispose	of 0
+dissatisfied	with 2
+distance	from 18	between 23	of 29
+distinguish	between 14
+distracted	by 15
+diversity	of 14
+divide	the 14
+divided	into 11	the 21	by 23
+do	that 8	you 18	it 39	this 46	what 47	not 48	anything 51	I 53	with 55	the 56	something 57	we 57	everything 63	they 63	to 65	whatever 66	is 67	a 70	your 70	for 70	so 73	my 74	things 74	in 74
+doctor	told 28	advised 34	is 36	said 37	in 42	was 44	says 44	to 45	and 45	about 46	gave 47	prescribed 48
+doctor's	appointment 17
+doctors	and 31	are 31
+does	that 22	not 22	it 29	the 31	this 32	he 33	she 37	your 40	anyone 44	a 44	Algeria 49	what 50	anybody 54	everything 56	his 60	nothing 61	anything 61	everyone 62	one 63	is 64	things 64	my 67	all 67	have 68
+doesn't	know 23	want 27	have 28	like 32	think 35	seem 41	need 43	really 48	do 49	look 50	matter 50	even 53	care 53	work 53	make 54	believe 55	understand 55	mean 55	he 55	plan 56	remember 56	get 56	speak 56	eat 58
+dog	is 25	was 33	to 41	in 42	has 47	for 47	and 49	out 49	while 50	with 50	that 51	a 52	food 52	bit 52	ran 53	barking 54	started 55	died 55	on 57	barks 58	barked 58	every 58	when 59	at 59
+dog's	name 18
+dogs	are 24	and 34	in 38	to 40	were 41	have 41
+doing	that 6	this 34	it 42	what 45	the 48	something 51	in 52	anything 52	here 53	a 54	well 54	his 55	things 61	is 62	her 63	everything 64	fine 64	now 64	nothing 64	my 65	all 66	with 67	so 67	there 69
+dollars	for 25	in 25	to 26	a 31	on 32	from 35	that 37	an 38
+dominated	by 6
+don't	think 22	know 27	want 30	you 32	have 32	like 37	need 45	we 47	understand 50	be 52	forget 53	really 53	let 53	believe 54	care 54	get 54	do 54	remember 56	feel 56	worry 57	tell 57	see 58	go 58	eat 59
+done	that 10	it 34	this 38	what 40	anything 43	with 45	a 46	everything 47	for 47	something 47	to 47	by 48	the 48	in 50	before 54	nothing 57	all 58	better 58	today 59	so 61	on 61	enough 61	yet 62	more 63
+doomed	to 3
+door	open 27	and 28	to 29	was 31	is 35	for 37	of 42	shut 43	behind 45	opened 46	with 46	in 48	closed 48	on 49	when 49	unlocked 50	locked 51
+doors	are 27	and 27	were 29
+doubt	that 11	very 24	if 27	it 40	in 43	about 43	the 45
+doubtful	whether 8
+dove	into 10
+down	the 17	to 29	on 30	and 34	in 38	a 39	at 42	his 44	with 46	from 46	there 47	for 47	here 49	by 51	her 52	next 52	that 52	my 52	your 54	this 54	into 56	their 57	so 65	all 65
+downloaded	the 13
+downstairs	to 16
+dozed	off 2
+dozen	eggs 18
+dozens	of 1
+drank	a 20	the 30	some 35	too 36	three 42	beer 43	all 44	water 45	from 45	wine 45
+draw	a 19	the 30
+drawing	a 25
+drawn	to 13
+dream	is 17	of 22	about 29	that 39	come 40	last 41	in 42	was 44
+dreamed	of 10	about 21	that 22
+dreaming	about 12	of 16
+dreams	of 20	are 30	come 33
+dreamt	of 13	about 18
+dress	is 23	for 34	was 37	to 38	up 39	that 40	in 41	looks 42	on 43	like 45	code 45
+dressed	in 16	up 21	like 24	as 28
+dressing	room 14
+drew	a 16	the 30	this 33	his 33
+dried	up 25	his 25
+drink	a 32	coffee 34	beer 39	the 40	that 42	wine 42	and 43	some 43	water 44	it 44	this 44	tea 45	too 46	alcohol 47	in 47	milk 48	with 48	anything 49	to 50	at 50	any 51	more 51	is 51	of 52
+drinking	water 29	a 34	coffee 34	with 35	wine 37	beer 38	tea 39	too 43	problem 44	milk 45	alcohol 46
+drinks	a 30	coffee 34	for 38	too 39
+drive	a 23	to 30	you 34	me 36	his 41	home 43	the 43	on 44	in 46	her 47	him 47	my 47	from 48	at 51
+driven	by 17	a 21
+driver	was 30	in 31	than 31	to 33
+driver's	license 3	licenses 30
+drives	a 15	me 29
+driving	a 30	me 33	the 34	test 35	to 35	on 37	in 38	down 45
+drop	in 22	by 23	of 25	the 28	out 32	it 36	me 38
+dropped	out 23	his 25	the 26	by 33	a 35	her 37	in 38	my 41	to 41	off 42
+drops	of 15
+drove	to 24	away 30	off 31	a 34	the 35	his 38	back 40	by 42	all 44	past 44	me 45	down 46	her 47	home 47
+drowned	in 6
+drug	addict 28	dealer 31
+drugs	in 26
+drunk	to 26	and 30	that 35	as 35	last 38	at 40
+drunken	driving 10
+dry	and 33
+due	to 2
+dug	a 10
+dumb	as 18
+dung	beetles 9	beetle 17	ball 25
+during	the 7	a 37	his 38	my 40	their 49	this 51	her 51	our 51	that 52	class 53	your 54	which 56	summer 56	Ramadan 57
+duty	to 14	today 29
+dwarf	planet 8
+dyed	his 14	her 17
+dying	to 16	of 27	for 29
+e-mail	address 15
+each	other 5	of 38	other's 44	day 46	year 47	one 53	time 56	person 57	month 63	and 65
+eager	to 2
+ear	to 20
+earlier	than 12	this 22	today 28	in 34
+early	in 25	today 28	to 31	tomorrow 31	this 35	as 41	s 42	and 45	tonight 47	morning 47	for 48	if 49	so 50	hours 51	every 51	on 51	age 52
+earn	a 19	money 25	enough 30	more 30
+earned	a 20
+earns	a 20
+earth	is 18	did 31	was 34	are 38	and 39
+earthquake	in 23
+easier	to 10	than 19	for 25	way 36
+east	of 12
+easy	to 7	for 24	as 40	on 47	way 48	language 53
+eat	the 37	lunch 37	a 39	anything 41	meat 41	it 42	that 44	with 44	at 46	something 47	this 47	dinner 48	out 49	breakfast 49	any 50	in 50	more 50	now 50	your 51	as 52	too 53	pork 53	all 54	some 54
+eaten	anything 29	by 34	more 36	at 38	a 39	all 40	the 40	in 40	lunch 41	breakfast 44	so 44	yet 44	that 45
+eating	a 31	the 37	lunch 39	dinner 42	breakfast 45	at 46	out 46	an 46	with 47	meat 48	now 48	too 48	right 50	and 51	in 52	it 52	his 52	your 53	by 53	bread 54
+eats	a 30	lunch 33	breakfast 36	out 42
+economic	growth 26	crisis 28	development 42	reforms 42
+economy	is 17	has 33	of 37	in 38
+ecosystem	is 11
+edge	of 2
+edition	of 7
+education	is 18	and 31
+effect	on 12	of 21
+effects	of 7	on 24
+effort	to 9
+efforts	to 13	were 29
+egg	is 27
+eggs	in 25	for 25	are 26	and 28
+eight	hours 26	o'clock 26	years 28	in 35
+eighteen	years 9
+eighty	years 15
+either	of 23	you 34	way 37	a 37	side 39	in 41
+elder	brother 12
+elderly	people 22
+elected	president 26	to 28
+element	with 16	of 19
+elementary	school 2
+elephant	is 19
+elephants	are 14
+elevator	is 24
+eligible	for 7
+else	to 23	in 34	is 35	do 36	I 37	did 38	was 39	will 43	could 43	you 44	would 45	can 45	does 46	has 46	we 51	here 52	on 55	for 56	that 56
+email	address 18	from 28	to 28
+embarked	on 1
+embarrassed	to 19	by 22
+emerged	from 7
+emergency	room 22
+emphasis	on 3
+emptied	the 11
+empty	stomach 32
+encouraged	me 20
+end	of 8	up 23	to 36	in 41	the 48	his 50	well 50	this 53
+ended	up 6	in 29	the 39	his 43
+ends	meet 15	up 27	in 30
+enemies	of 20
+enemy	of 23	is 24
+energy	to 24	and 33	is 34	in 38
+engage	in 3
+engaged	in 11	to 15
+engagement	ring 10
+engine	is 25
+enjoy	doing 19	the 25	it 37	your 38	watching 41	this 43	being 43	playing 45	that 46	reading 48	a 48	yourself 49	going 50	life 51	talking 51	studying 54	his 54	swimming 55
+enjoyed	the 15	doing 28	it 37	a 38	his 42	that 45	myself 46	talking 46	being 47	watching 47	your 47	reading 48
+enjoying	the 22	himself 23	herself 24	themselves 26	yourself 38	this 38
+enjoys	doing 21	playing 35
+enough	to 14	money 20	time 26	for 30	of 40	food 43	sleep 50	water 56	room 57	space 60	already 62	yet 63
+ensure	that 14
+enter	the 8	a 28	your 35
+entered	the 4	a 37	into 41
+entering	the 8	a 23
+enthusiastic	about 8
+entire	life 25	day 36	time 36	world 38	family 44
+entirely	on 31
+entitled	to 2
+entrance	to 19	of 20	examination 24
+envious	of 3
+envy	you 19
+equal	to 12
+equipped	with 4
+equivalent	to 9
+era	of 12
+errors	in 14
+escape	from 13	the 25
+escaped	from 14	the 29
+especially	in 26	when 32
+essence	of 3
+essential	for 16	to 19
+establish	a 16
+established	in 22	a 23
+estimated	that 16
+ethnic	groups 19
+even	though 25	if 29	know 32	the 40	a 41	more 42	in 46	have 48	when 50	try 53	want 55	better 55	notice 56	look 57	remember 57	after 58	think 58	worse 59	with 60	to 60	say 60	for 60	talk 61	bother 62
+evening	at 34
+event	was 29	is 30
+eventually	want 40
+ever	seen 31	been 33	do 37	had 43	done 44	since 45	heard 45	be 46	met 47	get 51	eaten 52	tried 53	happened 54	going 54	want 54	asked 55	see 56	come 57	told 57	go 57	read 57	again 58	gone 58	really 59
+every	day 14	morning 33	time 36	year 39	night 43	single 47	week 48	Monday 50	other 52	month 53	evening 54	weekend 55	summer 55	word 56	man 56	one 57	Sunday 58	now 60	person 61	chance 62	moment 62	Friday 63	country 65	step 65
+everybody	knows 34	else 35	was 35	is 37	that 37	he 38	knew 39	here 41	in 42	they 43	has 43	she 44	to 45	except 49	but 49	wants 50	thinks 51	likes 53	at 54	laughed 54	says 55
+everyday	life 14
+everyone	is 32	was 35	else 35	in 37	knows 37	has 37	that 40	to 43	he 45	here 46	knew 48	can 50	who 50	she 50	they 52	but 52	will 52	wants 53	should 53	except 54	thinks 55	likes 55	had 57	needs 58
+everything	is 30	that 31	he 31	I 32	you 36	she 39	in 39	to 39	was 40	we 40	they 41	about 43	will 46	for 50	has 51	on 52	by 53	else 54	you've 55	and 55	from 58	went 58	with 60	up 62
+everything's	going 22
+everywhere	in 17
+evidence	that 20	of 22	to 24	is 34
+evil	is 33	spirits 33
+evolution	of 10
+exact	same 20	opposite 26
+exactly	what 12	the 31	how 34	where 35	sure 40	like 40	did 40	as 42	do 42	is 43	are 46	when 48	a 53
+exam	is 28	was 29
+examine	the 13
+examined	the 11
+example	of 10	sentences 18
+examples	of 8
+except	for 15	the 31	me 32	that 37	you 38
+exception	of 11
+exchange	for 28
+excited	about 12	to 17	as 35
+excuse	me 5	for 28	us 37	to 38
+excused	from 8	himself 19
+exercise	is 26	every 31
+exhausted	from 21
+exist	in 16	without 23
+existence	of 7
+exists	in 17
+exited	the 3
+expect	to 19	me 28	that 29	you 31	him 38	the 40	from 41	us 42	it 42	a 42	anything 43	this 44	them 47	any 48
+expected	to 11	it 31	that 36	this 37	me 38	him 39	you 39	us 45
+expecting	a 25	you 25	to 27	that 31	me 36	something 37	this 37
+expects	me 18	to 19
+expelled	from 4
+expense	of 7
+expensive	than 27	to 31	in 37	car 40	for 41
+experience	in 27	for 34	of 34	with 35	doing 35	is 35	as 42
+experienced	a 29
+experiencing	a 18
+experimenting	with 3
+expert	in 14	on 22	at 24
+experts	say 15
+explain	it 19	to 27	the 28	that 29	this 31	everything 31	why 33	what 34	how 40
+explained	the 17	to 22	it 25	why 30	everything 31	that 32	his 38
+explanation	for 16	is 23	was 26
+explore	the 11
+explored	the 6
+exploring	the 12
+exposed	to 8
+exposure	to 2
+express	my 26	myself 31	themselves 32	his 34
+expressed	his 16
+expression	of 18	on 24
+extent	of 13
+extremely	important 42	difficult 43	dangerous 44	busy 44
+eye	on 15	contact 27	to 33	for 35	out 39	is 40
+eyes	and 26	are 30	were 31	closed 38	off 38	of 38	on 40	open 43	for 46	to 47	from 51	with 51	in 52	when 52
+face	of 29	was 30	the 33	to 35	with 36	is 38	and 39	in 41	when 43	that 49	turned 50	down 51	a 52
+faced	with 16	a 25
+faces	the 26
+facing	the 19	a 21
+fact	that 8	is 28
+facts	are 21
+fail	to 13	the 25
+failed	to 13	the 20	in 35	his 37
+fails	to 5
+failure	is 20	to 24
+fair	to 23	and 30	share 32
+fairly	well 21	certain 23	good 24	sure 35
+fairy	tales 13	tale 13
+faith	in 6
+faithful	to 10
+fake	news 23
+fall	asleep 18	in 22	into 31	down 37	for 39	back 40	of 40	off 40	from 41	on 41
+fallen	in 18	asleep 26	into 31
+falling	in 22	asleep 22	apart 30	for 32	into 35
+falls	on 16
+familiar	with 6	to 23
+family	is 28	to 37	in 37	and 38	was 41	has 44	of 44	members 47	moved 50	for 50	who 50	are 54	had 55	lives 55	name 55	did 55	that 56
+famous	for 23	singer 41	actor 43	as 44	actress 44
+fan	of 6
+far	from 17	as 21	away 23	is 39	more 39	too 41	the 42	better 52	to 53	off 53	in 54	are 56
+farewell	party 11
+farm	in 22
+fascinated	by 4
+fast	as 12	food 33	for 37	asleep 38	enough 39	that 45	and 45	runner 45
+fasten	your 6
+faster	than 6	at 25
+fat	and 29	as 32
+fate	of 20
+father	is 22	was 30	and 40	of 43	died 43	has 44	to 44	had 48	in 49	doesn't 49	gave 50	told 50	used 51	will 52	bought 52	would 55	made 57	a 57	didn't 58	for 59	got 59	passed 61	isn't 61
+father's	death 35	house 37	car 38	name 39
+fault	with 15	that 20
+favor	of 6	and 25
+favorite	color 42	song 45	kind 46	thing 47	food 47	movie 47	subject 47	way 48	book 50	restaurant 51	TV 52	part 52	place 52
+fear	of 16	that 32	the 34	is 35	and 39	in 42
+feature	of 15
+fed	up 10	the 16	his 33
+feed	the 15	my 28	on 30	his 34	your 35
+feeding	the 17
+feel	like 19	the 39	a 41	better 42	that 42	very 43	about 46	so 46	free 47	bad 48	sorry 49	good 49	safe 49	well 49	really 50	comfortable 53	at 54	more 56	guilty 57	it 57	tired 58	much 59	as 59	uncomfortable 60
+feeling	that 28	well 33	a 36	better 36	very 38	of 40	sick 45	tired 45	the 47	like 48	fine 48	pretty 49	bad 49	so 50	about 50	in 51	much 52	really 52	nervous 52
+feelings	for 13	of 26	are 33
+feels	like 20	a 36	good 38	the 38	that 40	so 42	better 42
+feet	are 30	away 32	and 33	tall 34	in 34	were 36
+fell	asleep 19	in 23	into 29	off 30	down 34	on 36	to 37	from 40	out 43	and 43	for 45	ill 48	over 48	silent 55
+felt	like 27	a 32	the 37	that 39	very 39	so 43	he 50	bad 51	really 51	tired 54	sorry 54	something 54	sick 54	his 54	good 55	better 56	safe 56	as 58	dizzy 58	uncomfortable 59	no 59	comfortable 60	guilty 60	I 60
+few	days 25	minutes 29	years 33	people 36	more 37	months 38	hours 38	weeks 40	things 44	questions 44	words 48	of 49	times 50	friends 50	seconds 53	moments 56	books 57	mistakes 57	students 60	pounds 61	feet 61
+fewer	than 23
+field	of 17	is 28	trip 33
+fields	of 20
+fifteen	minutes 12	years 19
+fifty	years 19
+fig	jam 12	tree 22
+fight	with 22	for 28	against 33	back 37	the 40	in 43	to 43
+fighting	for 23	with 31	the 33	in 33	a 35
+figs	are 11
+figure	out 6	it 30	this 37	that 39	in 40	of 43
+figured	out 15	that 15	it 22	I 35
+file	a 21
+filed	a 12	for 13
+fill	out 17	in 21	the 25	up 28
+filled	with 10	the 18	out 34	up 37	his 40
+filling	in 16	out 17
+film	is 26	was 29	in 38
+filthy	rich 13
+final	exam 29
+finally	found 35	got 35	decided 42	managed 42	came 44	arrived 45	made 47	reached 48	realized 49	agreed 49	able 50	finished 51	gave 53	going 53	met 53
+financial	crisis 29	problems 31
+find	out 22	a 24	the 29	it 33	her 41	him 42	that 44	my 44	you 45	them 46	his 46	this 48	someone 49	another 50	what 50	anything 50	me 51	something 53	your 53	an 55	some 56	any 56	us 57	somebody 58
+finding	a 20	the 30	fault 32	it 32	out 33
+finds	out 16	it 28	this 34
+fine	with 30	now 34	tomorrow 35	day 37
+fined	for 10	if 13
+finger	on 22	at 27	with 28
+fingers	on 28	and 28	are 28	crossed 29
+finish	the 21	this 23	doing 28	what 33	it 33	your 36	my 37	his 37	writing 44	line 45	eating 45	reading 47	that 50	her 50
+finished	doing 19	the 29	his 30	reading 34	eating 37	my 39	her 43	writing 44	by 45	your 45	with 46	their 49	it 50	yet 51	that 53	cleaning 54
+fire	in 35	to 35	broke 38	was 39	and 39	is 41	started 44	you 44	him 45	out 46	extinguisher 46	with 47	alarm 47	me 47	her 48
+fired	if 25	for 25	from 28	a 31
+first	time 18	one 35	met 42	thing 43	to 47	person 48	day 49	place 49	of 50	name 53	prize 54	and 55	step 57	date 58	I 58	sight 59	love 60	in 60	train 61	class 61	floor 61	language 61	year 63	wife 63
+fish	in 28	and 31	is 33	for 39	are 41	to 44	that 46
+fishing	with 21	by 31	in 33	boat 38	together 39
+fit	in 19	into 30	me 30	for 32	to 34	you 35	of 37
+five	years 23	minutes 24	days 38	o'clock 39	times 41	hundred 43	hours 43	of 50	or 50	dollars 51	people 51	thousand 52	months 52	languages 52	in 54	to 55
+fix	the 18	it 20	this 23	that 25	my 38	his 38	a 44	your 45
+fixed	the 13	it 30
+fixing	the 14
+flag	is 16	of 23
+flat	tire 22	is 26	on 32
+flea	market 6
+fled	to 17	the 18
+flew	to 22	away 30	into 31	in 33	over 35
+flight	to 25	was 27	attendant 32	is 34
+flirted	with 2
+flirting	with 1
+floating	in 12
+flock	of 7
+floor	is 23	of 24	and 26
+flow	of 12
+flower	is 19	in 30
+flowers	in 24	are 27	for 29	to 31	and 34	on 37	of 42
+flows	through 16
+fluent	in 4
+fluently	as 10
+flush	the 7
+fly	to 21	in 32	a 36	away 38
+flying	to 26	in 31	over 37
+focus	on 4
+focused	on 2
+focuses	on 1
+focusing	on 1
+fold	the 12
+folded	the 13
+follow	the 18	me 30	him 31	your 33	my 34	you 34	her 35	his 38	them 44	in 46
+followed	the 18	by 26	him 33	me 34	his 38	her 38
+following	me 28	the 29	him 30	day 33	us 37	a 38
+follows	the 18
+fond	of 1
+food	is 28	for 30	and 30	in 35	to 38	was 41	at 42	that 43	on 46	from 49	or 50	with 51	do 52	here 52	left 53	as 56
+fool	of 17	me 26	to 31
+foolish	to 18	enough 24
+foot	of 22	in 27	on 28
+football	team 27	is 30	player 30	game 32	match 35
+footprints	in 11
+for	a 26	the 26	you 34	me 35	her 43	him 44	his 44	us 45	your 49	three 49	this 50	my 51	that 51	it 54	them 54	what 56	help 56	dinner 57	an 57	their 59	all 59	some 60	years 61	doing 61
+forbidden	to 12	in 20
+force	you 23	of 29	me 33
+forced	to 8	me 35	him 40	into 40
+foreign	language 17	languages 24	country 39	students 40	investors 42	investment 42	policy 45	countries 45	tourists 45	learners 45
+forest	is 26	was 29
+forever	to 21
+forget	to 14	that 28	the 31	about 32	it 34	what 36	your 38	you 43	this 44	her 47	my 51	me 51	everything 51	his 52	how 53	them 53
+forgets	to 9
+forgive	me 14	you 21	him 25	us 33	her 34
+forgiven	for 10
+forgot	to 8	my 34	his 36	about 37	the 37	that 40	what 42	her 46	all 47	it 48	something 48	your 49	where 50
+forgotten	to 22	how 29	what 31	about 32	something 36	the 37	his 37	your 37	that 38	my 39	me 41	it 41
+form	of 9	a 27	the 38
+formation	of 4
+formed	a 16	by 25
+forms	of 8
+fortunate	that 14	to 14
+fortune	to 23	in 25
+forty	years 17	minutes 25	thousand 35	million 36
+forward	to 3	and 37
+fossil	fuels 11
+fought	for 26	with 29	a 30	back 30	in 31
+found	a 22	the 28	out 28	it 34	in 36	that 37	his 43	this 44	something 46	an 47	him 47	her 47	himself 49	my 52	some 54	what 55	guilty 56	on 57	your 57	myself 57	them 57	dead 57	me 60	nothing 62
+foundation	of 7
+founded	in 15	on 22
+founder	of 3
+fountain	pen 14
+four	years 24	days 35	times 37	months 37	hours 41	hundred 43	of 45	o'clock 47	thousand 47	weeks 48	in 51	minutes 51	children 52	seasons 52	million 53	people 55
+fourteen	years 11
+fourth	floor 22
+fraction	of 1
+frankly	speaking 6
+freak	out 6
+freaked	out 2
+freaking	out 5
+free	time 21	to 24	of 35	from 36	and 42	tomorrow 45	on 46	for 48	this 50	speech 50	in 51	the 51	will 51
+freedom	of 15	is 24	to 27	and 28
+fresh	air 18	water 32	start 35	vegetables 39	fruit 40	and 40	from 41
+fridge	is 19
+friend	of 19	is 29	in 36	who 38	to 40	and 44	was 46	for 47	at 50	from 51	on 52	I 53	has 54
+friend's	house 15
+friendly	to 24	with 33
+friends	with 27	in 30	are 33	to 37	and 38	who 39	for 43	were 45	here 47	of 47	at 47	that 50	on 53	have 53	like 53	from 54	since 54	is 54	over 55	will 56	as 56	again 56	can 57	when 58
+friendship	is 15	with 27
+frightened	by 20
+from	the 18	a 36	his 39	here 44	her 44	him 49	my 49	me 50	you 50	Australia 51	school 51	doing 52	that 54	this 55	Algeria 56	their 57	your 57	now 58	an 59	us 60	work 60	home 60	them 61	all 62
+front	of 4	door 27	yard 47	desk 52	row 52	porch 52
+froze	in 16
+frozen	in 23
+fruit	is 24	and 26	of 32	juice 35
+fruits	and 16	of 22
+frying	pan 6
+fuck	your 25	you 28	is 33
+fucked	up 9
+full	of 7	moon 42	name 46	stop 48	speed 49	time 53
+full-time	job 10
+fully	understand 32	recovered 34
+fun	of 18	to 23	doing 34	at 36	in 38	with 41	than 42	as 46	and 46	together 46
+function	of 17
+fur	coat 14
+furious	with 15
+furniture	in 14
+further	away 36
+fussy	eater 10
+future	is 26	of 27	generations 40	will 41
+gain	weight 22
+gained	a 22	weight 23
+gaining	weight 15
+game	of 25	is 28	was 29	on 37	to 42	with 42	will 44	in 45	for 45
+games	on 26	with 28	in 29
+gap	between 12
+garage	door 20
+garbage	disposal 25
+garden	is 22	and 35	was 37
+gas	station 19	is 38	to 38
+gate	is 24
+gathered	around 24	in 29
+gave	me 19	him 27	her 33	the 33	a 34	up 35	you 39	it 39	his 41	us 41	them 44	birth 47	my 52	away 55	an 56	that 56	this 57	in 59	some 59	each 60	way 62	their 62	all 63	to 65
+gay	and 25
+gazed	at 7
+gazing	at 6
+generally	speaking 23
+generation	of 15
+generous	with 21
+gentle	with 25
+get	a 32	to 35	the 37	out 39	up 42	there 43	married 44	back 44	in 44	home 45	along 45	it 46	some 46	here 47	this 49	you 49	that 50	rid 50	into 50	your 51	my 52	his 52	on 52	away 53
+gets	here 27	home 29	up 33	a 40	back 42	on 44	the 45	dark 45	to 46	along 46	angry 47	very 51	there 52	what 52	paid 52	into 53	cold 53
+getting	married 32	ready 34	a 35	better 41	up 44	worse 45	the 46	into 48	to 48	out 48	on 49	along 49	tired 49	off 52	more 53	used 54	cold 54	old 54	closer 56	dark 57	in 57	paid 57	divorced 57	dressed 57
+gift	for 16	from 29	of 30	to 36
+gifts	for 22
+giraffe	is 21
+giraffes	are 16	have 25
+girl	is 30	in 31	who 35	was 35	with 43	from 44	I 44	that 45	named 45	has 46	and 49	on 49	at 50	to 51	over 52	for 53
+girlfriend	is 20	was 31
+girls	are 25	in 32	were 36	like 41	to 42	who 44	at 44
+give	me 17	you 24	up 28	it 31	him 34	us 39	a 39	her 41	them 41	the 42	this 44	my 51	that 53	to 54	your 55	in 58	his 62	birth 62	an 63	away 67	anything 68	back 68	any 68	yourself 69
+given	a 24	up 26	the 30	to 31	me 33	him 34	you 38	her 42	us 43	it 44	birth 49	an 50
+gives	me 21	us 28	a 30	you 31	the 35
+giving	up 24	me 26	you 31	a 32	the 36	it 38	him 38	her 40	them 42	birth 42
+glad	that 16	to 18	you 24	I 31	you're 36	he 39	we 43	they 46	she 46	that's 52	I'm 54
+glance	at 10
+glanced	at 10
+glared	at 2
+glass	of 8	is 35	and 39
+glasses	of 25	and 29	on 30	are 30	when 36	off 36
+glimpse	of 1
+global	warming 21	economy 35
+gloves	on 20	off 20
+go	to 12	out 36	there 37	home 38	back 38	with 38	on 44	and 45	swimming 50	for 51	by 53	shopping 54	away 55	in 55	fishing 57	into 57	outside 58	get 58	ahead 59	see 59	anywhere 59	camping 61	through 61	now 62
+goal	is 13	of 19	in 30	was 31
+goals	for 23
+goats	are 25
+god	is 18	bless 35	of 36	created 39
+goddess	of 7
+goes	to 11	out 36	on 38	without 42	well 43	by 44	fishing 46	there 47	for 48	with 48	wrong 48	in 49	swimming 51	down 52	home 52	back 54
+going	to 2	on 36	out 49	back 53	through 60	with 62	for 63	there 63	home 63	anywhere 66	in 68	up 69	by 71	into 71	down 72	well 72	shopping 75	away 77	over 77	around 79	abroad 80	crazy 81	fishing 81	now 81
+gold	medal 31	and 31	is 31	coins 33
+golf	with 22
+gone	to 15	by 34	out 37	home 39	for 39	there 39	with 46	on 47	up 49	through 49	fishing 49	down 51	back 51	too 53	wrong 53	bad 54	crazy 54	away 55	camping 55
+gonna	be 21	have 33	get 37	do 38	make 41
+good	at 25	idea 37	time 39	for 42	to 43	job 47	enough 51	chance 51	friends 52	thing 52	as 52	news 55	luck 57	care 57	and 57	reason 57	friend 58	cook 58	mood 58	morning 59	day 59	teacher 59	place 59	person 60
+goodbye	to 5	and 28
+goods	are 24	and 24
+got	a 24	to 27	the 40	married 42	up 42	home 43	out 44	into 46	back 47	here 48	in 50	his 50	there 51	on 52	it 52	an 53	some 53	off 53	lost 56	my 58	very 58	caught 59	something 60	fired 60
+gotten	a 31	used 32	married 32	better 40	here 40	home 41	out 42	into 43	over 44
+governed	by 4
+government	is 26	has 29	of 37	to 39	and 46	was 46
+grab	a 16	the 27	your 30	my 30
+grabbed	the 17	his 20	a 24	her 31	my 36
+grades	in 18
+graduate	from 13
+graduated	from 5
+grain	of 11
+grammar	is 18
+grammatically	correct 5
+grams	of 3
+grandfather	was 23	is 26	died 34
+grandmother	is 27	was 32
+granted	that 11
+grass	and 26	is 26
+grateful	for 8	to 16	if 27
+gray	hair 22
+great	deal 35	time 41	job 47	idea 51	if 53	to 53	place 54	pleasure 55	way 55	many 56	that 56	success 57	day 57	guy 58	help 58	in 58	importance 59	and 59	for 60	man 60	things 60	teacher 60	at 62
+greater	than 16
+green	tea 33	and 35	eyes 38
+greenhouse	gas 11	gases 14
+greeted	me 21	the 23
+grew	up 5	a 44
+grip	on 8
+grocery	store 5
+ground	and 29	floor 31	for 34	is 34
+grounds	for 12
+group	of 9	is 37
+groups	of 19
+grow	up 15	in 29	a 37	on 38	old 40
+growing	up 20	in 30
+grown	up 16	in 29
+grows	up 26
+growth	of 20	in 26	and 29
+grudge	against 3
+guarantee	that 16
+guard	down 28
+guess	I 26	what 27	that 29	you 33	that's 38	is 39	who 39	it 39	I'm 41	we 41	it's 41	I'll 42	the 44	I'd 46
+guessed	that 12
+guest	room 23
+guilty	of 12	about 26	to 28
+guinea	pig 7
+guitar	in 29	and 31	is 33	for 33
+gun	in 26	at 27	and 28	to 30	on 37	was 38
+gust	of 1
+guts	to 4
+guy	who 24	is 28	in 33	I 37	named 40	that 41	was 42	over 42	to 42	like 45	with 45
+guys	are 26	have 37	want 42	were 43	who 46	like 46	know 47
+gym	teacher 22
+habit	of 4	to 30
+had	a 19	to 22	no 35	been 38	the 42	an 46	never 52	happened 52	enough 53	done 53	his 54	some 55	already 56	better 58	more 59	nothing 59	not 59	something 61	gone 61	left 62	my 62	three 63	any 63	ever 64
+hadn't	been 25	done 27	told 31	seen 36	gone 39	asked 42	eaten 44	given 45	helped 46	forgotten 46	had 47	tried 48	promised 51	intended 52
+hair	is 24	and 31	cut 32	was 35	in 38	salon 45	with 46	done 47	has 48	on 48	looks 50
+half	of 20	an 24	a 27	the 29	past 31	as 42	two 45	his 48	asleep 49
+halfway	through 14
+hall	was 24
+hand	in 25	and 29	to 31	on 31	me 33	over 39	with 40	is 41	of 47	out 47	it 49	was 50	up 50	away 51
+handed	the 18	it 23	in 29	a 33	me 34	her 36	over 37
+handful	of 1
+handle	it 19	this 22	the 24	that 28
+handled	that 17	the 19	it 21
+hands	are 28	on 30	with 30	and 32	in 33	of 35	were 35	before 39	off 41	to 42	up 45	behind 48
+handsome	man 21	and 29
+handwriting	is 6
+hang	out 9	up 28	on 34	the 38	of 39	your 41
+hanging	out 8	on 26	around 33	up 34	from 34	in 37
+hangs	out 10
+happen	to 16	again 23	in 31	if 32	next 42	today 42	here 43	soon 44	the 50	tomorrow 51	anytime 51	that 52
+happened	to 10	in 32	here 37	that 38	last 42	at 44	on 47	before 47	yesterday 50	if 51	the 51	today 52	next 52	between 54	there 56	when 56	with 57
+happening	in 19	to 25	here 27	again 30
+happens	to 16	in 30	when 31	if 36	again 36
+happier	than 15	now 19
+happily	married 17
+happiness	is 18	and 30	in 32
+happy	to 19	with 28	here 31	that 35	about 36	for 42	if 43	as 45	when 45	in 46	life 48	and 49	birthday 50	together 50	now 53	I 55	or 56	today 56	because 57	you 58	ending 59	he 60	is 60
+hard	to 11	for 30	time 32	work 35	on 40	as 41	in 50	and 50	enough 52	worker 53	at 54	that 56	day 57	way 58	it 59	times 60	not 60	drive 60	I 60	of 61	all 61	so 62	you 63
+harder	than 12	to 18	for 29
+hardly	ever 14	any 36	wait 39	believe 39	had 45
+hardware	store 7
+harm	you 25	to 26	than 28
+harmful	to 13
+harmony	with 11
+has	a 22	been 24	to 32	no 43	never 44	already 46	the 47	an 50	just 51	done 52	always 55	become 55	gone 55	got 57	not 58	many 59	ever 59	decided 59	come 59	made 59	had 60	changed 60	two 60	three 60
+hasn't	been 21	yet 27	done 32	seen 39	told 39	got 44	come 45	changed 49	eaten 49	had 50	he 52	heard 52	said 53	talked 54	finished 54	left 56	paid 56	decided 56	she 56	even 56	made 57	gone 57	arrived 57	gotten 57
+hat	on 24	and 28	is 30	off 32	in 34	to 38
+hate	you 32	to 33	it 36	me 36	him 37	the 38	this 39	her 44	that 44	doing 48	my 48	being 49	them 50	each 50	speech 51
+hated	him 30	me 30	the 32	that 32	her 33	his 35
+hates	me 31	this 39	his 40	the 40	to 42	her 43	it 43
+haunted	house 10
+have	to 20	a 24	you 30	been 36	any 41	the 44	no 45	done 47	enough 51	an 52	time 53	some 56	never 59	anything 59	told 61	gone 61	something 63	much 63	nothing 64	not 64	already 65	seen 65	one 65	it 66
+haven't	seen 27	been 28	yet 32	you 33	done 35	had 38	told 39	got 40	heard 42	eaten 44	found 49	finished 50	spoken 50	read 50	talked 53	changed 53	decided 54	even 55	made 56	forgotten 57	met 57	gotten 57	paid 58	said 58
+having	a 16	fun 30	an 36	trouble 39	to 42	any 42	been 44	lunch 47	the 49	problems 49	dinner 50	much 54	done 56	some 57	breakfast 60	his 60	such 61	seen 61	stolen 62
+he	was 26	is 36	didn't 38	has 41	thought 41	had 42	said 43	doesn't 45	could 49	wanted 51	did 51	wants 52	wasn't 53	told 54	can 54	would 55	got 56	went 56	isn't 57	says 57	knew 58	will 58	should 58	might 59
+he'd	be 20	do 31	never 32	been 33	like 40	help 41	done 42	rather 46	try 48	come 49	go 50	have 51	call 52	win 54	wait 56	ever 56	known 58	made 58	get 58	buy 59	gone 60	just 60	lost 60	given 60
+he'll	be 19	do 27	never 35	come 36	get 39	go 42	have 42	probably 44	try 49	win 49	help 50	need 53	take 53	find 53	wait 54	leave 54
+he's	a 27	not 34	going 39	in 44	very 45	been 46	the 47	an 48	still 49	always 50	doing 50	got 51	never 52	just 52	really 56	glad 56	my 58	supposed 58	too 59	done 59	looking 60	on 60	already 61	quite 62
+head	of 27	and 32	to 34	in 35	on 36	is 39	with 43	was 43	off 44	out 45	back 45	over 45	against 47	down 47	for 49
+headed	to 18	for 22	back 23	out 32	home 37
+heading	to 19	back 26	for 28	towards 28
+heads	of 24
+health	is 26	and 31	care 32	insurance 36	of 38	has 41	issues 41	problems 42
+healthier	food 15
+healthy	and 30	to 33
+hear	the 24	that 25	you 31	what 35	about 37	me 38	a 39	anything 40	from 40	it 40	him 44	your 44	us 47	this 49	her 49	any 50	my 50	them 54	his 55	you're 55	something 55	of 58	everything 59	someone 59
+heard	the 24	a 25	that 25	about 36	from 37	of 37	you 39	someone 42	him 47	something 49	her 49	this 50	it 51	somebody 52	some 52	his 52	footsteps 52	what 53	anything 53	an 57	me 59	in 59	my 61	nothing 61
+hearing	the 22	that 30	from 35
+heart	attack 26	of 30	is 31	was 33	to 36	and 38	disease 42	has 50
+heart's	content 6
+heat	is 28	of 29	and 33
+heathers	are 15
+heaven	and 17
+heavier	than 4
+heavily	on 23
+heavy	rain 26	as 36	snow 37	for 40	traffic 40	metal 40
+height	of 11	as 14
+held	the 27	in 28	a 30	up 33	his 33	out 36	her 37	on 38
+hell	is 20	out 28	of 31	are 33
+hello	to 6
+helmet	when 16
+help	you 21	me 21	us 23	him 27	her 31	them 35	but 50	the 52	to 56	with 57	from 58	if 58	each 59	people 59	out 61	yourself 62	of 62	his 63	doing 63	others 64	your 64	laughing 68	my 68	in 69
+helped	me 19	him 27	her 29	us 31	you 33	the 38	them 40	his 45	a 46
+helpful	to 15
+helping	me 21	us 23	him 27	her 30	you 33	them 35	the 41	his 41	people 41
+helps	me 21	us 28	you 33	her 33	to 35
+her	to 36	own 50	a 50	husband 51	mother 51	hair 53	car 53	room 53	father 54	eyes 54	in 55	parents 56	that 56	face 56	house 57	life 58	name 58	job 58	for 59	son 59	hand 59	children 60	head 60	friends 60
+herd	dog 20	of 20
+here	to 30	for 30	in 33	is 38	today 39	with 41	on 41	who 42	by 42	and 43	tomorrow 43	until 46	at 47	are 47	all 48	yesterday 48	before 48	a 51	as 52	again 52	anymore 53	now 55	this 55	tonight 55
+here's	a 14	the 18	your 29	my 32	what 33
+herself	in 24	a 27	to 28	with 38	as 42	on 42	at 44	for 46	if 48	from 48	and 48	up 49	that 49
+hesitant	to 1
+hesitate	to 2
+hi	to 5
+hid	the 16	in 21	behind 24	his 32	under 33
+hidden	in 22	from 32
+hide	his 25	the 27	her 31	their 31	in 31	from 34	it 34	behind 35	my 38
+hiding	something 17	in 21	behind 28	from 29	place 31	under 36
+high	school 9	in 43	time 49	on 51	and 51	as 52	price 54	blood 55	heels 55	fever 56
+higher	than 19
+highest	mountain 23
+highly	unlikely 22	of 30
+hiking	with 21	in 24	trail 28
+hill	is 21
+him	to 20	a 35	in 39	for 41	that 43	the 46	and 48	with 48	at 48	up 49	on 49	do 51	as 51	about 53	out 53	from 54	not 54	what 55	again 56	how 59	back 59	if 59	some 59	by 59
+himself	in 24	to 27	a 29	with 37	as 39	on 44	from 44	and 45	for 45	into 46	at 48	up 49	out 51	that 51	if 52	understood 55	by 55	when 57	off 58	the 59	some 59	last 59
+hint	of 7
+hire	a 15	someone 29	him 31	you 31
+hired	a 14	to 32	me 35	him 36
+his	own 45	life 48	car 49	wife 49	father 49	parents 51	house 51	friends 51	room 52	mother 53	family 54	dog 55	way 55	head 56	job 56	eyes 56	name 57	children 57	hand 57	mind 57	phone 57	face 57	son 58	hands 59
+history	of 13	is 28	and 35	teacher 36
+hit	the 20	by 25	me 27	a 32	him 34	her 35	his 39	you 41	on 42	it 42	my 50	with 51
+hitting	the 17	on 21
+hobby	is 6
+hold	of 25	on 26	the 30	a 33	your 34	back 36	it 36	my 38	this 44	his 45	me 46	up 46	her 46	you 47
+holding	a 15	hands 29	the 31	his 37
+holds	a 21	the 22
+hole	in 6
+holes	in 9
+holiday	in 22
+home	by 32	on 35	from 35	to 36	in 38	and 38	with 38	early 39	at 41	today 42	now 42	before 44	for 44	all 45	alone 46	last 49	soon 50	when 51	yesterday 51	is 51	until 52	tomorrow 52	after 53	this 54
+homeless	people 20	man 22
+homes	and 20
+homework	by 27	before 29	to 32	for 35	yet 36	in 36
+honest	with 15	man 25	person 34	and 35
+honesty	is 9
+honey	is 20
+honor	of 17	to 21
+honored	to 9
+hope	that 15	you 24	to 32	I 34	we 39	you're 42	for 43	it 43	you'll 44	this 45	the 47	of 48	they 49	is 52	it's 53	he 54	no 56	I'm 57	my 59	your 59	in 60	so 60	I'll 61	we'll 62
+hoped	that 11	to 21	he 31	for 33	they 37
+hopes	that 12	to 21	you 32	he 36	for 39
+hoping	to 17	that 19	for 30	you 32	he 34	we 35	she 39	you'd 41	we'd 43
+hopped	in 13
+horrible	things 30
+horror	movies 12	movie 25
+horse	is 24	and 33	to 40
+horseback	riding 4
+horses	are 20	and 29
+hospital	for 25	to 33	in 34	with 40
+host	of 15
+hot	water 31	in 33	and 36	today 37	weather 38	to 39	dogs 41	day 41	chocolate 43	here 44	dog 46	summer 47	bath 47	tea 47	coffee 49
+hotel	room 24	in 28	is 28	was 39	near 39	for 41	has 42	where 42
+hour	ago 23	to 26	of 32	and 34	or 41	in 41	later 41	late 41
+hours	to 23	a 28	of 31	ago 32	in 41	later 43	and 44	every 45	on 46	do 47	before 47	after 49	late 49	at 50
+house	is 22	in 30	was 31	for 39	and 40	to 40	on 40	has 42	with 43	of 49	that 52	at 52	where 54	last 54	all 56	by 56	isn't 57	from 57	without 58	yesterday 60	before 60	next 60	as 60	when 60
+houses	are 24	in 24	were 29
+how	to 19	many 27	much 28	long 33	do 33	did 33	can 40	are 48	I 49	you 50	could 50	old 51	often 52	about 52	is 52	it 54	does 56	was 56	he 56	far 56	would 58	the 58	we 62	will 62
+how's	your 16	the 17	it 24
+hug	you 23
+huge	mistake 39
+hugged	her 19	him 23	his 27
+human	beings 28	being 29	rights 30	body 40	nature 44	life 45	mind 48	race 48	history 50	brain 51
+humanity	is 18
+humans	are 15	have 32	to 35	and 37
+hundred	dollars 18	years 26	and 28	thousand 40	times 41	people 42	percent 44
+hundreds	of 1
+hung	up 16	out 22	the 30	his 33	a 35
+hungry	when 20	and 31	as 35	yet 36
+hurried	to 14	back 27	out 28
+hurry	up 10	to 14
+hurt	you 25	me 31	his 33	her 33	anyone 37	himself 37	if 38	him 38	my 40	in 40	anybody 42	your 44	a 44	herself 44	them 46	yourself 46	themselves 47	us 48	to 50	by 52	the 52
+hurts	to 23
+husband	is 19	and 27	was 34	to 41	died 43	in 43	has 43
+hyena	was 19
+ice	cream 7	and 41	skating 42	is 42
+iced	tea 12
+idea	what 20	to 27	of 28	that 28	how 31	where 33	why 37	is 39	who 39	for 45	when 48	you 48	was 49	what's 53	about 54
+ideas	are 20	on 34	and 34
+identical	twins 15
+identify	the 21
+identity	is 20
+if	you 14	I 23	he 29	she 37	we 38	it 39	they 40	the 42	you're 44	it's 51	I'd 52	you'd 53	there 55	a 56	only 56	that 58	I'm 59	he'd 59	there's 60	this 61	my 62	he's 62	anyone 64	your 64
+ignorance	is 13
+ignorant	of 11
+ignore	the 21	it 25
+ignored	the 19	me 24	him 28
+ignoring	me 16
+ill	of 20	in 28
+illegal	to 20	in 25
+image	of 13
+images	of 13
+imaginary	friend 15
+imagine	how 25	what 25	that 25	a 31
+imagined	that 16
+immediately	after 36
+immune	system 11	to 14
+impact	on 12	of 15
+impatient	to 16
+importance	of 6	to 21
+important	to 16	for 33	than 36	thing 37	that 38	things 43	part 44	in 44	role 46	as 51	is 51	person 55	meeting 55	this 56
+imposed	on 15
+impossible	to 5	for 19
+impress	her 22	me 23
+impressed	by 10	with 18	me 31
+impression	that 15	of 16	on 17
+improve	my 21	the 24	your 24	his 27	its 36	their 36
+in	the 15	a 31	his 40	Australia 42	this 44	my 44	Algeria 50	your 52	her 52	front 53	love 54	that 55	an 57	French 57	our 58	their 58	Berber 62	order 62	Algiers 63	bed 64	Japan 64	prison 66	English 66	time 66
+inability	to 2
+incapable	of 0
+inch	of 11
+inclined	to 2
+include	the 27
+included	in 12
+includes	a 21
+including	the 23	a 36
+income	is 22
+increase	in 15	the 23
+increased	in 25
+indebted	to 1
+independence	from 18	in 21	of 22
+independent	of 19
+indifferent	to 2
+industry	is 18
+infected	with 13
+inferior	to 7
+influence	on 14	of 20	in 27
+influenced	by 7
+inform	you 19
+information	about 21	is 30	to 33	on 34	from 36	that 39	you 42	and 42
+informed	me 22	about 22
+ingredient	in 9
+inhabitants	of 10
+injured	in 17	if 29	his 31	himself 38
+innocent	people 23
+insects	are 20
+inside	the 10	out 32	of 35	his 37	and 37	a 39	that 46	all 46	me 49
+insist	on 9	that 14
+insisted	on 11	that 11
+inspected	the 5
+inspired	by 15	me 22
+installed	a 16
+instead	of 1
+insurance	policy 22	company 23
+intelligence	is 21
+intelligent	than 26	and 27
+intend	to 0
+intended	to 2	for 34
+intends	to 0
+intensive	care 7
+intention	of 4	to 22
+interact	with 2
+interest	in 8	you 31	me 31	rates 36	to 38
+interested	in 0	to 51
+interesting	to 26	book 35	than 39	story 40	things 43	people 45	and 45
+interests	of 22
+interfere	with 6
+international	language 29	law 34
+internet	is 25
+interrupt	me 16
+interrupted	by 14
+intimidated	by 4
+into	the 13	a 25	his 36	my 45	her 48	an 50	it 51	this 51	that 52	trouble 53	your 54	doing 55	their 56	tears 58	our 58	French 60	two 63	bed 63	account 64	town 64	English 64	consideration 67	space 67	Harvard 67
+intricacies	of 0
+intrigued	by 6
+introduce	you 15	me 22
+introduced	himself 21	me 24	to 25
+invasion	of 2
+invented	the 18	by 22	a 27
+invention	of 8
+invest	in 7
+investigate	the 11
+investigating	the 8
+investing	in 7
+investment	in 19
+invitation	to 9
+invite	you 23	him 24	me 25	her 28	to 30
+invited	to 14	me 22	her 35	him 36	us 38	all 43	you 43
+involved	in 4	with 23
+iron	is 23
+irritated	by 14
+is	a 25	the 32	not 42	going 45	very 46	an 48	in 48	it 50	still 51	that 51	my 53	this 55	there 55	no 56	to 57	one 57	your 58	on 59	too 59	really 60	so 61	just 61	always 61	he 61
+island	of 23	in 24	is 26
+isn't	he 23	she 24	a 31	the 37	going 38	as 42	it 44	very 46	that 51	likely 52	here 53	sure 53	in 54	really 54	my 54	what 56	good 59	easy 60	an 60	much 60	so 60	supposed 62	planning 62	afraid 62
+issue	of 23	with 25	is 29
+issued	a 14
+issues	with 21
+it	was 23	is 27	would 41	to 41	isn't 47	looks 49	seems 50	wasn't 50	in 50	will 50	doesn't 50	for 52	a 53	has 54	all 55	out 56	on 56	took 56	be 58	won't 58	that 58	up 59	with 59	might 60
+it'd	be 1
+it'll	be 11	take 21	rain 33	probably 41	cost 41	snow 42	happen 45	work 46	soon 51
+it's	a 25	not 27	been 43	time 43	the 44	going 45	very 45	too 46	just 47	hard 47	important 51	an 51	all 51	really 53	my 54	so 56	better 57	good 57	about 58	still 58	like 58	easy 58	possible 59	raining 59
+items	on 21
+its	own 35	way 48	economy 50	independence 53	tail 57	head 58	name 59	first 59	economic 59	place 60	oil 63	owner 63	wings 66	kind 66	surface 66
+itself	to 28	is 29	in 33
+ivy	is 20	in 33	vines 34	has 35
+jacket	and 24	is 27	on 27
+jail	for 13
+jam	on 20	is 21
+jar	of 13
+jealous	of 5
+job	is 28	in 31	to 34	for 38	as 40	at 40	and 42	that 44	was 44	on 45	interview 47	done 48	back 49	by 49	with 51	offer 52	of 53	well 55	if 56	so 56	because 56
+jobs	are 28	in 29
+join	the 15	us 18	our 29	you 33	me 33	a 38	in 40	him 43
+joined	the 11	a 27	in 32
+joining	the 8
+joke	about 24
+journey	to 24	is 29
+joy	in 22	to 26	and 26	of 29
+judge	people 27	a 32	of 33
+judged	by 12
+judging	from 7
+juice	is 27
+jump	into 26	over 29	off 29	to 31	out 31
+jumped	out 18	into 24	up 30	on 31	off 32	in 32	over 36	to 39
+junior	high 6
+junk	food 6
+just	a 32	want 42	like 44	as 46	got 48	don't 48	wanted 49	about 52	the 52	have 53	tell 54	to 54	can't 54	because 55	trying 55	need 55	in 55	one 55	do 57	an 59	told 59	let 59	go 59	not 59
+justice	is 22
+keen	on 13
+keep	your 30	the 30	it 34	up 37	his 37	a 39	this 41	my 42	an 43	doing 45	in 45	her 47	you 47	going 48	their 48	me 49	on 49	quiet 50	working 50	that 51	them 52	our 54	him 56	to 57
+keeping	a 25	up 33	secrets 34	the 34	an 36
+keeps	his 23	a 29	her 32	the 34	me 38
+kept	the 32	his 33	on 39	a 40	me 41	her 44	doing 46	in 47	their 48	looking 49	talking 49	quiet 49	walking 49	it 51	my 52	you 52	an 52	to 52	waiting 53	silent 53	that 53	saying 53	asking 53	us 54
+key	to 13	in 30	is 39	on 40
+keys	to 20	in 25	on 26	are 28
+kicked	out 14	the 21	off 34	me 34	him 35	in 37
+kid	in 26	is 28
+kids	are 27	to 28	were 37	in 38	at 41	have 46	do 47	with 47	love 48
+kill	you 25	me 26	him 30	the 33	himself 35	her 36	us 39	herself 40	them 41	people 45	a 46	themselves 47	his 50	myself 50	all 50
+killed	in 26	by 27	the 29	himself 34	him 37	his 37	a 38	her 39	herself 39	if 44	themselves 47	them 49	my 49	me 52
+killing	me 24
+kilo	of 2
+kilograms	of 10
+kilometers	from 20	per 26
+kilos	of 9
+kind	of 2	to 36	enough 50	and 53	as 55	person 61	man 63
+kindness	to 21
+kinds	of 0
+king	of 20	and 32	was 35	is 36
+kiss	her 20	me 21	him 23	you 27	on 37	your 43
+kissed	her 17	him 26	me 28	the 33	you 36	his 37	a 39	each 39
+kitchen	to 30	sink 32	floor 32	is 33	table 33	and 34
+knees	and 14
+knew	that 13	what 33	he 34	how 36	I 39	she 41	you 41	it 41	why 42	the 44	who 44	they 46	where 48	about 49	you'd 51	we 55	her 57	something 57	there 58	this 58	exactly 59	him 60	everything 60	his 61
+knife	in 25	and 26	to 27	is 29	on 36
+knock	on 13
+knocked	on 13	down 29	the 31	over 31	out 33
+knocking	on 8
+know	that 17	what 26	how 29	why 35	where 38	you 41	the 41	who 41	if 45	I 46	about 48	when 50	whether 51	anything 53	it 55	a 55	this 57	what's 58	you're 58	he 58	exactly 59	him 62	we 62	her 62
+knowing	what 23	that 24	where 31	the 31
+knowledge	of 12	is 26	and 35
+known	as 21	for 24	that 30	to 31	each 37	better 41	about 41	her 44	him 45	it 45	you 45	how 46	in 46	the 48	what 49	by 49	this 51
+knows	that 20	what 26	how 26	why 33	where 39	the 39	who 42	he 44	she 46	a 47	I 48	about 50	exactly 52	everything 53	when 54	he's 55	it 55	you 55	nothing 56	what's 56	this 57	all 57	we 57	his 58
+lack	of 4	the 37
+lacking	in 7
+ladies	and 14
+lady	is 26
+laid	off 20	out 29	the 30	down 32	a 33
+lake	is 17	in 28
+land	of 17	is 33	in 34	on 38	and 38
+landed	on 11	in 22
+language	is 21	of 32	in 35	that 38	to 41	and 42	has 44	learning 44	do 47	with 50	for 51	I 53	was 55	are 55	you 55	spoken 55	school 56	family 56	skills 57
+languages	are 23	in 32	is 36	of 36	that 38	do 38	and 39	have 39	to 44
+large	number 40	as 42	family 44	and 45	amount 47	sum 49	house 50	enough 52
+larger	than 10
+largest	city 28	country 32
+last	night 20	time 25	week 27	year 28	month 38	summer 44	one 44	weekend 44	Monday 47	name 49	three 54	person 54	thing 54	train 57	few 57	minute 58	saw 59	long 59	to 59	winter 60	day 60	October 61	Sunday 63	forever 64
+lasted	for 21	three 23
+late	for 17	to 25	at 28	again 35	last 40	because 40	in 46	today 46	and 46	s 50	this 50	on 52	tonight 52	if 53	as 53
+later	than 29	in 31	on 33	this 33	today 34	that 36
+laugh	at 10	when 34
+laughed	at 10	and 32	so 37
+laughing	at 11	when 32	and 33
+laughs	at 13
+laughter	is 17
+launched	a 17
+laundry	room 23
+law	is 27	school 28	of 31	and 37	enforcement 37	was 38
+laws	of 17	are 24
+lay	down 22	on 29	in 32	the 34	awake 35	eggs 36
+layer	of 5
+lazy	to 21	and 27
+lead	to 11	a 32	the 33	you 38
+leader	of 11
+leading	to 18	the 29
+leads	to 6	a 30
+lean	on 14
+leaned	over 22	against 24	forward 25	back 26	in 26	on 28
+leaning	against 11
+learn	how 22	to 23	Berber 30	French 32	a 34	from 40	the 40	English 42	more 44	about 45	that 47	something 50	it 52	German 53	anything 53	this 56	Japanese 56	languages 57	all 57	some 57	new 57	Spanish 60	and 61
+learned	to 23	how 24	a 26	that 33	French 38	Berber 38	about 39	from 40	the 40	something 46	in 47	it 50	English 51	some 51
+learning	Berber 27	French 29	to 31	a 32	how 33	English 36	languages 43	the 43	about 45	is 48	German 49	new 50	Chinese 51	Arabic 51	Spanish 52
+least	three 27	once 30	one 32	a 37	to 41	two 46	bit 46	thirty 48	I 48	of 50	try 50	as 51	you 51	tell 52
+leather	jacket 14
+leave	the 22	early 31	me 34	it 39	for 42	him 43	your 43	you 43	her 43	now 44	a 44	his 44	my 45	this 47	tomorrow 48	without 49	us 50	that 51	at 52	them 52	soon 53	when 53	Australia 53	right 54
+leaves	at 32	in 34	the 34	are 34	of 36	and 39	for 40	his 41	on 41	a 42
+leaving	the 22	for 30	tomorrow 37	in 38	early 39	soon 39	a 40	Australia 46	home 46	this 46
+led	to 15	the 23	by 29	a 29	me 34	him 36
+left	the 21	his 33	to 38	early 39	for 39	a 41	my 42	in 42	her 43	me 46	alone 48	him 48	at 50	home 50	without 51	hand 52	it 52	behind 53	on 53	with 53	their 54	Australia 54	and 57	earlier 57
+leg	was 27	is 27
+legs	are 24	and 26	were 32
+lend	me 11	you 18	him 31	it 34	money 38
+length	of 9
+lent	me 14	him 24	you 27	her 30
+less	than 14	and 42	time 44	expensive 45	I 47	money 50
+let	me 12	you 29	him 31	us 32	the 35	them 37	her 38	it 46	go 46	anyone 48	that 52	this 53	his 53	your 54	out 55	my 57	anybody 59	alone 62	in 64	yourself 65	a 66	himself 66	people 67	myself 69
+let's	go 24	not 31	get 34	see 39	hope 41	talk 41	take 43	do 43	try 44	have 44	find 45	just 45	make 47	eat 48	wait 49	play 51	meet 51	start 53	give 53	be 53	drink 54	sit 54	keep 55	ask 55
+letter	to 20	from 26	in 33	of 40	for 40	is 41	was 41	and 45	into 46	that 46
+letters	to 23	in 29	that 32	from 32
+letting	me 19
+level	of 10	is 32
+levels	of 11
+liable	to 2
+library	is 24	to 34
+lie	to 11	down 25	about 33	in 36	on 37	for 43
+lied	to 4	about 22	when 42
+lies	in 21	to 32
+life	is 20	in 29	was 39	of 39	to 40	and 41	on 42	with 44	has 45	for 46	without 48	would 51	as 52	sentence 56	that 56	will 56	isn't 58	a 59	insurance 59	can 60	than 61	behind 61	here 61	after 61
+lift	the 25	to 32	this 32	that 33
+lifted	the 15	up 22
+light	on 32	of 33	switch 35	is 35	in 36	bulb 40	and 40	was 43	bulbs 43	off 43	the 44	to 46	from 49	blue 49
+lighter	than 12
+lights	on 21	are 30	in 31	were 31	off 31	went 34	when 38
+like	to 21	a 28	that 33	the 37	this 37	you 40	it 42	me 49	him 49	her 50	he 50	doing 52	your 54	an 54	my 54	his 54	she 56	I 56	they 59	you're 59	he's 59	being 61	she's 62	some 62
+liked	the 24	to 24	it 33	him 36	that 37	her 38	me 40	doing 43	by 44	my 46	this 47	what 49	you 49	his 51	them 52	working 53
+likely	to 7	be 25	that 40	do 41	going 41	tell 46	not 47	win 53	won't 58	have 59	cry 60	go 60	the 61	get 61
+likes	to 17	the 39	you 40	doing 44	it 44	her 45	me 46	him 46	his 48	this 51	swimming 53	playing 54	that 55	being 56	watching 58	chocolate 59	a 59	going 59	reading 60	living 60	music 61	dogs 61
+limited	to 20
+limits	of 14
+line	of 25	is 30	for 30	to 34	between 35	up 37	with 37	in 37
+lined	up 8	with 13
+lines	of 18
+linguistic	diversity 18
+link	between 19	to 20
+linked	to 6
+lion	is 21
+list	of 6	is 35
+listen	to 2	carefully 39	and 50
+listened	to 3	carefully 36
+listening	to 2
+listens	to 1
+lit	up 17	the 17	a 21
+liters	of 1
+little	bit 30	more 35	girl 42	longer 44	boy 48	too 48	brother 50	time 50	sister 51	money 51	while 53	about 55	to 57	help 57	worried 58	late 59	better 59	by 60	tired 60	harder 61	nervous 61	of 62	French 62	things 63
+live	in 9	with 33	on 34	here 39	without 44	near 47	a 48	to 51	there 52	by 53	for 53	together 54	alone 55	up 56	the 56	and 57	like 57	next 57	forever 60	close 60	far 60	at 61	longer 62	long 66
+lived	in 7	here 35	a 36	with 37	on 38	there 40	alone 47	to 50	for 54	an 56	together 56	happily 57
+lives	in 8	on 37	with 38	near 42	of 46	here 46	a 47	alone 47	next 49	by 52	at 53	are 53	just 55	there 56	and 57	to 58
+living	in 12	room 23	with 35	here 37	on 41	by 46	alone 49	a 49	as 52	there 53	the 56	things 57	is 58
+load	of 14	the 16
+loaded	with 15
+loads	of 3
+loaf	of 5
+loaves	of 3
+located	in 8	on 26
+location	of 14
+lock	the 9	your 33
+locked	the 17	himself 28	up 30	herself 34	in 34	his 37
+locker	room 10
+logical	explanation 19
+long	time 16	as 28	have 37	did 43	will 44	do 44	does 45	ago 45	to 46	has 46	way 47	before 47	and 47	hair 52	is 54	for 54	enough 56	are 57	run 59	it 59	day 59	live 60	were 61	life 63
+longer	than 23	a 39	needed 42	do 43	in 44	be 47	if 47	to 47	have 49	the 50	has 52	need 52	had 53	will 53	are 53
+longest	river 17
+longing	for 8
+look	at 18	like 22	for 36	after 40	on 45	very 46	so 46	into 47	up 49	forward 50	good 51	a 51	in 51	out 52	what 52	around 54	of 56	happy 56	back 56	down 57	too 58	as 58	to 61	over 62
+looked	like 19	at 20	around 38	up 40	for 42	out 46	down 46	very 47	in 49	into 49	back 50	over 53	through 53	a 53	after 54	really 55	as 56	so 56	away 56	to 60	happy 61	everywhere 61	pretty 63	under 63
+looking	for 7	at 20	forward 29	into 51	out 52	after 53	to 54	around 56	through 57	up 57	back 58	in 60	down 62	like 64	over 64
+looks	like 9	as 41	very 43	a 43	so 46	good 47	at 47	just 51	pretty 53	really 53	great 55	young 58	much 59	better 60	beautiful 60	more 61	happy 61	after 61	for 62
+lose	weight 23	your 28	his 30	my 35	the 36	everything 38	some 38	their 39	a 42	our 44	her 45	it 45	you 46	hope 46	any 49
+loses	his 14
+losing	his 21	my 31	weight 32	her 34	money 36	the 37	their 37
+loss	of 11	for 26
+lost	his 21	my 29	the 31	her 32	in 34	a 36	their 36	all 42	your 44	it 50	everything 51	sight 52	time 53	control 53	weight 53	interest 53	our 54	its 55	track 56	hope 59	and 59	to 60	on 60	consciousness 60
+lot	of 5	to 37	about 40	more 41	better 45	like 49	in 51	from 56	for 56	on 57	when 59	older 64	smarter 66	younger 66	since 66	easier 70	taller 70	lately 70	longer 71	less 71	and 72	faster 72	has 72
+lots	of 0
+loud	as 27	noise 28	and 31	music 31	voice 33
+louder	than 10	and 15
+love	with 23	you 29	to 31	is 38	me 39	the 40	him 41	her 41	for 47	and 47	this 47	of 49	it 49	my 50	your 50	that 51	each 56	them 60	their 62	letter 63	a 64	our 64	being 66	life 66
+loved	her 25	him 29	me 29	the 34	to 35	you 36	by 37	his 42	that 44	ones 44	it 45	each 50	them 50
+loves	to 28	me 31	you 34	her 35	his 35	the 37	him 39	that 49	this 51	it 52
+lower	the 22	than 29	your 31
+lowered	his 15	the 16
+loyal	to 12
+luck	with 29
+lucky	to 17	that 24	he 39	you 40	as 40	guy 41	day 41
+lunch	with 15	at 24	together 33	in 37	today 39	break 42	now 45	is 47
+lung	cancer 5
+lying	to 14	on 19	in 27	about 35	down 39
+machine	is 22
+mad	at 7	if 33	about 35
+made	a 20	me 33	it 34	the 35	of 37	up 37	him 44	her 44	you 45	his 47	for 47	an 48	some 48	in 49	from 50	by 53	to 53	fun 53	that 53	this 54	us 54	sure 54	my 55	them 58
+madly	in 2
+magic	tricks 25
+magnetic	field 8
+magnifying	glass 1
+mail	this 19
+main	reason 22	character 38	thing 42	road 42
+maintain	a 22	its 26
+major	in 32
+majored	in 0
+majoring	in 0
+majority	of 4
+make	a 23	it 28	sure 28	the 35	you 37	me 38	up 44	any 46	an 49	some 49	this 50	sense 51	that 51	your 52	him 52	mistakes 54	fun 55	out 55	them 55	his 55	my 56	us 57	money 58	her 58
+makes	you 20	me 23	a 32	the 35	it 36	no 40	sense 43	us 44	mistakes 45	her 46	him 50	my 50	his 52	people 54	them 54	one 57	fun 57	up 58
+making	a 22	the 36	it 38	me 40	fun 41	mistakes 45	money 48	progress 49	any 49	friends 50	this 50	his 51	you 51	that 51	out 51	an 52	some 52	her 54	up 55	them 55	good 56	dinner 56
+male	and 26
+man	is 27	who 30	in 35	of 36	was 38	to 41	and 45	with 46	has 46	I 50	for 50	that 51	on 53	can 53	at 54	you 55	or 57	over 58	standing 60	as 60	had 60	came 61	named 61	from 62
+man's	name 30
+manage	to 7	it 33	that 34
+managed	to 1
+manager	of 23
+manages	to 9
+manner	of 13
+many	people 26	times 34	of 38	years 41	things 44	friends 49	books 49	hours 51	days 54	more 54	languages 55	questions 56	different 56	countries 57	other 59	ways 60	children 60	students 60	Algerians 60	a 62	mistakes 62	as 63	problems 63	women 65
+map	of 14	to 27
+mark	was 28	is 33	and 39	the 40	on 41	needs 43	wanted 43
+marked	the 17
+market	is 25	for 30	in 32
+marks	the 20
+marriage	is 17	was 29
+married	to 18	in 31	a 31	for 37	and 38	next 45	her 46	at 48	when 49	three 49	on 50	last 50	man 51	soon 51	again 51	the 51	his 52	him 52	life 52	with 52	an 53	before 53
+marry	him 19	me 24	her 24	you 27	a 28	the 41
+mars	is 8
+martial	arts 7
+mashed	potatoes 7
+mass	of 18
+master	of 18
+master's	degree 8
+match	for 23	the 29	was 29
+math	teacher 23	test 28	is 29	problem 30
+mathematics	is 14
+matter	what 19	how 22	of 22	to 31	with 37	is 39	where 47	who 48	if 48	in 49	whether 50	that 53
+matters	to 23	worse 25	is 26
+may	be 21	I 25	not 27	have 28	do 41	go 46	God 51	come 51	need 52	as 53	take 55	use 56	well 56	never 58	seem 58	leave 59	get 59	stay 59	the 60	you 60	eat 60	we 61	know 61	want 62
+maybe	you 21	we 23	I 24	it's 39	it 41	I'll 42	he 43	the 43	I'm 46	this 46	that's 46	read 48	you're 49	they 50	you'd 50	she 52	we'll 52
+mayor	of 19
+me	to 24	that 25	a 35	he 39	the 44	what 46	she 47	they 48	how 49	in 49	for 50	about 50	if 52	know 54	with 54	why 54	where 56	and 56	do 56	up 56	your 56	when 57	some 57	you 57
+meal	for 27	is 29
+meals	a 20
+mean	to 15	that 24	you 37	it 39	by 42	the 44	anything 44	a 46	for 48	I 49	what 50
+meaning	of 8	to 29	in 36
+means	to 26	of 27	that 31	a 33	the 38	nothing 47
+meant	to 10	what 33	it 34	for 34	by 36	that 38
+measure	the 18	of 21
+measured	the 16
+measures	to 18
+meat	is 23	and 30	in 33
+media	is 29
+medical	attention 35	treatment 35	school 35	care 36
+medicine	is 28	for 30	will 32	to 37
+medlar	tree 14
+meet	you 21	him 27	her 30	me 35	with 38	at 39	them 39	again 39	the 40	in 42	up 43	my 44	your 46	us 46	a 47	his 49	on 52	tomorrow 54	each 57	someone 57
+meeting	was 30	with 32	will 36	room 37	is 38	you 42	on 42	in 42	this 43	tomorrow 43	at 43	to 46	him 47	today 49	her 49	has 51
+member	of 2
+members	of 9
+memories	of 9
+memorize	the 14
+memory	of 16	is 27
+men	are 23	and 30	were 36	in 37	who 38	to 39	of 43	have 45	like 48	don't 50	had 51	with 53
+mental	health 16	illness 30
+mentally	ill 17
+mention	it 20	that 21	the 29
+mentioned	that 21	it 24	in 25	the 29
+mercury	is 9
+mercy	of 11	on 14
+merely	a 18
+merry	Christmas 9
+mess	with 13	up 23
+message	to 20	from 25	for 29	on 32	in 38	was 38	is 39
+messages	from 21
+messed	up 4
+messing	with 6	around 16
+met	him 26	her 28	a 28	you 35	with 36	in 36	the 40	at 41	his 43	my 43	them 43	an 46	your 50	each 51	on 51	up 52	anyone 53	before 54	yesterday 55	someone 56
+meters	long 25
+method	of 15	is 23
+mid	s 8
+middle	of 4	school 28	class 39	name 41
+midst	of 0
+might	be 16	not 19	have 29	need 39	want 39	happen 43	get 44	do 45	go 52	as 54	like 55	come 55	think 56	know 56	win 57	help 61	find 62	hurt 63	never 64	possibly 64	lose 65	die 66	take 66	rain 66
+might've	been 17	done 25
+miles	away 20	from 20	per 33	to 33	an 35
+milk	in 25	and 27	is 29	a 38	into 40	from 41	the 41	for 42
+million	people 23	dollars 24	years 30	yen 38	times 40	dinars 43
+millions	of 2
+mind	if 23	to 27	is 37	that 37	doing 38	and 44	helping 45	waiting 47	your 47	about 48	the 49	telling 50	of 52	off 52	was 52	my 53	what 54	at 54
+mindful	of 2
+mine	is 20	in 33
+mineral	water 11
+minimum	wage 12	salary 13
+minute	ago 26	to 27	of 28
+minutes	ago 24	to 24	late 30	before 37	later 38	after 38	away 39	of 40	from 44	a 45	walk 46	early 46	and 46
+mirror	and 21
+miss	the 20	you 23	my 33	him 36	her 37	me 37	your 38	it 39	this 43	them 44	a 44	that 45	anything 46	his 48
+missed	the 14	his 29	you 31	a 33	my 36	her 37	it 43	that 44	your 45	their 46
+misses	his 16
+missing	a 30	from 30	the 32	for 33	something 34
+mission	to 20	is 25
+mistake	to 27	again 28	in 31	of 31	that 35
+mistaken	for 12
+mistakes	in 19	when 32	that 33	are 34	on 36
+mix	of 18
+mixed	up 19	with 24
+mixture	of 5
+mobile	phone 9	phones 25
+model	of 22
+modern	art 32
+mom	is 23	was 32	and 32
+moment	of 24	to 26	I 30	he 34	for 40	in 41
+moments	of 15
+money	to 20	from 34	on 34	in 35	for 35	is 40	than 43	back 44	he 45	I 45	that 46	as 46	and 47	do 47	with 51	was 52	you 53	did 54	at 55	she 57	left 57	so 57	they 58	by 58
+month	of 18	to 32	ago 34	in 38
+months	ago 16	in 30	of 32	to 35	since 38	after 38	later 39	old 39	before 41
+mood	to 19	for 20	today 21
+moon	is 19	was 32	and 35
+more	than 20	time 36	money 42	about 46	and 47	careful 49	often 51	important 52	to 52	people 53	of 54	difficult 56	expensive 56	like 56	days 57	beautiful 57	I 58	likely 60	fun 60	you 61	attention 62	information 63	interesting 64	questions 64
+morning	and 32	to 34	I 34	before 35	of 36	at 39	in 43	with 45	for 46	is 47
+morocco	is 11
+mosque	is 25	in 27	was 31
+most	of 21	people 32	beautiful 35	important 35	popular 46	famous 48	likely 50	interesting 52	common 54	difficult 56	dangerous 56	expensive 57	powerful 57	often 58	part 59	about 60	is 62	valuable 64	effective 64	populous 64	precious 65	in 67
+mother	is 25	was 33	and 40	tongue 40	of 43	to 43	told 44	has 45	died 48	made 49	in 49	had 52	doesn't 53	a 55	always 55	bought 56	said 56	for 57	would 57	will 57	gave 59
+motioned	for 8
+motivated	to 5	by 28
+motivation	to 8
+mountain	in 26	is 27	climbing 27	range 40
+mountains	of 24	are 27
+mouse	is 22
+mouth	shut 22	and 29	to 33	is 34	with 35	full 35	open 36	of 37
+move	to 17	on 29	the 31	back 38	out 38	in 40	forward 42	this 46	away 49	his 49	into 49	a 51	your 51	it 51	from 52
+moved	to 10	into 33	in 34	out 36	back 36	here 40	the 43	away 44	by 47	from 47	his 49	on 49	closer 53
+movement	of 19
+movie	is 27	was 28	theater 30	with 36	that 45	together 47	in 49	wasn't 49
+movies	with 24	are 34
+moving	to 14	in 31	out 34	back 38	forward 41	on 43
+mow	the 6
+much	as 32	money 33	time 34	better 37	more 38	of 38	about 41	to 42	longer 44	for 45	does 47	fun 48	is 48	did 48	do 49	I 50	in 56	older 56	that 57	you 57	like 57	younger 59	less 62	the 62
+multiple	times 18
+multitude	of 3
+mum	is 18
+murder	of 23	weapon 29	is 30	and 31
+murdered	in 21
+museum	is 18
+mushrooms	are 17
+music	is 24	in 39	and 40	do 43	while 45	was 45	teacher 46	for 46	that 46	at 46	to 47	on 47	of 48	as 48	with 49	from 49
+musical	instrument 22
+must	be 15	have 25	not 38	go 45	do 45	take 49	get 52	make 54	learn 55	keep 56	leave 57	work 57	know 57	find 58	pay 58	come 59	I 60	always 61	think 61	admit 61	help 62	tell 62	stop 63	die 63
+must've	been 14	forgotten 34	thought 36	gone 39	done 40	had 40
+mutual	respect 18
+mutually	intelligible 4
+my	father 42	life 46	mother 46	parents 49	house 50	brother 51	car 52	friend 52	own 52	wife 53	friends 53	sister 54	name 55	favorite 55	family 55	mind 55	son 56	heart 56	dog 57	room 58	best 58	way 59	children 60	eyes 61
+myself	to 27	a 29	in 30	with 41	that 42	for 42	understood 43	from 44	as 44	if 44	and 45	on 48	into 50	at 51
+mystery	to 20
+naked	eye 19
+name	is 17	of 21	was 30	on 37	and 40	for 41	in 42	to 46	isn't 51	from 55	tag 56	again 57	the 58	called 59
+named	after 22	his 29	the 30
+names	of 16	are 24	on 31
+national	anthem 30	park 31	parks 35
+nationality	are 10
+native	speaker 18	language 18	speakers 24	to 37	French 38	English 44	of 44
+natural	resources 28	gas 34	that 43
+nature	of 21	is 22	and 36
+near	the 10	here 32	a 35	future 36	my 38	his 46	me 48	to 50	you 50	where 51	her 51	him 52	your 52	that 52
+nearly	all 37	a 39	as 40
+necessary	to 12	for 14	that 32
+neck	and 21
+need	to 6	a 31	you 48	some 48	more 50	help 52	for 53	your 53	it 53	me 57	any 59	this 59	the 60	that 60	an 60	is 61	my 62	anything 62	money 63	of 63	someone 65	one 65	not 67	them 68
+needed	to 5	a 34	help 42	some 43	more 47	money 49	the 51	for 52	my 57	me 57	someone 57	that 58	at 60	you 60	our 61	him 61	her 62	here 62	his 62
+needless	to 2
+needn't	have 8
+needs	to 5	a 29	more 47	help 52	some 53	an 62	the 63	his 64	you 65	of 65	that 65	someone 65	me 66	is 67	your 67	it 67	this 68
+neighbor	is 23
+neighbor's	dog 19
+neighborhood	is 27
+neighbors	are 19
+neither	of 20	did 39	the 40	do 42	can 42
+nerve	to 6
+nervous	doing 24	about 26	when 31	and 33	as 33
+network	of 13
+never	been 36	seen 40	do 43	be 44	told 45	had 46	have 47	done 48	forget 48	going 49	thought 51	heard 52	said 53	let 55	met 55	to 56	really 56	go 56	got 56	leave 56	know 56	saw 57	see 57	get 57
+new	car 37	job 43	house 46	life 52	one 52	computer 54	things 55	friends 55	bicycle 56	dress 56	pair 56	book 56	year 56	shoes 57	to 58	clothes 59	girlfriend 59	school 59	language 60	suit 61	apartment 61	teacher 62	ideas 62	boyfriend 62
+news	of 28	for 31	is 34	to 35	that 36	on 38	about 39	from 40
+newspaper	is 30	in 32
+next	to 22	week 23	year 30	time 32	month 33	Monday 33	weekend 38	summer 40	day 42	door 43	one 49	room 50	morning 52	Sunday 53	spring 54	October 57	bus 60	train 61	few 61	stop 62	step 62	station 63	three 64	meeting 64
+nice	to 20	guy 35	person 41	and 41	of 42	if 43	day 43	place 46	house 51	time 52	things 53	people 53	weather 54	job 54	man 55	for 55	car 55	girl 55	boy 56
+nicer	than 11
+night	in 31	and 35	was 37	at 37	sky 39	I 40	with 40	of 42	before 42	to 43	is 43	shift 45	long 45	for 51	when 52	on 52	that 52	here 52	there 53	by 54	alone 54
+night's	sleep 9
+nights	are 22
+nine	o'clock 19
+nineteenth	century 2
+no	one 20	idea 33	longer 34	matter 41	way 44	more 47	reason 47	choice 49	time 49	need 50	other 52	doubt 55	use 56	one's 57	money 57	chance 59	problem 60	good 60	intention 60	sense 60	point 61	such 62	right 65	less 65
+nobody	knows 33	can 34	was 36	wants 37	else 38	is 38	has 38	will 42	knew 43	could 44	saw 46	likes 47	ever 47	wanted 47	would 48	in 50	here 50	told 51	to 51	had 52	cares 52	came 53	seems 53	asked 54
+noise	is 33	was 33	in 34	coming 36	of 37	and 39	from 39
+none	of 3	the 39
+nor	the 33	a 36	do 42
+normal	to 28	life 32	for 35
+north	of 12	Korea 27
+northeastern	Algeria 4
+northern	Algeria 16
+nose	is 23	and 32	in 32
+not	to 29	a 36	going 39	be 41	the 42	sure 44	have 48	as 52	in 53	want 55	very 55	know 56	only 56	like 56	do 57	my 58	so 58	what 58	all 59	really 59	go 60	an 60	good 60	that 60
+note	of 24	that 25	to 28	on 30
+noted	that 14
+notes	in 21
+nothing	to 20	but 31	is 34	about 36	more 37	else 40	wrong 41	in 41	left 47	like 48	of 48	can 48	I 50	that 50	happened 51	has 51	was 53	could 53	will 53	for 54	we 55	had 55	you 57	better 57
+notice	that 17	the 29	anything 32	what 33	of 35	how 40	it 40	me 40
+noticed	that 14	the 23	a 27	what 37	something 41	it 43
+notion	of 9
+novel	is 23	was 32
+now	I 33	that 35	is 38	on 38	and 39	in 41	it's 44	the 45	I'm 47	a 47	you 48	he 49	if 49	we 49	than 50	it 57	you're 57	he's 57	to 57	know 58	as 59	lives 59	have 59	my 60
+nowhere	to 9	else 27	in 28
+nuclear	weapons 18	war 26	power 28
+number	of 7	is 33	one 39	and 41	on 44	in 45	to 50
+numbers	of 21	are 21
+nursery	school 7
+o'clock	in 18	train 30
+oak	tree 6
+oat	milk 2
+obey	the 14
+object	to 19	of 20	in 26
+objected	to 1
+objection	to 4
+obligated	to 0
+obligation	to 2
+obliged	to 1
+observe	the 15
+observed	the 18
+obsessed	with 2
+obsession	with 3
+obvious	that 8	to 31
+obviously	not 35	a 37
+occupation	of 9
+occupied	by 17
+occur	in 17	to 18
+occurred	to 7	in 26
+ocean	is 28
+of	the 19	a 41	his 41	my 45	this 49	her 52	your 52	you 54	us 54	that 55	them 56	it 57	our 57	time 58	people 58	their 58	all 58	money 59	me 61	these 61	things 62	him 62	course 62	those 63
+off	the 15	his 30	at 38	to 40	her 40	your 41	my 42	a 44	and 45	in 45	their 45	with 46	of 47	on 49	for 52	from 54	by 56	all 56	this 57	work 58	our 59	into 61	guard 61	when 62
+offended	by 10
+offer	to 26	you 26	a 35	is 36
+offered	to 14	a 27	me 29	him 32	his 39	her 39	the 40
+offers	a 17
+office	is 25	on 32	in 33	to 39	at 39	all 42	for 43	was 44	today 44	and 45	tomorrow 47
+official	language 18	languages 25
+officials	say 23	are 26
+often	do 30	as 38	go 42	does 48	the 49	have 49	goes 51	eat 51	than 53	play 53	used 55	get 57	eats 57	wear 57	makes 58	see 59	comes 59	went 60	take 60	late 60	a 60	in 61	wears 61	read 61
+oh	my 16	no 22
+oil	and 20	is 31	prices 38	in 39	on 40
+okay	to 13	if 20
+old	man 30	enough 35	as 40	to 42	woman 43	car 43	and 43	friend 43	is 46	age 47	lady 47	for 49	house 50	people 50	are 53	one 53	when 54	were 55	days 55	friends 57	books 57	clothes 59	book 59	men 60
+older	than 6	brother 26	sister 31	people 46
+oldest	son 28
+olive	oil 6
+on	the 14	a 33	his 34	my 41	her 44	your 45	Monday 46	this 48	time 49	that 51	doing 51	their 52	me 53	it 56	him 57	October 57	you 57	our 57	going 57	staying 63	an 63	TV 63	earth 64	to 65
+once	a 20	in 29	again 31	more 34	you 40	the 42	upon 42	and 44	I 46	was 48	every 49	or 52	said 52	before 53	you've 55	he 55	had 55
+one	of 19	who 21	to 39	is 44	day 46	more 50	can 50	thing 50	that 51	in 51	here 53	was 55	has 55	who's 56	knows 56	another 56	I 59	will 59	hundred 60	else 61	would 62	for 62	way 63	should 63
+one's	own 32	going 36
+ones	who 9	here 25	to 33	that 39	are 41
+only	one 20	a 36	person 42	ones 45	thing 47	the 49	to 50	have 51	three 53	in 54	be 55	way 56	reason 56	two 56	had 58	been 60	I 60	did 61	for 62	has 62	speak 62	just 62	do 62	got 62
+onto	the 6	his 33	a 35
+open	the 14	to 33	your 37	a 38	this 40	it 41	and 42	for 43	up 44	on 47	his 50	that 51	source 53	all 54	window 54	at 54	my 55	in 55	with 56	until 56
+opened	the 8	his 28	a 33	up 37	her 38	it 42	my 46	their 48	in 48	and 49
+opening	the 15	a 30	ceremony 30
+opens	the 19
+operated	on 8
+operating	system 13
+opinion	is 20	on 23	of 25	about 32	that 35
+opportunities	to 12	for 20
+opportunity	to 6	for 30
+opposed	to 5
+opposite	of 13	direction 27	the 31
+or	not 21	a 38	the 43	later 47	two 49	something 53	three 56	to 57	in 57	so 58	you 59	you'll 60	less 60	even 61	what 61	by 61	do 61	other 63	is 63	I'll 63	are 63	an 64	I 64	no 64
+orange	juice 10
+orbit	around 13
+order	to 8	a 39	of 40	the 45	in 45	for 47	is 48
+ordered	a 18	the 28	to 34	some 41	his 41	another 42
+organize	a 19	the 19
+organized	a 19	the 25
+origin	of 8
+originally	from 16
+originated	in 5
+other	people 33	side 38	day 38	than 42	way 44	things 45	people's 45	in 45	for 47	languages 51	countries 52	choice 54	hand 54	again 55	person 56	is 56	words 56	children 57	room 57	one 57	boys 57	and 58	girls 58	time 59
+others	to 30	are 30	have 41	for 42	in 42	and 44	were 46	will 46	don't 46	do 46	think 46	is 47
+ought	to 1	not 42
+our	house 45	team 47	own 50	help 51	children 53	school 53	lives 53	country 53	company 54	class 54	way 55	teacher 55	best 55	family 55	new 56	dog 59	party 59	plan 60	car 60	time 61	relationship 62	friends 63	parents 64	first 64
+ourselves	to 25
+out	of 12	the 33	with 37	to 38	for 40	what 43	in 44	on 45	a 45	that 46	his 50	and 51	there 51	how 52	at 55	about 57	from 58	by 59	who 59	this 60	why 60	where 61	here 61	when 63
+outcome	of 8
+outer	space 7
+outside	the 16	of 26	and 34	to 35	his 38	in 39	for 41	world 46	with 47	my 48	today 49
+outskirts	of 0
+over	the 18	there 27	to 31	a 37	and 39	his 40	here 46	for 47	her 48	thirty 49	my 50	again 50	it 50	with 52	by 53	three 53	time 54	this 54	in 55	your 57	at 57	me 57	their 59	that 60
+overcome	with 25	the 26	his 27
+overlooking	the 5
+overwhelmed	by 9
+owe	you 15	me 19	him 30	it 34
+owes	me 8
+owing	to 1
+own	way 35	a 42	business 42	life 43	house 50	eyes 51	language 52	hands 55	name 56	room 56	country 57	children 58	problems 59	opinion 59	death 59	decisions 60	car 60	food 60	company 61	fault 61	path 61	home 62	destiny 62	this 62
+owned	a 12	by 16
+owner	of 4
+owns	a 9	this 24
+pack	of 18	your 23	up 27
+package	to 19
+packed	his 20	up 21	with 28
+packet	of 3
+packing	his 16	up 21
+page	of 24
+pages	of 14
+paid	for 20	the 32	to 35	a 35	more 38	off 39	attention 41	his 44	me 44	in 45	no 47	by 48	back 52	him 52
+pain	in 17	is 34	and 37	of 38	was 38
+paint	the 16	my 33	on 33	his 36
+painted	the 16	a 28	this 31	by 34	his 35	that 37
+painting	the 22	is 26
+pair	of 1
+pairs	of 2
+palm	tree 15	trees 15
+panic	attack 15
+pants	are 20
+paper	and 32	is 34	in 35	on 38	bag 40	to 41
+pardon	me 6
+parents	are 25	were 32	to 42	have 46	don't 47	and 48	in 49	house 50	about 50	let 50	didn't 50	died 51	will 51	live 51	would 51	for 52	had 52	got 53	that 54	told 55	allow 56	won't 57	do 58	never 58
+park	with 34	is 34	here 37	in 38	there 38	to 40	bench 40	was 40	the 42	my 42	your 44	by 44	his 44	yesterday 44	every 45
+parked	in 18	his 21	the 31	my 32	her 34
+parking	lot 7	space 29
+part	of 3	in 25	with 54
+part-time	job 9
+participate	in 2
+participated	in 1
+participating	in 2
+particular	about 25
+parties	are 23
+parts	of 4
+party	was 27	for 32	last 33	tonight 33	is 37	with 39	in 41	at 41	tomorrow 45	and 47	will 47	on 48	to 48	this 51	yesterday 51	had 52	next 52
+pass	the 11	me 27	through 40	this 42	by 43	on 44	out 45	his 46
+passed	away 17	the 19	out 30	by 32	since 40	through 41	a 45	on 47	his 48
+passenger	seat 17
+passengers	were 19	on 21
+passing	by 24	the 27
+passion	for 9
+passionate	about 6
+past	the 29	three 30	two 36	few 37	six 40	and 40	year 44	years 46	ten 47	is 48
+path	to 23	of 25	is 30
+patience	is 17	and 24
+patient	is 26	with 26
+pay	for 19	the 28	attention 29	you 35	me 39	his 40	more 45	her 45	a 45	their 45	off 46	my 48	in 49	any 50	back 52	him 53	that 53	to 55	by 55	this 55	them 56	us 56	taxes 57	anything 57
+paying	attention 15	for 24	the 30
+pays	attention 25
+peace	and 20	in 26	be 26	is 31	with 32	of 37
+peanut	butter 2
+peel	the 12
+peeled	the 10
+pen	is 25	and 29
+pencil	is 24	and 26
+people	are 29	who 31	in 37	have 41	to 41	were 43	like 44	don't 45	think 45	do 49	say 51	will 51	of 52	here 52	can 53	with 53	from 54	that 54	and 55	on 55	I 56	live 58	would 58	around 58
+people's	lives 28
+per	day 20	hour 22	cent 26	week 31	year 32	month 33
+percent	of 7	in 36
+percentage	of 2
+perception	of 8
+perfect	for 27	place 39
+perfectly	normal 31	well 31
+performance	was 18	of 22
+performed	a 24
+perhaps	you 22	I 26	the 27	we 29	it 36
+period	of 10
+periods	of 4
+permission	to 2
+permit	you 17	me 19
+permitted	to 2
+person	who 20	to 28	I 30	in 31	is 36	that 39	you 47	for 48	has 51	was 51	with 51	I've 52	here 53	of 54	on 54	he 54	would 55	can 57	and 57	will 58	at 59
+personal	life 32	information 36
+persuade	him 14	her 20
+persuaded	him 19
+peter	is 19
+philosophy	is 18
+phone	number 21	call 34	is 36	and 38	with 38	rang 39	in 40	me 42	to 42	was 44	on 44	you 45	calls 47	for 48	at 50	numbers 52	him 54	out 56
+phoned	me 22
+photo	of 15	album 24	was 32
+photograph	of 14
+photos	of 14	on 29
+piano	lessons 32	is 34	and 35	teacher 37
+pick	up 13	you 29	me 29	him 33	the 37	a 38	her 39	it 41	them 44
+picked	up 8	the 28	a 35	on 44	out 45	his 45
+picking	up 16	on 23
+pickup	truck 3
+picky	eater 11	about 14
+picnic	was 24
+picture	of 10	is 38	taken 38	on 38	was 39	to 43	in 45	with 46	that 48
+pictures	of 12	on 32	in 33	to 37	are 40
+piece	of 2
+pieces	of 8
+piggy	bank 3
+pile	of 3
+pissed	off 8
+pitch	black 13
+pity	that 12	you 25	for 27
+pizza	is 27	for 32	and 33	in 35
+place	to 18	in 27	is 33	for 33	where 34	of 39	at 43	on 44	like 46	was 49	that 52	the 52	and 54	I 57	a 58	this 58
+placed	the 21	in 24	a 30	his 30	on 30
+places	to 24	in 24	with 31	like 33	where 35
+plan	to 9	on 20	is 36	was 40	for 45	has 53	will 54	in 56
+plane	is 30	was 33	crash 34	to 39	landed 39	took 40
+planet	is 24	in 25
+planned	to 9	on 19	for 34	a 36
+planning	to 6	on 13	a 47
+plans	to 8	for 22	on 25	are 43	with 46
+plant	is 26	in 31	a 33
+planted	a 21	the 30
+plants	are 24	and 27	in 31
+plastic	bag 28	surgery 30
+plate	of 19
+play	the 18	tennis 28	with 30	a 39	chess 41	golf 41	in 41	baseball 46	basketball 48	soccer 48	football 49	poker 52	this 53	on 53	cards 55	outside 56	video 56	volleyball 57	that 57	games 57	guitar 58	it 59	an 60	was 60
+played	the 27	a 29	with 29	tennis 35	in 39	chess 41	on 43	football 45	soccer 46	golf 46	by 47	an 48	some 49	basketball 50
+player	than 23	in 25	on 27
+playing	the 24	with 26	in 33	tennis 33	a 39	football 39	chess 41	cards 44	soccer 45	games 45	video 45	on 47	basketball 47	golf 49	baseball 49	outside 52	music 53	guitar 53	his 55
+plays	the 13	tennis 32	a 35	an 38	with 39	in 40
+pleasant	to 22
+please	don't 27	tell 28	give 38	let 42	come 44	do 44	take 44	be 46	help 46	put 47	stop 48	wait 50	show 50	turn 50	get 51	make 51	call 51	write 53	keep 53	go 54	leave 54	send 54	speak 56	bring 57
+pleased	with 8	to 15
+pleasure	to 16	of 24	in 25
+plenty	of 1	to 36
+plugged	in 4
+plunged	into 8
+plural	of 8
+plus	two 19
+pocket	and 15
+poem	by 22
+poetry	is 18
+point	of 13	in 21	out 37	is 39	to 39	where 43	at 44
+pointed	to 18	out 18	at 24
+pointing	at 15
+points	of 19
+poker	with 11
+polar	bears 13
+police	officer 31	are 34	station 36	officers 41	were 43	found 43	have 43	car 44	to 46	arrested 47	think 49	will 49	searched 50	and 52	suspect 52	arrived 52	that 53	didn't 54	about 54	had 55	department 55	came 57
+policy	is 24
+polite	to 14
+political	correctness 39	parties 40	crisis 40	party 40	and 41
+politicians	are 18
+politics	is 16
+pool	is 22
+poor	people 37	as 38	man 38	and 38	girl 45	health 45
+popular	in 24	with 32	among 37	than 43
+population	of 12	is 24
+portion	of 2
+portrait	of 8
+position	to 21	of 23	in 27
+positive	for 28	that 30
+possession	of 4
+possibility	that 9	of 14
+possible	to 11	that 25	for 27
+possibly	be 23	do 27	have 30
+post	office 6
+posted	a 19	the 25
+postpone	the 11
+pot	of 17
+potato	chips 15	salad 21
+potatoes	are 23
+potential	to 21
+pounds	of 15
+poured	himself 23	herself 26	the 30	some 31	a 33
+poverty	is 18	and 24
+power	to 22	of 23	in 34	is 34	and 39
+powers	of 16
+practice	of 36	is 37	the 37
+practicing	the 22
+pray	for 16	to 26
+prayed	for 15	that 20
+praying	for 11
+predict	the 13
+prefer	to 14	not 33	the 33	a 36	that 43	it 46
+preferable	to 2
+preferred	to 16
+prefers	to 13
+pregnant	with 17	women 24
+prepare	for 12	the 28	a 32
+prepared	for 14	to 15	a 35	the 38
+preparing	for 10	to 25
+presence	of 9	in 26
+present	at 21	for 23	in 35	from 37	to 41
+presents	for 24
+preserve	the 18
+president	of 16	is 31	in 40
+presidential	election 14
+press	the 19	conference 26	charges 28	this 28
+pressed	the 15	his 27
+pressure	to 25	on 27	is 27
+pretend	to 14	that 19	you 31
+pretended	to 14	that 19	not 21	he 26	she 32	they 38
+pretending	to 4	that 26
+pretends	to 6
+prettier	than 4
+prettiest	girl 11
+pretty	sure 22	good 22	well 40	much 42	busy 49	girl 49	bad 49	soon 55	cool 56	big 57	hard 57	tired 58	close 59	happy 59	stupid 60	smart 61	quickly 61	as 62	hungry 62	certain 62	excited 62
+prevent	the 25	that 34	this 35
+prevented	me 19	him 24
+price	of 15	is 28	for 30	tag 40
+prices	are 18	have 25	will 32
+pride	in 13	and 23
+primary	school 14
+prime	minister 10
+principal's	office 2
+principle	of 11
+principles	of 11
+prior	to 6
+prison	for 18	in 33
+private	school 31	life 32	detective 33
+prize	in 18
+probably	be 30	not 30	won't 33	tell 34	doesn't 35	going 36	still 39	isn't 39	do 40	wouldn't 44	the 50	don't 50	never 51	didn't 51	a 52	get 53	win 53	go 55	just 55	shouldn't 55	thought 56	knows 57	have 58	in 63
+problem	is 19	with 21	was 37	in 37	for 42	by 43	of 46	here 46	at 46	to 46	has 51	that 51	isn't 52	before 52	on 52	as 53	we 55	now 55
+problems	with 21	are 31	in 36	to 37	at 37	that 37	for 39	of 39
+proceeded	to 4
+process	of 12
+produce	a 26
+produced	by 16
+produces	a 21
+product	of 20	is 20
+production	of 19
+products	are 22
+professor	of 23	at 28
+proficient	in 4
+profile	picture 10
+program	is 23
+progress	in 15	is 27	of 28
+project	is 24	was 31	to 35
+promise	that 22	you 22	me 23	to 23	I'll 31	not 31	I 33
+promised	to 16	me 22	that 25	not 36	he'd 36	they'd 41	she'd 41	he 42	you 48	us 49	her 49	him 50	she 50	they 50
+promises	to 18
+promoted	to 13
+prone	to 0
+pronunciation	is 10
+proof	that 11	of 17
+property	in 19	of 26
+proportion	of 9
+proposal	was 20
+propose	to 6
+proposed	to 11
+pros	and 1
+protect	the 25	you 26	her 32	his 34	me 34	your 36	him 37	them 38	us 40	himself 42	their 42	its 42	our 42
+protection	of 18
+proud	of 3	to 29
+prove	that 16	it 19	to 30	his 35
+proved	to 13
+provide	a 27	for 28
+provided	by 27
+province	of 8
+psychiatric	hospital 9
+puberty	blockers 5
+public	health 37	transportation 38	opinion 39	transport 39	domain 43	school 45
+published	in 15	a 25
+pull	the 22	over 31	it 32	up 33	out 33
+pulled	out 19	the 22	a 32	up 34	his 34	over 34	off 39	into 41	her 41
+punished	for 7	if 25
+pupils	are 25
+purchase	a 16
+purchased	a 7
+purpose	of 8	in 24	to 30
+pursuit	of 2
+push	the 18
+pushed	the 17	his 33	me 33	him 33
+put	the 23	on 26	his 30	it 33	a 35	your 37	her 40	up 40	my 42	in 43	their 44	this 45	out 48	some 49	them 50	down 50	that 50	off 50	an 54	me 55	all 56	away 58	into 58	to 60
+puts	on 26
+putting	on 21	the 29	it 35	his 36	a 37	up 37
+qualified	to 15	for 16
+quality	of 11
+quantity	of 9
+quarrel	with 10
+quarter	of 14	to 18	past 21
+queen	of 21
+question	is 20	of 29	that 36	for 38	to 40	in 43	I 44	about 44	was 45
+questioned	by 15
+questions	about 18	that 30	to 36	for 36	and 41	are 42	in 42	I 43
+queue	for 12
+quick	to 24	as 34
+quicker	at 6	than 17
+quickly	as 25	got 38	and 39	became 44	to 44	ran 45
+quiet	and 28	in 36	life 40
+quit	smoking 22	his 25	doing 28	her 34	the 36	your 40	pretending 40	drinking 42	my 43	their 47
+quite	a 22	well 36	often 43	sure 44	good 47	an 48	right 50	busy 51	different 52	happy 53	the 54	clear 54	understand 57	like 59	certain 60	likely 60	some 60
+race	is 27
+radio	on 31	station 31
+railway	station 6
+rain	tomorrow 26	is 35	this 36	today 36	in 38	and 43	soon 45	was 45	on 45	or 46	for 46	all 47	tonight 48	has 48
+raining	hard 31	for 32	since 35
+rains	tomorrow 13
+rainy	day 15	season 17	days 21
+raise	your 20	the 30	a 32	their 34	his 35	my 35
+raised	in 20	his 21	by 28	the 34	her 36	a 37
+raising	a 21
+ran	out 25	away 25	into 26	to 27	back 36	down 38	for 39	off 42	as 43	a 45	up 47	after 47	over 47	towards 48	outside 49	across 53	through 53	home 55	the 55
+rang	the 17
+range	of 6
+rare	in 30
+rarely	go 34
+rate	of 14	is 23	in 30
+rather	than 22	not 24	be 36	do 38	stay 38	go 39	die 44	have 46	live 50	you 51	eat 53	a 54
+raw	fish 21	materials 22
+rays	of 9
+reach	the 15	a 34	out 38	our 40
+reached	the 13	for 25	a 31	out 34	into 35	an 43	his 43
+reaching	the 15
+react	to 10
+reaction	to 17
+read	the 17	a 30	this 31	it 34	that 39	books 42	all 47	in 48	my 48	and 50	his 51	about 52	your 53	French 56	any 56	more 57	on 58	them 58	as 58	what 60	me 60	many 61	every 61	her 62
+reading	a 18	the 22	this 34	books 37	it 39	that 42	is 46	his 48	in 48	and 49	novels 52	about 52	glasses 53
+reads	the 20	a 27
+ready	to 6	for 18	by 42	yet 45	in 47	soon 54	now 57	when 57
+real	name 32	reason 37	life 38	estate 40	problem 48	world 49	good 49	thing 52
+reality	is 21	and 28
+realize	that 11	how 28	what 28	I 35	you 35	the 38	it 42	he 42
+realized	that 10	he 25	she 34	they 36	what 38	it 40	how 40	I 41	there 41	the 43	his 46
+really	think 36	want 38	like 41	good 43	need 47	have 48	wanted 49	do 50	know 50	don't 52	a 53	bad 54	wants 55	nice 55	hard 55	is 56	going 56	did 56	enjoy 57	thought 58	likes 58	not 58	be 58	happy 59
+reason	why 19	to 19	for 24	that 27	I 34	with 43	not 44	is 45	you 47	he 49
+reasons	for 13	why 20	to 22
+receive	a 20	the 25
+received	a 12	the 28	an 30	from 40	your 43
+recent	years 19
+recipe	for 14
+recite	the 8
+recognize	the 24	me 26	him 27	that 29	you 32	her 33
+recognized	the 24	him 26	her 30	as 31
+recommend	a 19	that 23	you 32	it 32	this 34
+recommended	that 17
+record	of 30
+recorded	the 24
+recover	from 10
+recovered	from 9
+recovering	from 5
+red	wine 26	and 37	light 38	dress 39	hair 45	one 47	car 48
+reduce	the 16
+reduced	to 17	the 20
+refer	to 1
+reference	to 10
+referred	to 1
+referring	to 0
+refers	to 0
+reflect	on 14
+reflected	in 12
+reflection	of 12	in 12
+refrain	from 1
+refuse	to 2
+refused	to 1
+refuses	to 1
+refusing	to 2
+regained	consciousness 12
+regard	to 12
+regarded	as 9
+regarding	the 15
+regardless	of 1
+regards	to 5
+region	of 18	in 26	is 26
+regions	of 12
+regret	it 22	doing 27	that 27	not 29	what 30	this 33	having 37
+regretted	doing 25	what 25
+rejected	the 19	by 24
+relate	to 4
+related	to 2
+relations	with 9	between 21
+relationship	with 9	between 30	is 32	was 40
+relative	of 15
+relatives	in 11
+relax	and 17	a 22
+released	from 18	a 28	the 30
+relied	on 2
+relies	on 3
+relieved	to 10
+religion	is 18	of 24	and 31	in 32
+religions	are 13
+reluctant	to 0
+rely	on 1
+relying	on 2
+remain	in 23	silent 32	calm 35	a 36
+remained	in 26	silent 27	a 36
+remains	a 25	of 27	to 30
+remedy	for 9
+remember	the 26	what 27	to 28	that 31	where 35	how 37	when 39	me 43	anything 44	my 44	it 46	his 46	this 48	her 48	you 50	who 51	doing 52	your 52	seeing 52	him 53	exactly 54	all 55	having 56	a 57
+remembered	that 24	the 28	what 30
+remembers	that 28
+remind	me 7	you 17
+reminded	me 12
+reminds	me 2
+remote	control 21
+remove	the 13	your 32
+removed	the 16	from 20	his 24	her 32
+renewable	energy 4
+rent	a 14	is 33	on 34
+rented	a 8	an 23
+repair	the 19	it 29
+repaired	the 14
+repeat	the 20	it 22	that 22
+repeated	the 19
+replace	the 14	it 25
+replaced	by 14	the 18
+replied	to 15	that 19
+reply	to 9
+report	by 34	is 34	to 35	on 38	this 39	that 39	card 42	was 42
+reported	that 19	the 24
+reports	of 20
+represents	the 13
+reputation	for 17	of 23
+request	was 24
+require	a 21
+required	to 3
+requires	a 16
+rescued	by 20	the 21
+research	on 32	paper 33	and 34
+researchers	at 23	have 28	say 28
+reservation	for 12
+reserve	a 10
+resin	to 16
+resist	the 12
+resolved	to 12
+resort	to 10
+respect	for 22	the 29	to 33	you 37	your 39	him 41	is 41
+respected	by 19
+respond	to 3
+responded	to 12
+responding	to 2
+response	to 12
+responsibility	for 9	to 21
+responsible	for 1
+rest	of 6	for 37	in 38	a 40	is 44
+restaurant	is 23	in 28	has 32	on 34	was 39	for 41	where 44
+restaurants	in 15	and 23
+restraining	order 2
+result	of 8	in 27	is 31	was 31
+resulted	in 4
+results	of 17	are 26	were 28	in 33
+retired	from 22
+return	to 12	home 29	the 31	it 40	from 43	of 45	this 45
+returned	to 10	home 23	from 24	the 33
+returning	to 10	home 22
+reveal	the 18
+revealed	that 20	the 22	his 23
+revenge	on 11
+revolves	around 1
+rhythm	of 9
+rice	is 23	and 29
+rich	as 24	in 28	and 30	man 31	people 36	enough 36
+richer	than 4
+richest	man 15
+rid	of 1
+ride	a 15	home 29	the 29	to 30	with 33	my 36	his 41	your 42
+rides	his 15
+riding	a 16	his 29
+right	now 13	away 27	to 28	thing 39	in 45	here 49	after 50	back 51	and 53	about 53	hand 53	way 53	at 54	there 54	behind 55	time 57	next 57	on 58	for 58	over 59	of 59	place 59	decision 60	side 62
+rights	and 23	of 24
+ring	me 26	you 31	is 35	on 36	the 36
+ripped	off 20
+rise	in 22	to 22	of 30	with 31	and 31
+risk	of 11	that 33	it 35
+risky	to 11
+river	is 21	in 29	flows 33	and 39	to 39
+road	is 23	to 29	was 31	trip 35	and 37	in 44
+roads	are 15
+rob	a 13
+rock	and 23	band 33
+rocks	at 18
+rode	a 20	his 25	the 27
+role	in 8	of 23	model 29
+roll	up 22	of 22	the 25
+rolled	down 20	up 22
+rolling	in 18
+roof	of 17	is 27
+room	is 26	for 31	was 31	and 32	with 33	to 36	in 37	at 48	without 49	has 50	all 52	as 53	by 55	before 56	that 57	where 57	now 58	of 59	on 59
+rooms	are 19
+root	of 10
+rooted	in 3
+roots	of 15
+rope	with 21
+rose	from 24	to 27	up 32	is 33
+roses	in 20	are 22
+round	the 17	of 31	to 32	here 34
+route	to 14
+rowing	boat 8
+rubbed	his 11
+rude	to 8
+ruin	your 22	my 24	the 25
+ruined	the 19	my 22	everything 27	his 29
+rule	to 21	of 25	out 32
+ruled	by 16	out 21
+rules	of 19	are 26	to 30	and 35
+rumor	is 21
+rumors	about 14
+run	away 25	out 26	into 33	for 34	over 34	a 37	the 40	faster 41	to 42	as 44	fast 44	in 45	on 50	by 50	down 51	every 53	off 53
+running	out 25	away 32	a 34	in 36	around 37	for 37	to 41	down 42	water 43	through 45	after 45	late 45	into 45	the 47
+runs	a 22	the 30	on 34
+rural	area 19	areas 20
+rush	hour 18	to 20
+rushed	to 14	out 27	into 28
+sacrifice	to 19
+sad	to 30	and 30	that 34	when 35	news 36	story 38
+safe	to 21	here 29	for 30	and 32	in 33	place 34	now 41	with 42	there 43	from 46
+safer	to 18
+safety	of 25
+said	that 11	he 22	she 28	they 29	to 50	he'd 50	it 51	I 52	you 52	the 52	she'd 53	he's 53	they'd 53	she's 56	they're 59	something 65	anything 68	no 68	his 69	was 69	you'd 71	nothing 71	we 72	this 72
+sailing	with 16
+sake	of 3
+salad	is 17
+salary	in 15	is 21
+salt	and 23	in 27	on 29	is 29
+same	thing 23	time 29	way 35	as 40	age 42	mistake 47	school 50	kind 50	question 52	language 53	place 53	things 53	height 53	mistakes 55	day 55	class 56	room 58	size 58	team 58	for 59	color 59	person 59	bus 60	weight 61
+sandwich	for 21
+sandwiches	for 15
+sang	a 22	the 30	in 33
+sat	down 19	on 21	in 25	there 32	at 33	next 36	up 43	by 45	and 50	around 50	with 51	alone 52	under 54	back 55
+satisfied	with 2
+save	the 24	money 32	you 34	her 37	me 37	a 38	us 38	his 38	your 39	him 43	time 43
+saved	the 23	my 29	me 32	his 34	a 34	her 38
+saving	money 16	up 21
+savings	account 15
+saw	a 21	the 26	him 31	her 34	you 35	that 38	something 43	me 44	them 44	it 45	his 46	what 50	an 51	someone 55	your 55	my 55	in 56	some 56	us 57	nothing 57	this 58	was 58	how 61	many 63
+say	that 19	they 25	anything 32	it 38	to 41	something 41	they're 44	no 45	the 46	what 46	he 48	a 49	you 50	this 50	I 50	goodbye 51	about 52	hello 54	yes 54	they'll 54	she 55	so 56	such 56	when 57
+saying	that 17	anything 34	goodbye 37	a 37	is 37	you 39	this 42	it 43	something 45	I 46	the 46	to 46	I'm 46
+says	he 16	she 20	that 23	he's 32	she's 36	the 44	he'll 45	she'll 48	it 53	I 54	it's 57	is 58	I'm 59	you 59	this 61	he'd 63	a 63	she'd 65	his 66	you're 66	no 67	there 68	that's 69
+scale	of 15
+scanned	the 2
+scar	on 4
+scare	me 17	you 22	the 27
+scared	of 12	to 17	the 35	and 43	me 44	that 46	as 46
+scares	me 7
+scars	on 7
+scary	movies 24
+scene	of 14	was 28
+scent	of 4
+scheduled	to 10	for 14
+school	today 32	in 37	is 38	tomorrow 41	on 43	for 44	by 45	with 45	and 46	yesterday 46	was 48	every 48	student 48	because 49	at 49	year 50	to 51	together 52	days 53	that 53	students 53	as 53	this 53	of 54
+schools	are 25	in 25
+science	fiction 22	is 28	and 30	teacher 34	of 38	has 39	can 39
+scientists	have 25	say 28	are 28	believe 38
+scolded	by 16
+score	on 20
+scored	a 16
+scrambled	eggs 8
+scratched	his 17
+scratches	on 10
+screamed	at 20	in 23
+screaming	at 19	and 23
+screwed	up 9
+sea	is 29	level 29	of 39	and 39	levels 40
+search	for 14	of 21	party 36
+searched	for 14	the 15
+searching	for 2
+season	is 23	for 26
+seat	belt 27	to 30	of 30	in 32	belts 32	and 33
+second	chance 33	time 34	floor 36	language 40	to 40	largest 44	thoughts 46	half 47
+secondary	school 4
+secret	to 28	of 32	from 34	that 38	admirer 41
+secrets	from 13
+section	of 9
+sector	is 18
+security	guard 20	guards 26	cameras 34
+see	you 25	the 27	what 35	a 36	him 36	me 37	that 37	if 38	her 38	it 41	anything 46	them 46	how 46	this 49	your 49	my 50	us 50	each 52	any 52	his 52	in 54	why 55	anyone 56	who 57
+seeing	you 24	the 28	a 30	that 33	her 36	someone 37	him 38	each 42	things 45
+seek	to 27	out 29	the 31
+seeks	to 14
+seem	to 5	very 38	surprised 38	like 42	too 51	so 54	a 54	convinced 55	happy 59	that 60
+seemed	to 9	surprised 35	like 38	very 41	a 45	really 50	happy 51	that 52	quite 57
+seems	to 8	that 29	like 30	very 47	a 48	so 57	as 60	really 61
+seen	a 29	the 31	him 33	you 35	her 37	that 37	this 37	it 38	in 39	my 43	anything 44	them 44	such 46	from 48	as 52	each 52	me 53	one 54	any 54	anyone 55	by 55	with 55	so 56	what 58
+sees	the 26	a 30	you 32	me 33
+seldom	does 32	do 34	go 36
+sell	his 26	the 33	it 33	their 34	my 35	her 37	your 39	this 41	that 43	our 44	me 46	a 48
+selling	his 31
+send	me 24	you 27	a 30	it 31	the 33	this 36	him 36	them 39	us 40	her 41	for 43	my 45
+sense	of 6	to 27	that 39
+sensed	that 13
+sensitive	to 11
+sent	to 24	me 25	a 30	the 32	you 33	him 36	her 38	it 43	his 44	for 46	us 47	an 48	them 49	out 52
+sentence	is 21	in 30	has 38	was 41	and 44	that 44	into 45	with 45	to 45
+sentenced	to 2
+sentences	in 23	are 28	that 34	to 34	on 35	about 35	and 41
+separate	the 26
+separated	from 10
+serial	killer 7
+series	of 6
+serious	about 31	problem 32	trouble 41	relationship 42	mistake 43	illness 44	problems 44
+seriously	that 20	injured 25	ill 34	thinking 35
+serve	as 24	the 25	you 32
+served	as 24	in 27
+serves	as 19
+service	to 28	is 30	in 33
+serving	a 21
+set	up 20	the 26	of 33	out 35	off 36	a 36	in 41	to 42	for 46	his 47	fire 47	foot 47	down 50	on 51	my 51	it 52	your 53	sail 53	aside 55
+sets	of 21
+setting	up 20	the 25
+settle	down 14	this 25	the 26
+settled	in 18	down 20
+seven	years 25	o'clock 28	days 34
+several	times 22	years 35	hours 38	days 41	people 46	months 46	weeks 47	books 49	of 51	languages 52	other 53
+severely	injured 17
+sewing	machine 12
+sex	with 17	is 29	in 32
+shade	of 8
+shadow	of 11
+shake	hands 18	the 22
+shall	we 19	be 23	I 23	not 33	have 39	never 47	go 48
+shalt	not 22
+shame	that 23	on 23
+shape	of 16	to 27
+shaped	like 13
+share	a 26	the 27	of 27	your 29	his 33	this 34	my 35	with 36	it 40	an 40
+shared	a 21	his 22	the 24	her 35
+sharing	a 23
+sharp	pain 26
+shaved	his 15
+she	was 26	is 37	said 38	didn't 39	has 41	had 43	doesn't 45	told 48	wanted 50	thought 50	did 51	wants 51	wasn't 52	could 52	says 53	can 54	should 56	got 56	needs 57	went 57	isn't 58	felt 58	needed 58	might 58
+she'd	be 21	do 28	been 31	never 32	like 39	help 39	done 42	rather 45	come 47	try 47	call 49	win 51	go 52	wait 53	have 54
+she'll	be 21	do 23	never 34	come 39	have 40	probably 41	get 42	go 43	try 44	help 45
+she's	a 29	not 35	very 41	going 42	in 43	been 47	still 50	the 50	doing 52	always 52	an 52	got 53	just 53	never 53	really 54	my 55	ready 58	too 58	quite 58	done 58	wearing 58	supposed 59	on 59	looking 59
+sheep	and 26
+sheet	of 9
+shelter	from 21
+sherlock	Holmes 1
+ship	is 25	was 29
+shirt	is 22	on 32	and 33	that 34	was 38
+shit	about 26	in 28
+shock	to 18
+shocked	by 17	when 19	to 21
+shoes	are 23	off 29	on 29	and 37	for 38	in 38	were 41	before 43	that 44
+shook	his 16	hands 23	her 24	their 29
+shoot	the 28	him 29
+shooting	at 20	star 21
+shop	is 24	in 28	to 34	at 38
+shopping	with 19	mall 32	for 33	in 37	list 38	at 39
+short	of 25	time 31	and 38	to 38	break 42	story 42	notice 43	for 44	walk 44	hair 45	stories 46
+shortage	of 3
+shorter	than 5
+shortly	after 6
+shot	at 28	the 29	in 31	a 36	himself 38	him 39	and 39	of 40	by 42	down 44
+should	be 24	have 25	do 28	I 35	go 39	tell 41	we 44	probably 46	get 47	not 49	ask 51	take 51	try 52	never 52	let 54	stay 55	leave 56	know 56	buy 57	come 57	talk 57	stop 58	help 58	give 60
+should've	been 25	done 26	told 29	stayed 36	asked 39	gone 39	known 40	left 40	let 45	never 47	come 49	seen 49	called 50	said 50	helped 51	listened 52	taken 53	paid 54	waited 54	bought 55	tried 56	given 57	gotten 57	studied 58
+shoulder	to 19	and 21
+shouldn't	have 15	do 20	be 24	go 43	tell 45	we 47	take 51	eat 52	you 52	let 52	leave 54	trust 58	talk 58	I 58	say 59	make 60	drink 60	try 61	believe 62
+shouted	at 15
+shouting	at 14
+show	me 19	you 20	up 26	us 40	it 42	that 43	him 44	is 46	her 46	them 47	off 48	the 49	was 50	his 52	a 53	your 54
+showed	up 18	me 20	the 34	us 36	his 39	him 40	that 42	her 42	a 44	no 45
+shower	and 28	in 29	every 30
+showing	off 22	up 26
+shown	that 24	up 28
+shows	that 24	the 30	a 31	up 34
+shut	the 14	up 15	down 30	your 38	off 40	his 42
+shy	to 15	and 26
+sick	of 19	and 26	in 28	to 34	for 38
+side	of 7	effects 35	by 38	to 41	is 44	and 47
+sides	of 11
+sigh	of 1
+sight	of 5
+sign	of 18	the 24	that 34	up 35	language 37	this 38	it 40	a 40	on 42	in 44
+signed	the 14	a 20	up 25
+signs	of 7
+silence	is 25	for 30
+silent	for 22	and 29
+similar	to 9	in 36
+simple	as 32	to 36	and 37
+since	I 23	the 26	he 29	then 37	last 39	she 40	we 41	I've 41	you 42	they 42	it 45	when 45	my 47	this 48	his 49	yesterday 50	that 51	October 52	it's 53	high 58	you've 58	her 58	there 59	childhood 59
+sing	with 27	together 29	a 30	in 32	that 33	well 39	for 39	the 40	as 41	at 41	very 42	tonight 46
+singer	in 23	than 26	is 27
+singing	in 21	a 28	with 34
+single	day 31	word 32	person 41	thing 45
+sings	in 19
+sip	of 3
+sister	is 21	to 36	has 37	was 39	and 40	in 41
+sisters	are 18
+sit	down 19	in 26	here 28	on 30	next 30	with 31	there 38	by 43	up 44	at 44	over 49	still 50	and 50
+site	is 25	of 25
+sits	in 17	on 24
+sitting	on 17	in 18	at 28	next 35	there 37	by 38	here 42	over 46	alone 47	down 48	with 51	around 52	up 53	under 53
+situated	in 7
+situation	is 19	in 30	was 34	to 35	has 36
+six	years 26	months 26	o'clock 32	days 36	hours 38	hundred 43	in 43	times 44	weeks 45	feet 47	people 47	of 50	thousand 50
+sixteen	years 12
+sixty	years 20	dollars 23
+size	of 10
+skating	with 17
+skeptical	about 10
+skiing	with 15	in 27
+skills	to 21
+skin	is 23	and 27	of 31	was 32
+skirt	is 14
+sky	is 18	was 25	and 34
+slammed	the 8
+sleep	in 27	on 29	with 32	at 33	well 34	a 38	last 41	for 44	here 45	is 45	tonight 48	and 49	because 50	now 50	all 53
+sleeping	in 19	on 23	bag 29	with 36	pills 39	when 41
+sleeps	with 17	on 21	in 22
+sleepy	yet 16
+slept	in 18	on 25	with 26	for 32	well 39	through 41	a 43	at 44	like 45
+slice	of 5
+sliced	the 8
+slices	of 6
+slipped	and 21	on 23	into 29
+slow	down 16	and 33
+slowed	down 5
+slowing	down 4
+slowly	and 33
+small	town 32	for 41	house 44	and 46	village 48	talk 53	island 55	apartment 56	car 57	children 57	dog 57	business 57
+smaller	than 10
+smart	as 21	enough 26	and 30	guy 35	to 35	person 37
+smarter	than 1
+smashed	the 13
+smell	of 16	like 30	the 36	something 40
+smells	like 13	good 27	of 31
+smile	on 19	at 30
+smiled	at 11	and 26	back 35
+smiling	at 14
+smoke	in 25	a 33	anymore 33	weed 33	here 35
+smoked	a 18
+smoking	is 22	weed 27	a 29	in 31	and 38	for 39
+snatched	the 8
+sneak	into 13
+snow	is 32	tomorrow 33	in 33	was 38	on 39	this 40	here 40	has 41	off 42	tonight 44
+snuck	out 11	into 15
+so	much 27	I 34	many 40	that 42	he 43	far 44	long 46	hard 51	we 52	happy 52	good 52	well 54	you 54	they 54	she 56	bad 56	early 58	angry 58	it 58	fast 58	busy 58	late 58	beautiful 59	tired 59
+soaking	wet 4
+soap	and 21	opera 23
+soccer	team 25	player 27	game 30	is 31	with 35
+social	media 15	distancing 39	life 42
+society	is 20
+sociopaths	are 14
+socks	on 19	are 22	off 23
+soft	and 22
+software	is 25
+solar	system 11	panels 26	energy 32	power 35
+sold	his 25	the 30	out 35	her 35	their 37	it 38	all 38	in 39	my 39	by 44	me 44	a 45
+soldiers	were 22	are 32
+solution	to 10	is 28
+solve	the 11	this 17	it 38	that 38	all 42	your 42
+solved	the 9	that 25
+solving	the 15
+some	of 33	people 35	money 40	time 40	more 47	help 47	things 48	food 53	water 54	kind 55	coffee 56	new 56	questions 57	milk 57	sleep 58	reason 58	other 59	good 59	tea 60	day 60	fresh 60	bread 61	friends 62	flowers 62
+somebody	to 26	else 26	who 36	has 40	was 42	will 46	is 46	in 47	had 49	would 50
+someone	else 26	to 27	who 30	is 40	has 45	in 45	like 46	was 47	I 48	else's 50	will 51	stole 53	you 53	told 53	with 54	would 55	had 57	should 58	that 59	who's 59	for 59	here 60	needs 61	broke 61
+someplace	else 10
+something	to 23	that 33	like 34	else 37	I 39	in 40	for 42	about 42	you 44	was 45	wrong 47	is 49	new 49	from 50	bad 50	we 54	on 55	important 55	he 55	different 56	very 57	out 58	strange 59	of 60
+something's	wrong 17
+sometime	today 12
+sometimes	I 24	it's 42	it 43	you 44	the 45	we 46	he 47	does 48	go 49	do 50	a 51	they 52
+somewhere	else 15	in 22	to 34	before 34	around 36
+son	is 24	of 26	to 30	was 36	a 40	has 41	and 42	in 43	for 48
+song	is 28	in 34	for 34	that 35	to 38	on 38	about 42	I 42	was 43	you 44
+songs	in 31
+sons	and 21	of 22
+soon	as 7	be 35	realized 41	after 41	enough 49	get 51	became 54	come 55	can 55	to 57	found 57
+sooner	or 6	had 24	than 34
+sore	throat 15
+sorry	for 15	that 19	I 22	to 26	about 34	if 42	you 45	he 51
+sort	of 3	it 31
+sorts	of 2
+sought	to 19
+soul	of 26	is 26	to 30
+sound	of 17	like 24	very 38	was 42	asleep 42
+sounded	like 14
+sounds	like 13	of 38	very 40	a 43	good 45
+soup	is 19	and 32
+source	of 3
+sources	of 8
+south	of 11
+soy	sauce 6
+spa	has 10	offers 12
+space	is 34	station 34	for 34	and 36	to 39	travel 39	agency 40	in 42
+spare	time 15	me 29
+speak	French 14	to 26	English 33	with 38	Berber 39	in 45	a 45	it 48	the 52	Spanish 53	German 53	up 55	of 56	about 56	any 56	Japanese 56	more 57	for 60	ill 61	Russian 61	Chinese 63	so 63	at 64	Portuguese 64
+speaker	of 19
+speakers	of 23	are 28
+speaking	French 17	in 25	to 27	English 35	Berber 36	with 40	of 43	a 45	about 48
+speaks	French 17	English 27	Berber 33	to 42	Japanese 43	with 44	in 47	very 47	German 49	a 49	the 49
+special	forces 32	for 39	to 41	place 43
+specializes	in 0
+species	of 12	in 33
+speech	was 21	in 29	is 29	at 40
+speed	limit 19	of 19	up 30
+spell	it 23
+spelling	mistakes 18
+spend	the 20	a 27	more 29	time 33	some 39	your 40	all 40	my 42	any 43	on 45	too 46	much 46	his 48	Christmas 48	money 48	so 48	most 48	their 51	in 52	hours 52
+spending	time 18	a 24	the 30	money 33	too 36	more 36
+spends	a 14	most 25	all 29	his 31	too 34
+spent	the 17	a 24	all 28	time 39	three 40	his 41	most 44	more 44	hours 46	my 48	doing 48	some 49	so 50	in 52	two 54	on 55	her 55	four 55	several 56	with 56
+spicy	food 10
+spider	in 25	is 26
+spilled	coffee 22	the 27
+spirit	of 12
+spite	of 0
+split	up 15	the 19	into 29
+spoke	to 15	with 28	French 29	in 31	about 38	of 43	Berber 45
+spoken	to 14	in 18	with 30	French 36	language 38	by 39
+sport	in 20	is 25
+sports	car 20	on 34
+spot	for 21	on 25	to 26	in 28
+spotted	a 19
+sprained	his 9
+spread	of 22	the 25	out 37
+spring	is 24
+spy	on 12
+spying	on 1
+square	root 27
+squeezed	the 15
+st	century 15	of 18
+stack	of 5
+stage	of 19
+stain	on 11
+stairs	and 20
+stamp	collection 12
+stamps	as 13
+stand	up 23	the 35	on 35	by 36	in 37	for 39	out 39	it 40	there 41	a 42	this 43	being 43	to 46	that 49	still 49
+standing	in 20	there 29	on 29	at 32	over 36	by 37	up 38	behind 39	next 39	outside 40	right 42	near 43
+stands	for 18	on 28	in 31	out 31
+star	of 25	in 29	is 30
+stare	at 4
+stared	at 3
+staring	at 2
+stars	in 23	are 26	and 35	were 35
+start	a 30	to 35	the 36	with 39	doing 40	of 41	at 41	over 43	working 46	learning 47	crying 48	studying 48	in 50	from 50	again 52	now 52	his 52	your 52	tomorrow 54	by 55	without 55	my 56
+started	to 18	a 43	talking 44	the 46	working 47	crying 47	walking 48	learning 51	dating 51	getting 51	reading 52	his 53	in 53	doing 54	laughing 54	running 55	raining 55	looking 56	going 56	studying 56	playing 56	taking 56	screaming 57	making 57
+starting	to 6	a 35
+starts	at 19	in 28	with 29	to 29
+starve	to 7
+state	of 13	in 36	is 40	school 43
+statement	is 17
+states	that 22
+station	is 23	to 24	at 29	in 34	by 37	and 38	on 40
+statue	of 15
+stay	in 18	here 24	with 31	at 32	home 35	away 38	for 41	out 44	up 46	there 47	a 47	calm 51	where 52	and 54	on 55	long 55	awake 56	until 57	as 59	inside 59	longer 60	the 61	together 61	focused 63
+stayed	in 16	at 23	home 33	with 34	up 36	there 37	longer 42	here 46	for 48	away 51	behind 51	out 51	the 52	where 52	a 53	on 53	and 54	awake 54
+staying	in 17	at 21	with 22	here 28	up 36	for 40	home 42
+stays	in 21	at 24
+steak	is 20	at 24
+steal	the 26	it 27	from 28
+stealing	from 23	money 27	the 28
+steering	wheel 4
+step	back 29	on 29	in 33	forward 34	by 37	out 38	towards 39
+stepped	on 17	out 21	into 29	in 33
+stepping	on 11
+steps	to 19
+stick	to 17	around 23	with 28	together 32
+still	in 36	have 38	a 40	be 42	not 44	don't 46	haven't 47	alive 48	hasn't 49	has 49	think 51	need 53	want 54	can't 54	doesn't 54	on 55	at 55	living 55	planning 56	do 56	working 56	waiting 57	there 57	live 59
+stock	market 14
+stole	my 18	the 23	his 29	a 30	your 37	some 39	money 42	it 42	her 43	from 43
+stolen	the 24	from 28	my 33	money 33
+stomach	is 27
+stood	up 20	there 25	in 26	on 33	by 35	at 39	a 43	still 45
+stop	doing 31	the 40	talking 42	smoking 44	being 44	it 45	me 45	him 46	by 46	at 48	you 48	her 49	thinking 49	them 50	this 51	that 51	us 51	crying 52	pretending 52	and 53	to 54	eating 54	making 55	here 55
+stopped	to 36	talking 37	by 37	and 38	at 38	working 39	the 41	doing 43	in 44	raining 44	smoking 46	crying 49	for 50	taking 50	him 52	going 52	drinking 52
+stops	raining 19
+store	is 27	to 32	for 34	in 36	was 37	and 39	on 40	sells 44
+stored	in 14
+stories	about 21	to 27	of 31	are 31
+storm	is 25	was 32
+stormed	out 8	off 19
+story	is 24	of 30	to 32	was 34	about 35	in 41	that 44	with 46	from 48	has 49
+straight	to 19	away 27	home 33	ahead 39	line 39	in 39	into 41	from 41
+stranded	on 13	in 15
+strange	that 30	to 36	things 36	noise 40	sound 46	man 46	noises 46
+stranger	to 20
+strawberry	tree 12
+stray	dog 14
+stream	of 15
+street	is 25	from 30	was 33	and 39	in 41
+streets	of 17	are 19
+strength	to 16	of 20	and 28	in 30
+stressed	out 10
+stretch	of 16
+stretched	out 13
+strict	with 25
+strictly	speaking 15
+strive	to 10	for 11
+strong	enough 28	as 33	and 36	wind 38	man 48
+stronger	than 6
+struck	by 17	the 27	me 30	a 31
+structure	of 12
+struggle	to 14	with 21
+struggled	to 5	with 20
+struggling	to 8	with 18
+stubborn	as 14
+stuck	in 10	to 30	here 35	his 36	on 38	with 39
+student	in 24	at 33	of 36	here 36	is 37	who 39	has 42
+students	are 29	in 31	were 36	to 36	have 42	who 44	at 47	and 48	from 49	don't 50	of 50	like 50
+studied	French 18	the 31	harder 35	hard 35	in 37	for 38	English 39	Berber 41	at 42
+studies	in 26	French 30
+study	French 16	in 37	of 38	harder 40	English 41	for 43	hard 43	the 44	abroad 44	at 45	Berber 48	music 51	a 51	with 52	medicine 56	and 56	Japanese 58	as 58
+studying	French 14	in 36	the 37	English 38	for 39	Berber 41	to 41	at 42	hard 47	abroad 48	languages 49
+stuff	in 28	like 30	is 33	that 36	to 37	and 38
+stung	by 5
+stunned	by 12
+stupid	to 30	enough 31	things 33	as 33	thing 35	idea 38	of 40	questions 41	question 42	and 44
+style	of 14
+subject	to 17	of 25	is 27
+subjected	to 1
+submit	to 15
+subscribe	to 2
+subscribed	to 1
+substitute	for 12	teacher 13
+suburbs	of 4
+subway	station 18
+succeed	in 10
+succeeded	in 6
+success	in 24	is 25	of 28	to 30	was 32
+successful	in 27
+such	a 8	as 24	an 35	things 46	thing 47	is 60	good 60	that 62
+suddenly	realized 39	appeared 40	stopped 40	started 43	became 44	felt 44
+suffer	from 9
+suffered	from 16	a 17
+suffering	from 7
+suffers	from 2
+sugar	in 15	and 29	is 34
+suggest	you 13	that 15	we 24
+suggested	that 9	we 26	to 34	I 37
+suggesting	that 8
+suggests	that 7
+suicide	by 24
+suit	me 29	you 30	and 30	is 32
+suitable	for 7
+suitcase	for 23	is 25
+suits	you 12
+sum	of 4
+summer	vacation 21	is 31	in 34	camp 39	holidays 43	of 45
+summit	of 11
+sun	is 21	was 30	and 38	has 41	set 43	rises 44	will 44	sets 44	shines 45	rose 45
+sunny	day 20
+superior	to 6
+supermarket	to 26
+supply	of 19
+support	the 30	for 32	his 33	you 34	of 36	a 42	your 43	him 43	from 43
+supported	by 16
+supports	the 19
+suppose	you 20	I 23	that 23	we 35
+supposed	to 0
+sure	that 18	you 28	what 33	to 37	I 39	of 40	if 42	he 45	that's 45	whether 47	we 48	how 48	the 49	it 49	this 50	they 51	you're 51	she 51	why 52	you'll 52	hope 52	about 53	it's 53	where 54
+surface	of 11	is 28
+surprise	me 22	for 26	you 27	party 30	to 33
+surprised	when 16	that 22	to 26	by 28	if 32	at 37	me 40	you 43	how 49	as 49	I 52	us 53
+surprising	that 16
+surrounded	by 2	the 29
+survive	the 21	on 26	in 26	without 29
+survived	the 9
+suspect	that 4
+suspected	that 10	of 23
+suspended	from 16
+suspicious	of 16
+swam	in 18
+swear	that 23	I 24	to 26
+sweater	on 22	is 24
+sweep	the 7
+sweet	and 26
+swept	the 15
+swim	in 23	very 30	across 32	well 32	as 34	here 37	when 43	with 43	better 45	to 45	a 46
+swimmer	than 9
+swimming	in 21	with 23	pool 23	today 38	together 41	is 43	by 46	tomorrow 46
+switch	off 21	the 25	to 25
+switched	off 16	the 22	on 22	to 23
+swore	that 18	he 26	to 26
+symbol	of 8
+sympathy	for 10
+symptoms	of 14
+system	is 21	of 28	that 33	in 35	to 39	and 39
+table	is 26	and 29	for 30	in 31	with 32	was 40	to 43	near 43
+take	a 22	care 26	the 30	it 36	you 40	your 41	to 43	this 43	me 45	my 46	off 46	that 47	his 49	her 51	him 53	some 53	place 55	an 55	us 55	out 56	part 57	them 57	advantage 58	any 58
+taken	to 26	the 33	a 33	care 35	in 37	away 39	by 41	out 42	off 43	from 44	aback 45	for 45	into 47	over 47	my 47	advantage 48	on 49	his 50	with 50	seriously 50
+takes	a 21	to 31	the 36	place 38	care 39	time 40	his 41	me 43	up 47	after 47	good 48	off 49
+taking	a 18	the 29	care 30	pictures 38	his 44	place 44	off 45	it 47	her 48	this 48	my 49	advantage 52	part 53	your 53	you 53	notes 54	over 54	him 56
+talent	for 10
+talk	to 7	about 17	with 34	in 55	like 58	a 58	of 59	on 63	so 64	too 65	much 65	back 67	at 67	for 67	it 68
+talked	to 10	about 14	with 38	for 45	in 53	a 53
+talking	about 11	to 13	with 34	in 46	on 47	and 55	nonsense 60	for 60
+talks	about 13	to 18	like 36	a 38	as 39	too 40
+tall	as 15	and 24	man 32	enough 40	tree 40
+taller	than 1
+tap	water 15
+task	is 22	of 25
+taste	of 20	like 29	good 29	in 31	the 35	better 37
+tasted	the 14
+tastes	like 22	good 25	better 33
+tattoo	on 14
+taught	me 15	French 26	you 30	him 38	his 39	in 40	us 41	her 43	Berber 44	to 44
+taxi	driver 14	to 24
+tea	with 26	is 29	and 31	or 34	for 36	in 37	at 42
+teach	you 19	me 22	French 24	him 36	her 39	Berber 39	us 40	them 42
+teacher	is 29	was 32	in 42	told 42	for 43	and 44	said 45	at 45	gave 48	has 50	asked 50	of 52	didn't 53	had 54	to 54	here 54	called 54
+teacher's	name 22
+teachers	are 30
+teaches	us 23	French 23	English 32
+teaching	French 19	Berber 25	me 33	English 38
+team	is 29	of 34	will 37	has 38	won 38	was 42	lost 44	in 45	to 46
+tear	gas 22
+tears	in 25	and 32	of 32
+technology	is 21
+teddy	bear 1
+teeming	with 2
+teeth	are 27	after 32	and 33
+telephone	number 17	rang 25	is 33	call 34
+television	is 32
+tell	me 14	you 20	him 30	her 32	us 33	the 36	them 36	anyone 42	anybody 49	that 56	a 58	your 60	my 60	if 60	his 62	what 63	it 64	everyone 68	when 70	on 71	people 71	lies 72	whether 72	this 73
+telling	the 17	me 18	you 24	us 33	him 38	her 42	a 43	lies 45
+tells	me 16	you 19	us 28	the 29	her 33	him 33
+temperature	is 22	of 28
+tempted	to 1
+ten	years 17	minutes 21	o'clock 37	thousand 39	dollars 41	days 45	to 47	times 47	people 47	percent 50	in 51	hours 52
+tend	to 1
+tended	to 4
+tendency	to 2
+tends	to 0
+tennis	with 20	player 25	as 40	on 40	racket 40	together 41	this 42
+tens	of 0
+tent	and 21
+term	for 26
+terms	of 11	with 14
+terrible	at 36	things 41
+terrified	of 7
+test	tomorrow 33	was 35	is 37	of 38	results 38	today 39
+tested	positive 16
+testify	against 7
+text	message 24	messages 27	is 30	from 31	me 35
+texted	me 17
+than	I 29	you 34	the 34	a 35	me 37	he 41	that 42	to 42	she 50	we 51	usual 51	they 51	three 52	one 53	in 53	it 53	his 54	her 55	any 55	this 56	ever 57	mine 57	my 58	anyone 58
+thank	you 2	God 38	me 42	him 51	her 52
+thanked	me 21	the 22
+thankful	for 7	to 18
+thanks	for 6	to 16	a 37
+that	he 27	I 35	you 37	they 39	she 40	by 44	the 45	for 48	was 48	we 49	again 50	it 52	is 53	today 54	he'd 57	anymore 57	he's 58	this 58	if 59	isn't 59	with 60	you're 60	I'm 60	would 60
+that'd	be 3
+that'll	happen 12	be 20	work 34
+that's	not 23	a 26	what 28	the 30	why 36	all 41	how 45	going 46	just 47	my 47	something 49	an 49	exactly 50	very 53	one 54	true 55	where 55	really 58	so 58	your 60	enough 60	no 61	right 61	pretty 61
+the	same 52	only 54	first 56	one 56	world 57	door 57	way 59	last 59	time 59	most 60	house 60	best 61	truth 61	police 61	room 62	car 64	party 64	other 65	whole 66	right 66	table 66	next 66	bus 67	window 67
+their	own 37	children 47	parents 51	house 53	way 53	lives 54	car 56	jobs 56	hands 57	rooms 58	minds 58	eyes 60	heads 60	new 60	cars 60	names 61	houses 61	homework 61	mother 62	father 63	country 63	friends 63	dog 63	best 63
+them	to 21	in 38	all 42	a 43	for 44	with 48	that 48	are 49	up 50	on 50	do 51	at 51	out 51	the 52	from 53	and 53	what 54	as 56	into 56	is 57	back 57	about 57	away 58	now 59
+themselves	in 25	to 28	as 39	with 40	and 41	at 41	from 43
+then	I 34	he 35	the 36	you 37	she 44	it 45	they 45	we 45	why 48	went 51	that 52	what 52	go 53	a 53	left 54	I'll 55	it's 57	do 57	we'll 57	got 58
+theory	of 18	is 19
+there	are 19	is 21	was 25	were 34	a 44	any 45	by 45	for 46	in 47	anything 52	will 53	with 53	isn't 54	to 54	on 55	wasn't 57	before 59	aren't 60	and 61	something 61	alone 62	must 62	has 62	at 62
+there'll	be 2
+there's	a 15	no 17	nothing 30	something 35	still 45	any 46	not 47	only 48	an 49	someone 54	one 54	always 55	been 55	anything 58	more 58	some 58	so 59	plenty 62	too 62	nobody 62	just 62	really 64	enough 64	another 64
+therefore	I 22
+these	are 29	days 35	things 41	books 42	two 44	people 46	shoes 48	words 52	flowers 52	pictures 54	problems 56	kinds 58	figs 58	apples 60	clothes 60	questions 61	rules 61	letters 61	trees 62	boxes 62	towels 62	sentences 63	aren't 63	documents 64
+they	were 28	said 36	are 36	didn't 38	don't 42	have 42	say 44	had 45	told 46	want 47	weren't 50	thought 50	can 50	did 51	could 52	wanted 53	aren't 55	need 55	won't 56	will 56	should 57	know 57	wouldn't 58	do 58
+they'd	be 19	do 27	never 31	been 32	like 40	help 41	rather 42	done 42	try 45	call 48	win 48	come 48	wait 51	have 53	go 53
+they'll	be 22	do 22	never 33	get 39	come 40	have 43	win 45	go 46	probably 47	find 47	help 48
+they're	not 27	going 37	all 44	in 47	doing 47	very 49	still 50	ready 53	both 54	a 54	glad 54	trying 55	just 55	looking 56	too 56	supposed 57	planning 57	talking 57	the 58	good 59	always 59	coming 60	on 60	getting 60
+they've	been 19	done 29	never 29	got 34	already 40	lost 44
+thick	and 29	fog 32
+thin	air 23
+thing	to 24	that 27	I 32	you 34	is 35	in 36	about 38	as 39	for 43	we 45	he 50	happened 50	I've 51	you've 53	on 55	at 57	like 57	and 57	was 57	or 57	of 58	every 59	tomorrow 60	she 60
+things	that 29	to 31	are 33	like 39	I 40	in 41	about 43	he 46	have 46	we 46	you 47	were 47	will 47	for 50	at 51	up 53	from 53	on 54	they 54	and 54	she 54	happen 54	as 55	out 55
+think	that 12	I 32	you 35	it's 39	we 39	about 39	of 42	it 43	I'm 47	he 48	this 48	you're 49	that's 50	I'll 51	they 53	the 53	she 55	I'd 56	it'll 57	you'd 57	I've 58	you'll 59	there's 59	he's 59
+thinking	about 8	of 19	that 36	is 46
+thinks	that 11	he 30	he's 34	she 36	it's 41	about 42	she's 43	I 43	I'm 44	of 46	it 47	the 52	we 52	you're 53	this 55	his 57
+third	floor 27	of 29	time 33	grade 37
+thirteen	years 9	when 30
+thirtieth	birthday 3
+thirty	minutes 17	years 17	dollars 23	people 34	days 49
+this	is 22	morning 45	book 47	time 50	afternoon 50	year 50	isn't 53	to 54	week 55	was 56	one 58	sentence 58	problem 58	for 58	evening 58	house 59	way 59	kind 59	place 59	room 59	will 62	car 63	country 63	area 64
+those	who 21	people 39	are 39	days 44	things 44	of 45	shoes 48	two 49	in 49	books 51	guys 52	men 54	words 54	pictures 55	that 56	with 56	were 56	children 57	kinds 58	girls 58	boys 58	around 59	women 61	woods 61
+thou	shalt 18	hast 27	art 31
+though	he 22	I 23	it 30	the 33	she 33	they 38	it's 41	we 42	you 45	he's 46	I'm 46
+thought	that 10	you 28	I 33	it 34	he 35	she 41	of 43	about 45	they 47	I'd 48	we 49	you'd 51	the 53	Alice 57	he'd 57	to 61	this 63	was 63	doing 65	they'd 65	she'd 66	there 69	we'd 71	maybe 72
+thoughts	are 27	and 27	on 30
+thousand	dollars 23	years 30	dinars 31	yen 32	people 34	times 36
+thousands	of 1
+threat	to 7	of 20
+threatened	to 9	by 23
+threatening	to 18
+three	years 22	hours 30	days 30	times 32	months 34	weeks 35	of 41	hundred 42	children 51	minutes 53	more 53	people 55	men 58	or 59	miles 59	books 59	o'clock 60	thousand 60	sons 61	languages 62	dollars 62	different 63	dogs 65	other 65
+threw	the 19	a 21	it 29	up 31	his 34	away 40	her 41	them 44	me 45
+thrilled	to 8
+throat	and 19
+through	the 10	a 30	doing 40	his 41	this 45	it 49	my 50	her 51	with 52	that 54	all 54	to 55	an 56	your 56	their 60	life 62	which 65
+throughout	the 5
+throw	it 27	away 27	the 28	a 30	up 32	this 39	that 39	them 40
+throwing	a 23	up 25
+thrown	out 15	away 25	into 25
+thy	seed 36
+ticket	to 19	for 22	is 32
+tickets	are 19	for 20	to 25
+tidy	up 10
+tie	his 27	a 30	to 30
+tied	up 20	the 23	to 23
+ties	with 10
+tight	schedule 25
+till	the 21	I 30	tomorrow 34	he 36	you 38
+time	to 19	for 32	I 36	you 36	in 36	with 41	that 42	is 44	of 45	we 47	I've 48	do 48	he 49	and 51	ago 52	will 53	on 54	doing 54	does 55	did 55	at 55	when 56	together 56	the 57
+times	a 19	as 33	have 34	in 38	before 40	do 43	when 43	of 44	are 46	did 46	more 46	to 48	and 49	the 49	I 49	that 49	this 51
+tip	of 9
+tired	of 9	to 23	and 34	when 36	from 44	that 45	after 45	today 48	as 48
+title	of 9
+to	do 24	be 33	the 35	go 41	get 45	help 48	see 50	me 51	make 53	know 54	have 54	tell 54	buy 54	take 55	Australia 56	a 56	talk 56	stay 56	you 56	eat 57	leave 57	his 58	come 58	work 58
+today	is 17	I 29	than 36	was 38	because 41	as 42	the 43	we 43	I'm 44	if 45	to 45	and 46	that 48	or 50	will 50	at 51	in 52
+today's	meeting 14	paper 36	exam 39
+together	in 27	for 29	to 32	with 33	and 35	on 36	as 40	at 40	again 44	a 45	every 47	sometime 49	all 50	this 50
+toilet	paper 14	is 26	seat 28
+told	me 6	you 30	him 36	us 39	her 40	them 47	everyone 47	the 48	to 49	everybody 52	that 52	his 55	not 59	anyone 66	a 66	he 70	what 72	my 72	about 73	Isabella 74	Amelia 76	anybody 76	VOA 76	your 79
+toll	on 11
+tomorrow	morning 17	afternoon 27	is 31	night 32	at 32	will 38	evening 40	I 42	if 44	I'll 45	and 46	to 46	or 48	we 51
+tomorrow's	meeting 15
+ton	of 1
+tone	of 13
+tongue	is 20
+tonight's	party 9
+tons	of 1
+too	much 20	late 35	many 38	young 40	long 41	far 42	busy 43	tired 43	old 43	hard 46	fast 47	small 48	big 51	expensive 51	early 51	hot 52	short 53	bad 54	difficult 54	good 55	cold 56	high 56	scared 57	heavy 57
+took	a 19	the 25	off 33	his 34	me 39	out 42	her 43	my 45	place 46	care 46	it 47	him 52	part 53	us 53	an 54	some 54	their 56	over 56	that 57	advantage 57	pictures 60	up 60	one 61	to 62
+tool	for 17
+top	of 8	shelf 32	priority 46
+topic	of 20	is 24
+tore	the 16	up 22
+torn	down 15
+tossed	the 12
+total	of 29
+totally	different 35
+touch	with 15	the 25	it 34	my 36	of 37	me 37	that 40	her 42	anything 42	his 42	your 43
+touched	the 24	by 27	her 29	my 30	his 32
+touching	the 19
+tough	to 27	as 33	guy 34	times 37
+tour	of 17	guide 19
+tourists	in 27	visit 28
+tow	truck 3
+toward	the 11
+towards	the 12	him 33	me 33	his 38	us 40	her 43	a 43
+towel	rack 18	is 22
+towels	are 19
+town	in 28	is 28	of 32	was 38	for 39	where 40	to 40	has 42	hall 45	on 46
+toys	for 25	away 26
+trace	of 10
+traces	of 5
+track	of 12
+trade	with 31
+tradition	of 17
+traffic	accident 18	jam 25	light 33	lights 33	is 36	accidents 37	on 37	was 40
+train	station 26	is 31	was 32	to 34	leaves 41	will 44	for 46	has 49	left 49	had 50	arrived 50	that 51	and 52
+trained	to 20
+trans	people 13	women 22
+transferred	to 7
+transformed	into 10
+transgender	people 11
+translate	this 16	the 26	it 28	a 38	that 38	from 39
+translated	into 14	the 21
+translation	is 16	of 19
+trapped	in 8
+trash	can 20
+travel	to 22	together 29	by 33	around 38	alone 39	with 40	abroad 42	in 42	a 45	on 45
+traveled	to 15	around 27	all 33	together 33
+traveling	by 24	with 27	to 28	in 30	alone 32	around 34
+treat	me 22	you 25
+treated	like 24	as 29	me 31	with 34
+treating	me 17
+treatment	for 17	of 24
+treats	me 16
+tree	is 24	in 28	was 37	and 38	fruits 41	to 43	with 44	that 44
+trees	in 23	are 24	and 34	were 37	on 38	have 40	that 42
+trial	for 23
+tricks	on 13
+tried	to 4	doing 40	not 48	his 50	the 51	it 52	harder 56	on 56	hard 57	that 58	in 58	a 59	everything 59	calling 62	this 66	her 67
+tries	to 3
+trip	to 10	was 37	with 39	in 43
+tripped	and 15
+trouble	with 27	if 36	finding 38	doing 38	for 39	is 39	sleeping 39	getting 40	now 42	to 45	making 45	you 46	breathing 47	understanding 47
+troubled	by 10
+truck	was 28	and 29	driver 30	is 35	to 36
+true	that 15	love 37	to 40	or 44	friend 44	you 47	story 48	of 49	for 49	identity 49
+truly	a 35
+trump	is 15
+trunk	of 7
+trust	you 25	me 26	him 26	her 34	in 36	anyone 36	them 38	the 41	your 44	anybody 44	us 45	that 47	is 48	my 48	people 49	a 50	each 50
+trusted	him 23	her 25	you 27
+truth	is 18	about 30	from 35	and 37	in 37	of 38	to 38	will 39
+try	to 7	doing 31	it 35	not 39	and 42	again 43	this 45	the 52	that 52	something 53	a 55	on 57	harder 58	my 59	new 59	your 61	anything 61	out 64	some 64	as 65
+trying	to 1	not 50	hard 55	very 63
+turkey	is 16
+turn	off 23	the 26	to 29	on 30	out 36	around 40	it 42	up 42	down 42	left 43	in 44	right 44	your 46	into 48	back 48	a 54	of 56
+turned	out 24	off 28	the 29	on 29	into 32	around 33	to 33	his 40	down 41	up 47	and 47	red 49	in 50	away 50	pale 52	a 54	her 54	over 55	it 56	back 57	himself 58
+turning	the 27	into 34
+turns	out 18	into 29
+twelve	years 21
+twenty	years 13	minutes 24
+twice	as 13	a 16	in 36
+twin	brother 12
+two	years 34	hours 39	of 39	days 43	weeks 43	or 48	months 48	people 51	hundred 53	children 54	different 54	men 54	countries 54	are 55	things 57	thousand 58	and 58	brothers 59	daughters 59	sons 59	pieces 60	sisters 60	books 61	cars 61
+type	of 4
+types	of 1
+typical	of 20
+umbrella	with 21	in 24	on 27	is 31
+unable	to 0
+unaware	of 4	that 17
+uncle	is 26	in 30	has 36
+uncomfortable	with 20
+under	the 10	a 31	his 33	control 41	your 45	her 46	my 46	pressure 49	arrest 51	construction 56	thirty 57	that 57	their 57	any 59	an 59
+underneath	the 10
+understand	what 24	why 26	the 28	French 31	that 34	it 35	how 39	you 41	this 42	me 45	a 46	anything 46	what's 46	your 47	everything 48	him 52	each 54	her 54	my 54	his 55	them 57	Berber 59	English 63	any 63
+understanding	of 15	the 27
+understands	French 26	the 28	what 30	that 30	me 31
+understood	what 23	in 25	that 27	the 29	it 36	everything 37	French 38	by 40	why 40
+unemployment	rate 15
+unenthusiastic	about 0
+unfair	to 14
+unfamiliar	with 13
+unfazed	by 0
+unfinished	business 6
+unfortunately	I 17
+unhappy	here 25
+unit	of 11
+universe	is 15
+university	in 28	student 28
+unknown	to 23
+unless	you 13	I 28	he 28	it 33	they 34	we 37
+unlike	the 25
+unlikely	to 10	that 16	do 31
+unlock	the 4
+unlocked	the 6
+unsure	of 12
+until	the 25	he 31	I 31	Monday 34	next 37	you 38	tomorrow 38	October 39	it 40	after 42	she 42	we 43	they 43	now 47	his 51	noon 52	late 54	a 56	yesterday 56	my 57	midnight 58	about 60	at 60	this 60
+unusual	for 22
+unwilling	to 1
+up	to 26	with 29	the 29	in 32	and 37	at 38	a 40	on 41	for 41	his 41	early 45	your 51	from 51	all 51	my 52	late 54	her 55	this 56	by 57	after 58	their 59	so 59	there 59	as 59
+upon	the 16	a 26	him 30	his 37	her 42	them 44	it 44	us 46	you 47	my 47
+ups	and 1
+upset	about 22	with 23	if 30	when 31	by 34
+upside	down 0
+upstairs	to 14	in 24
+urge	to 4
+urgent	need 15
+us	to 22	a 36	what 43	do 43	all 45	that 45	the 46	for 46	in 46	about 47	today 48	know 50	some 52	if 52	with 53	from 54	tomorrow 56	this 56	are 57	how 57	at 57	here 58	is 59	not 59
+use	the 24	a 27	of 30	this 34	it 35	your 37	my 39	to 40	that 45	his 49	some 52	in 54	them 54	their 54	an 56	her 57	for 59	our 61	these 62	trying 63	any 64
+used	to 4	a 42	in 43	the 44	for 47	as 51	his 54	by 57	car 57	this 63	that 64	up 66	it 67	her 70
+useful	to 21	for 23
+useless	to 15
+uses	a 24	the 27	this 37	his 39
+using	the 21	a 24	it 35	this 40	his 41	that 46	my 48
+usually	do 35	eat 37	go 37	get 42	does 43	have 44	take 46	goes 46	doesn't 49	wear 49	the 50	don't 51	eats 52	wears 52	drink 52	gets 53	takes 56	has 56	at 57	buy 57	very 57	a 58	only 58
+vacation	in 19	to 32	with 33
+vacuum	cleaner 9
+vain	to 9
+valid	for 16
+valuable	than 27
+value	of 14	in 28	to 34
+varieties	of 4
+variety	of 2
+vast	majority 25
+vegetables	in 26	are 27	and 29
+vending	machine 2
+verge	of 0
+version	of 3
+very	good 31	well 36	much 38	happy 45	busy 49	long 49	hard 50	nice 51	important 51	difficult 53	beautiful 54	tired 55	often 55	interesting 55	hungry 57	likely 57	angry 58	bad 59	seriously 59	expensive 60	fast 60	cold 60	proud 61	little 61
+victim	of 9
+victims	of 10
+video	games 19	game 29	on 31	is 36	about 36	of 37	to 37
+videos	on 21	about 24
+view	of 12	from 27	is 33	to 34	the 37
+viewed	as 12
+views	on 16
+village	is 25	in 28	of 35	was 38
+violated	the 10
+violation	of 2
+violence	is 24	against 26
+virtue	of 14
+virus	is 23
+vision	of 15
+visit	Australia 26	the 29	us 32	to 35	you 35	me 36	him 37	my 38	her 39	his 40	a 42	our 49	them 49	in 51	Algeria 52	your 52
+visited	the 21	Australia 29	a 32	him 38	his 39	her 40	us 42	me 43
+visiting	his 24	the 29	Australia 31
+vitamin	c 10
+voice	is 28	was 30	of 33	and 41
+voices	in 18
+volleyball	player 17
+volume	of 10
+volunteer	to 14
+volunteered	to 3
+vote	for 8	in 33
+voted	for 9
+vouch	for 0
+vowed	to 13
+vulnerable	to 12
+wait	for 12	until 24	to 30	a 31	here 33	any 40	and 42	till 43	in 45	that 55	outside 56	very 57	so 58	much 58	at 58	long 59	on 60	just 60
+waited	for 9	until 30	a 34	in 35	outside 45	on 46
+waiting	for 4	in 35	to 36	room 46	at 47	outside 47	here 52	on 53	all 55	a 57	so 59
+waits	for 5
+wake	up 7	me 23	him 33	the 34	you 36	her 39
+wakes	up 4
+waking	up 5
+walk	to 27	home 28	in 30	on 35	with 38	away 40	through 43	again 44	every 44	the 45	from 45	around 45	before 48	there 49	a 49	any 50	along 54	after 54	you 55	without 55	into 55	out 55	down 55	by 56
+walked	into 26	out 32	to 33	away 34	in 35	back 35	down 39	home 39	over 40	through 41	up 41	around 41	towards 43	past 45	along 47	on 47	off 51	slowly 52	by 52	across 53	the 54	with 54	for 55	toward 55
+walking	in 29	down 31	around 32	to 36	on 36	towards 36	through 40	along 41	home 43	with 43	back 46	distance 48	up 48	out 48	his 48	for 50	alone 50
+walks	to 26	in 29	with 30
+wall	and 30	with 30	is 30	was 32	of 32
+wallet	was 26	at 27	on 27	and 27	in 28
+walls	of 17	are 26
+wandered	around 18
+wandering	around 13
+wanna	go 24	be 26
+want	to 4	you 36	me 40	a 45	him 55	us 57	it 58	the 59	her 60	this 60	some 60	them 61	that 61	my 63	any 64	anything 66	your 67	anyone 68	something 69	is 69	more 73	one 74	for 74	from 74
+wanted	to 3	me 40	a 45	him 49	her 54	us 59	you 59	them 61	the 62	it 63	was 63	some 63	his 64	something 66	that 67	more 68	this 68	my 69	for 70
+wanting	to 2
+wants	to 3	me 39	a 43	you 45	us 50	him 54	her 55	his 58	it 59	that 60	more 60	the 62	something 63	some 63	them 66	this 70
+war	is 25	in 29	crimes 37	with 38	on 38	and 41	of 42	against 43	was 43	will 44	broke 45	has 45
+warm	and 30	up 33	water 37	in 38	today 39	weather 41
+warmer	than 17
+warmth	of 10	and 15
+warn	you 14	her 24	him 25	them 27
+warned	me 18	you 22	us 33
+was	a 31	the 38	in 42	going 43	very 47	so 53	born 54	just 55	not 55	an 57	too 57	really 57	on 58	still 58	supposed 58	doing 60	looking 60	able 60	at 60	trying 61	planning 61	wearing 61	no 62	afraid 62
+wash	the 17	your 19	my 25	his 28	up 38	their 39	her 39	them 45
+washed	the 16	his 22	her 34	up 35	my 35	their 37	your 37	away 37
+washes	his 10	the 18
+washing	machine 14	the 23	up 32	dishes 32	his 33	your 35	my 37
+wasn't	the 31	able 33	going 38	a 39	very 42	sure 44	in 44	as 47	at 48	supposed 48	surprised 49	planning 49	really 51	there 52	ready 52	happy 53	wearing 53	interested 54	aware 54	expecting 56	allowed 56	afraid 57	here 57	that 60
+waste	of 12	your 28	time 30	any 36	his 40
+wasting	time 17	your 23	my 25	his 27
+watch	the 24	TV 26	a 33	out 34	this 39	that 41	is 41	your 42	television 44	it 48	for 51	over 51	and 52	movies 53	on 53	my 54	his 54	them 55
+watched	the 15	a 23	TV 32	as 41	his 45	that 46	in 46	him 47
+watches	TV 21	the 23
+watching	TV 20	the 23	a 30	television 39	us 43	me 43	him 44	you 45	this 46	baseball 46	his 51	movies 52	it 52
+water	is 28	in 32	and 33	to 37	from 40	on 41	was 42	the 42	for 44	into 52	over 53	left 55	with 55	that 56	of 58	has 58	supply 58	here 58	running 59	bottle 59
+watered	the 8
+watering	the 8
+waters	of 17
+wave	of 13
+waved	at 19	his 23	to 23
+way	to 15	of 32	home 36	you 36	I 36	out 39	too 40	he 45	that 45	back 45	we 49	it 49	in 50	from 52	they 52	for 52	through 52	around 55	she 55	is 56	here 57	things 59	and 59	or 59
+ways	to 10	of 22	that 34
+we	have 30	need 35	were 37	are 38	can 38	should 39	don't 40	had 44	can't 48	could 49	all 49	didn't 50	will 50	must 50	do 50	want 51	know 53	go 54	did 54	went 55	got 55	get 57	won't 58	haven't 58
+we'd	better 17	be 26	like 26	have 37	do 38
+we'll	be 23	have 28	do 37	get 38	go 38	never 38	see 39	find 44	meet 44	need 45	take 46	talk 47	make 48	all 51	leave 52	try 53	ever 54	probably 54	help 54	just 54	stay 56	start 56	miss 57	wait 58
+we're	going 25	not 27	all 37	in 45	here 47	doing 48	still 48	just 49	looking 51	on 51	having 51	trying 51	a 52	very 52	the 52	talking 54	getting 54	waiting 55	supposed 55	ready 56	both 56	out 57	planning 58	really 60
+we've	got 18	been 21	had 38	already 39	done 40	never 43	decided 44	made 46	all 47	seen 48	just 49	asked 49	run 52	come 53	only 53	known 54	lost 54	ever 55	always 57	met 57	spent 58
+weak	to 18
+wealth	of 23
+wear	a 16	the 31	glasses 40	that 40	this 42	to 45	your 48	jeans 50
+wearing	a 10	the 31	his 39	an 47	her 48	my 48	that 51	glasses 52	their 52	jeans 54	black 54	blue 56	shoes 57	sunglasses 57
+wears	a 13	the 33	glasses 37
+weather	is 19	was 31	will 32	forecast 34	today 42	like 43	in 43	permitting 45	has 46	conditions 47	report 48
+website	is 23	for 25
+wedding	ring 22	anniversary 27	dress 31	day 35	is 35
+weed	in 22
+week	in 32	ago 32	to 32	or 35	do 37	after 37	is 40	of 41	for 41	before 42	I 42	and 45	with 46
+weekend	in 22	with 24
+weeks	ago 17	in 28	to 33	of 36	later 39
+weight	of 21	since 32	as 33
+weird	to 35
+welcome	to 7	here 28	in 39
+well	as 16	with 33	in 38	enough 41	known 45	for 46	on 47	at 48	that 49	today 50	and 51	be 51	soon 52	to 52	what 54	done 54	do 54	last 55	aware 55	off 56	together 56	when 57	of 58	is 58
+went	to 10	out 34	back 35	on 37	into 40	home 46	down 49	there 49	through 50	up 51	for 52	in 55	off 55	over 56	by 56	with 57	shopping 57	outside 59	fishing 59	inside 59	straight 59	away 59	swimming 59	wrong 61
+were	you 34	in 42	going 42	a 46	the 47	very 48	both 49	supposed 53	all 53	not 54	planning 55	able 55	so 57	doing 58	there 58	here 58	really 58	just 58	still 58	on 58	born 59	no 59	looking 59	talking 60
+weren't	you 31	going 32	supposed 36	able 37	the 42	planning 42	sure 45	here 45	very 46	at 47	they 47	in 48	ready 49	for 50	there 50	so 51	afraid 52	any 52	happy 52	allowed 53	really 54	injured 55	coming 55	surprised 56
+west	of 14
+western	Sahara 12
+wet	and 29
+whales	are 14
+what	I 32	he 33	you 33	is 36	do 36	happened 37	are 38	to 39	she 41	was 41	did 42	we 42	they 42	a 44	time 45	kind 47	the 49	does 50	would 51	you're 52	it 53	makes 56	I'm 56	he's 58
+what'll	happen 10	you 14	we 29
+what're	you 4	the 22
+what's	the 17	your 23	going 27	wrong 37	happening 39	that 40	in 42	this 44	a 45	on 50	up 52	something 52	happened 53	so 56	it 56	right 60	best 60	he 61	important 64	causing 64	all 64	his 64	with 65	written 65
+whatever	you 17	he 23	it 30	she 31	they 33	I 33	happens 38	we 38	is 44	the 48
+when	I 21	he 25	you 29	the 34	she 36	they 39	did 39	we 41	it 42	was 43	will 46	you're 47	do 49	are 51	I'm 52	a 53	is 55	he's 56	it's 57	does 58	people 61	his 61	my 62	they're 63
+when's	the 8
+whenever	I 16	he 20	you 22	she 32	they 35	we 40
+where	did 24	is 30	I 32	he 32	are 33	you 36	the 37	do 37	to 40	can 41	she 42	we 43	they 43	it 47	does 49	were 50	have 55	will 56	was 57	there 57	my 57	would 58	his 59	should 59
+where's	the 9	my 21	your 21
+wherever	you 13	he 20	I 25	she 29	they 29
+whether	or 18	you 29	I 29	he 30	we 35	to 35	the 39	she 40	they 40	it's 42	it 43	this 51	I'll 52
+which	is 28	one 35	he 40	the 42	I 42	was 42	of 44	are 45	way 47	they 49	do 49	we 51	has 52	you 52	had 54	she 55	would 56	means 56	can 57	were 58	it 59	to 60	will 61	a 61
+while	I 28	he 32	the 34	you 35	I'm 38	she 39	we 43	you're 43	they 46	to 49	in 49	ago 50	since 51	he's 51	others 54	it 55	we're 55	his 55	eating 55	longer 56	playing 56	it's 56	watching 56	driving 57
+whipped	cream 9
+whispered	something 13
+white	and 37	wine 38	as 41	dress 43	man 47	shirt 49	people 49
+who	did 34	was 37	is 37	told 39	are 40	can 42	has 46	had 47	do 48	knows 49	doesn't 51	will 51	would 52	I 52	have 53	wants 53	gave 53	does 54	didn't 55	were 55	you 56	taught 56	stole 57	he 57
+who'll	be 21	do 22
+who's	going 25	the 25	that 32	your 32	supposed 35	in 42	been 44	this 48	coming 48	a 49	not 53
+whoever	wants 27
+whole	life 31	day 33	world 33	thing 34	time 35	family 42	truth 43	lot 45	story 45	night 47	of 48	week 48	body 50	house 52	bottle 53	town 54	city 54	new 55	class 56	situation 56	village 57	month 57
+whom	I 22	you 31	he 31	did 32	are 34	we 37	she 37	the 37
+whose	name 39	car 43	is 44	father 45
+why	don't 23	are 28	do 28	did 29	is 35	didn't 35	I 36	you 39	he 40	does 40	would 43	she 44	they 49	should 49	can't 50	we 51	aren't 53	doesn't 53	not 54	I'm 57	the 59	were 59	isn't 59	was 59
+wide	open 21	awake 27	range 27	variety 32	and 32
+widely	used 22
+wife	is 22	and 26	was 35	to 42	has 46	in 47	died 47	of 48	for 48	left 51	doesn't 52
+wild	animals 21
+will	be 18	you 34	do 39	have 43	never 43	not 44	come 44	probably 45	go 48	get 48	take 50	help 54	likely 55	make 57	it 57	the 58	always 58	win 59	tell 59	find 59	soon 59	give 60	happen 60	we 60
+willing	to 0
+willingness	to 1
+win	the 11	this 31	a 33	or 41	again 41
+wind	is 25	blew 29	was 34	and 38	blows 43
+window	and 24	open 27	to 30	was 37	of 39	is 39
+windows	open 23	are 25	were 25	and 29
+windshield	is 24	crack 25	chips 30	bullseye 32
+wine	is 25	and 31	with 38	for 38	in 39	by 41	to 42
+winked	at 3
+winning	the 13
+winter	is 27	in 36
+wipe	the 16	your 22
+wiped	the 17	his 17	out 21
+wisdom	is 19	teeth 21	of 28
+wise	to 17	man 24
+wish	I 13	that 24	you 27	to 30	I'd 34	you'd 40	we 41	for 48	it 51	they 53	my 53	there 53	is 55	he 58	the 60	we'd 60	Adriano 60
+wished	he 16	that 16	she 25	they 28	to 35	you 41	for 44	he'd 45
+wishes	he 17	to 17	she 29	for 30
+with	the 28	a 29	you 33	his 33	him 35	her 35	me 36	us 37	my 42	that 46	your 46	this 49	them 49	it 53	their 55	an 57	all 58	each 59	some 64	one 66	what 66	our 67	people 67	someone 68
+within	the 17	a 21	walking 42
+without	a 27	you 36	any 38	your 40	saying 41	the 44	me 46	him 46	some 47	her 47	my 47	his 47	being 50	our 51	thinking 54	an 55	water 55	permission 57	having 57	sugar 58	hesitation 58	even 58	asking 59	help 59
+witnessed	the 12
+woke	up 3	me 41
+woken	up 3
+woman	is 26	in 33	who 35	was 37	I 42	of 42	that 44	with 44	to 44	and 45	has 47	he 49	from 52	on 52	named 52	like 53
+women	are 23	in 33	and 34	who 36	like 37	to 42	have 43	don't 45	were 47	love 50
+won	the 9	a 25	first 43	by 44	an 45
+won't	be 17	do 29	let 40	likely 41	go 41	you 43	tell 43	have 43	get 45	come 47	help 51	happen 52	ever 52	need 53	want 55	leave 55	take 55	win 56	like 56	make 57	stop 58	find 58	give 58	believe 58
+wonder	if 14	whether 14	why 24	what 28	how 37	where 44	who 45	when 54	what's 58	that 64
+wondered	why 17	what 18	if 20	how 28	whether 30	where 33	who 38
+wonderful	time 29
+wondering	if 12	what 24	whether 25	why 29
+wood	is 27	and 30
+woods	to 30
+word	for 29	of 30	is 32	in 33	with 37	that 40	to 40	and 49	on 51	processor 52	order 52	about 53	you 53	has 53	means 53
+words	are 30	in 31	to 34	of 37	that 38	and 39	were 44	can 45	for 46	with 49	have 49	from 50
+wore	a 9	the 37	an 38	his 43
+work	in 31	for 32	on 34	with 35	at 37	to 38	is 40	out 42	as 42	hard 44	today 44	together 45	here 46	and 47	by 48	of 51	that 52	late 52	tomorrow 54	harder 55	this 55	has 57	every 57	was 59
+worked	hard 28	in 28	for 29	at 30	as 31	with 34	out 37	on 37	together 41	up 44	all 45	very 47	here 48	there 48	so 49	a 49	until 52
+workers	are 24	to 34
+working	on 23	in 28	for 29	with 31	here 34	at 35	hard 37	as 38	out 45	all 47	together 49	to 49	there 51	late 51	today 54	from 56	very 56	too 57	now 58	alone 58
+works	in 23	at 24	as 26	for 27	on 38	of 40	with 40	hard 41	out 47	here 49	from 50	the 51
+world	is 22	of 38	to 40	are 44	would 45	in 46	and 46	was 47	has 47	will 47	that 48	peace 49	with 51	where 51	as 51	for 53	without 54	a 55	record 57	around 57
+world's	largest 24	most 25
+worn	out 9	a 26
+worried	about 5	that 28	sick 41
+worries	about 13	me 20
+worry	about 3	too 38	so 45
+worrying	about 5
+worse	than 10	and 30	for 35
+worst	thing 29	of 30	enemy 34	nightmare 38
+worth	it 24	the 26	a 30	more 36	doing 38	reading 40	of 41	visiting 44	living 45	considering 46
+worthy	of 4
+would	be 17	you 23	have 33	like 35	do 37	never 42	not 50	happen 52	it 52	help 53	come 54	want 54	go 56	make 56	probably 58	take 59	I 59	rather 60	get 60	say 61	let 61	ever 62	really 62	win 62
+would've	been 20	done 21	liked 39	told 42	gone 43	helped 43	come 44	thought 45	never 45	happened 47	let 48	stayed 49
+wouldn't	be 19	do 25	have 29	want 37	let 38	tell 43	like 44	go 45	enjoy 50	win 50	mind 51	you 51	say 52	cry 53	help 53	it 55	allow 55	likely 56	eat 57	take 58	come 59	hurt 59	get 59	even 59
+wounded	in 14
+wrapped	in 20	the 22	around 27	up 28
+write	a 23	to 28	in 36	the 37	your 39	it 39	this 40	down 40	with 42	that 44	about 45	me 46	his 49	an 50	letters 50	on 51	songs 51	you 53	my 54	something 55	them 56
+writer	is 20
+writes	to 24	in 32
+writing	a 18	the 32	in 33	is 38	this 38	to 39	an 41	letters 46	something 46
+written	in 18	by 27	a 30	on 33	to 34	the 42	with 47
+wrong	with 15	way 32	to 34	about 37	number 43	side 47	place 47	time 48	bus 48	thing 49	train 50	in 51	direction 51	person 52	turn 53	and 53
+wrote	a 17	the 29	this 31	to 32	down 38	that 38	about 41	it 42	his 43	in 44	an 45	me 47	her 49	something 50
+year	in 32	ago 33	is 34	of 35	old 40	to 40	and 41	round 42	after 43	for 43	I 45	was 46	has 48	on 48	than 48	as 49	at 49	since 50	or 51	that 51	later 51	before 51	the 52
+years	ago 16	old 17	of 32	in 37	since 39	older 40	younger 43	to 44	have 46	later 49	before 51	now 51	after 52	and 55	for 56	from 59	is 64
+yell	at 5
+yelled	at 6
+yelling	at 8
+yellow	and 33
+yes	or 14
+yesterday	I 23	was 24	afternoon 26	morning 29	that 34	evening 36	and 39	is 44	we 45	in 46
+yesterday's	meeting 17
+yet	know 29	been 31	to 34	told 35	done 37	finished 47	I 50	another 51	he 52	again 53
+you	have 38	know 40	think 40	want 40	to 43	don't 43	can 44	should 44	are 46	were 46	like 47	need 49	do 50	can't 52	really 54	ever 54	get 54	didn't 55	a 56	going 57	said 58	must 58	tell 58	see 58
+you'd	better 19	be 23	like 30	do 36	never 40	want 44	have 46	come 46	asked 51	help 52	told 53	been 54	already 54	win 55	let 55	make 56	understand 56	tell 56	enjoy 56	look 57	get 57	stop 58	think 58
+you'll	be 20	have 27	get 32	never 33	find 38	do 38	need 40	see 44	come 47	like 48	regret 52	go 53	miss 53	soon 53	feel 53	catch 54	enjoy 54	help 54	understand 54	make 54	probably 55	learn 60	end 61	just 61
+you're	not 26	a 30	the 34	going 35	doing 45	in 47	here 50	very 50	so 52	right 52	just 53	looking 53	too 53	really 55	my 55	still 55	being 56	always 57	saying 58	wrong 58	talking 58	supposed 58	all 59	planning 59
+you've	got 19	been 24	done 31	never 39	ever 40	made 44	already 46	always 48	had 48	just 49	seen 50	lost 51	asked 54	finished 54	heard 55	given 56	learned 57	come 57	changed 58	gone 58	told 59	said 60	become 60	only 61
+young	people 25	to 26	man 26	and 33	woman 38	as 39	men 41	girl 42	lady 43	children 46	age 46	for 50	girls 54	women 55	boy 56	couple 57
+younger	than 8	brother 22	sister 27
+youngest	of 24	daughter 25
+your	own 48	favorite 49	life 52	help 52	name 52	father 53	parents 53	mother 54	car 54	house 55	hands 56	mind 56	eyes 57	friends 58	room 59	family 59	wife 59	dog 60	brother 60	time 60	friend 61	opinion 61	children 61	head 61
+yours	is 13
+yourself	to 26	a 30	in 31	and 37	with 37	at 43	for 45	up 47
+yourselves	to 24
+youth	is 23
+zipped	up 5
+zodiac	sign 7
+zoo	with 16
