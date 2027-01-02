@@ -20,7 +20,7 @@ static id ModeOf(id me, SEL at) { return Mode(); }
 @interface Note : UITextView
 @end
 @implementation Note
-- (UITextInputMode *)textInputMode { return Mode(); }
+- (UITextInputMode *)textInputMode { return NSProcessInfo.processInfo.environment[@"FREE"] ? [super textInputMode] : Mode(); }
 @end
 
 @interface Root : UIViewController <WKNavigationDelegate, PHPickerViewControllerDelegate>
@@ -49,6 +49,16 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   plainNote.spellCheckingType = UITextSpellCheckingTypeNo;
   plainNote.backgroundColor = UIColor.darkGrayColor;
   [self.view addSubview:plainNote];
+  UIButton *photos = [UIButton buttonWithType:UIButtonTypeSystem];
+  photos.frame = CGRectMake(330, 130, 100, 50);
+  [photos setTitle:@"photos" forState:UIControlStateNormal];
+  [photos addTarget:self action:@selector(openPhotos) forControlEvents:UIControlEventTouchUpInside];
+  [self.view addSubview:photos];
+  UIButton *close = [UIButton buttonWithType:UIButtonTypeSystem];
+  close.frame = CGRectMake(330, 190, 100, 50);
+  [close setTitle:@"close" forState:UIControlStateNormal];
+  [close addTarget:self action:@selector(closeKeys) forControlEvents:UIControlEventTouchUpInside];
+  [self.view addSubview:close];
   [NSNotificationCenter.defaultCenter addObserverForName:UIKeyboardDidChangeFrameNotification object:nil queue:nil usingBlock:^(NSNotification *n) {
     CGRect f = [n.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue];
     printf("FRAME %.1f %.1f\n", f.origin.y, f.size.height); fflush(stdout);
@@ -74,12 +84,20 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   }
   Class quiet = objc_allocateClassPair(base, "LabContent_SwizzleHelperWK", 0);
   if (plain) class_addMethod(quiet, @selector(inputAccessoryView), (IMP)NoBar, "@@:");
-  class_addMethod(quiet, @selector(textInputMode), (IMP)ModeOf, "@@:");
+  if (!NSProcessInfo.processInfo.environment[@"FREE"]) class_addMethod(quiet, @selector(textInputMode), (IMP)ModeOf, "@@:");
   objc_registerClassPair(quiet);
   object_setClass(content, quiet);
   for (UITextInputMode *mode in UITextInputMode.activeInputModes) printf("MODE %s\n", [[mode valueForKey:@"identifier"] UTF8String]);
+  if (NSProcessInfo.processInfo.environment[@"FREE"]) { printf("READY\n"); fflush(stdout); return; }
   steps = [NSProcessInfo.processInfo.environment[@"STEPS"] componentsSeparatedByString:@" "];
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:0]; });
+}
+- (void)closeKeys { [self.view endEditing:YES]; }
+- (void)openPhotos {
+  PHPickerViewController *picker = [[PHPickerViewController alloc] initWithConfiguration:[PHPickerConfiguration new]];
+  picker.delegate = self;
+  [self presentViewController:picker animated:YES completion:nil];
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self dismissViewControllerAnimated:YES completion:nil]; });
 }
 - (void)run:(NSUInteger)at {
   if (at >= steps.count) { printf("END\n"); fflush(stdout); return; }

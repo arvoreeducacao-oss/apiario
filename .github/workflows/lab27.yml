@@ -11,6 +11,7 @@ jobs:
       matrix:
         include:
           - { runner: xcode-27, system: iOS-27-2, phone: iPhone 18 Pro Max, name: "27" }
+          - { runner: macos-26, system: iOS-26, phone: iPhone 17 Pro Max, name: "26" }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -27,7 +28,9 @@ jobs:
           U=$(xcrun simctl list devices available -j | jq -r --arg s "$SYSTEM" --arg p "$PHONE" '.devices | to_entries | map(select(.key|test($s))) | .[].value[] | select(.name==$p) | .udid' | head -1)
           echo "U=$U" >> "$GITHUB_ENV"
           xcrun simctl boot "$U"
+          (brew install cameroncooke/axe/axe > axe.log 2>&1; axe --version || tail -5 axe.log) & B=$!
           bash lab/build.sh "$RUNNER_TEMP/out"
+          wait $B || true
           clang -fobjc-arc -Wno-everything -framework Foundation lab/hw.m -o "$RUNNER_TEMP/hw"
           xcrun simctl bootstatus "$U" -b | tail -1
           "$RUNNER_TEMP/hw" "$U" "$(xcode-select -p)" | tail -1
