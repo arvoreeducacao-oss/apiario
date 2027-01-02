@@ -10,13 +10,19 @@ final class ShareViewController: UIViewController {
     openApp: { [weak self] in await self?.openApp() ?? false },
     close: { [weak self] in self?.extensionContext?.completeRequest(returningItems: nil) }
   )
+  private let stage = Stage()
   private var appeared = false
   private var waiting: [CheckedContinuation<Void, Never>] = []
+
+  override func loadView() {
+    stage.onWindow = { [weak self] in self?.arrived() }
+    view = stage
+  }
 
   override func viewDidLoad() {
     super.viewDidLoad()
     overrideUserInterfaceStyle = .dark
-    view.backgroundColor = .clear
+    view.backgroundColor = UIColor(Look.card)
 
     let sheet = UIHostingController(rootView: ShareSheet(model: model))
     sheet.view.backgroundColor = .clear
@@ -31,7 +37,10 @@ final class ShareViewController: UIViewController {
     ])
     sheet.didMove(toParent: self)
     Task { await model.start() }
-    Task { await model.showIfSlow() }
+    Task {
+      await model.showIfSlow()
+      announce()
+    }
   }
 
   override func viewDidAppear(_ animated: Bool) {
@@ -40,11 +49,7 @@ final class ShareViewController: UIViewController {
       return
     }
     appeared = true
-    if model.shows {
-      UIAccessibility.post(notification: .screenChanged, argument: nil)
-    }
-    waiting.forEach { $0.resume() }
-    waiting = []
+    announce()
   }
 
   override func viewDidDisappear(_ animated: Bool) {
@@ -52,15 +57,26 @@ final class ShareViewController: UIViewController {
     model.cancel()
   }
 
-  private func onScreen() async {
-    guard !appeared else {
+  private func announce() {
+    if appeared, model.shows {
+      UIAccessibility.post(notification: .screenChanged, argument: nil)
+    }
+  }
+
+  private func arrived() {
+    waiting.forEach { $0.resume() }
+    waiting = []
+  }
+
+  private func inWindow() async {
+    guard stage.window == nil else {
       return
     }
     await withCheckedContinuation { waiting.append($0) }
   }
 
   private func openApp() async -> Bool {
-    await onScreen()
+    await inWindow()
     guard let app = application(), let door = URL(string: "\(AppSettings.scheme)://share") else {
       return false
     }
@@ -78,5 +94,16 @@ final class ShareViewController: UIViewController {
       responder = current.next
     }
     return nil
+  }
+}
+
+private final class Stage: UIView {
+  var onWindow: (() -> Void)?
+
+  override func didMoveToWindow() {
+    super.didMoveToWindow()
+    if window != nil {
+      onWindow?()
+    }
   }
 }
