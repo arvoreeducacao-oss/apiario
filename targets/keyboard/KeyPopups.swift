@@ -82,6 +82,7 @@ final class AlternatesView: UIView {
   private static let tall: CGFloat = 68
   private static let least: CGFloat = 44
   private static let lift: CGFloat = 5
+  private static let cover: CGFloat = 14
 
   private let each: CGFloat
   private let slots: AlternateSlots
@@ -97,9 +98,10 @@ final class AlternatesView: UIView {
     slots = AlternateSlots(
       count: options.count, each: each, inset: Self.inset, over: key, width: width, margin: 4
     )
-    let isAbove = key.minY - Self.lift - ceiling >= Self.least
-    let top = isAbove ? max(key.minY - Self.lift - Self.tall, ceiling) : key.maxY + Self.lift
-    let height = isAbove ? key.minY - Self.lift - top : Self.tall
+    let bottom = max(key.minY - Self.lift, ceiling + Self.least)
+    let isAbove = bottom <= key.minY + Self.cover
+    let top = isAbove ? max(bottom - Self.tall, ceiling) : key.maxY + Self.lift
+    let height = isAbove ? bottom - top : Self.tall
     let pad = height < Self.tall ? 4 : Self.inset
     labels = options.map { _ in UILabel() }
     super.init(frame: CGRect(
