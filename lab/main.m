@@ -1,0 +1,139 @@
+#import <UIKit/UIKit.h>
+#import <WebKit/WebKit.h>
+#import <PhotosUI/PhotosUI.h>
+#import <objc/runtime.h>
+
+static BOOL wantsOurs = NO;
+static BOOL plain = YES;
+static id Mode(void) {
+  for (UITextInputMode *mode in UITextInputMode.activeInputModes) {
+    NSString *name = [mode valueForKey:@"identifier"];
+    if ([name containsString:@"northwind"] == wantsOurs && ![name containsString:@"emoji"]) return mode;
+  }
+  return nil;
+}
+static id NoBar(id me, SEL at) { return nil; }
+static id ModeOf(id me, SEL at) { return Mode(); }
+
+@interface Note : UITextView
+@end
+@implementation Note
+- (UITextInputMode *)textInputMode { return Mode(); }
+@end
+
+@interface Root : UIViewController <WKNavigationDelegate, PHPickerViewControllerDelegate>
+@end
+@implementation Root {
+  WKWebView *page;
+  Note *note;
+  NSArray *steps;
+}
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  self.view.backgroundColor = UIColor.blackColor;
+  self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+  page = [[WKWebView alloc] initWithFrame:self.view.bounds];
+  page.navigationDelegate = self;
+  page.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
+  [self.view addSubview:page];
+  note = [[Note alloc] initWithFrame:CGRectMake(20, 400, 300, 60)];
+  [self.view addSubview:note];
+  [NSNotificationCenter.defaultCenter addObserverForName:UIKeyboardDidChangeFrameNotification object:nil queue:nil usingBlock:^(NSNotification *n) {
+    CGRect f = [n.userInfo[UIKeyboardFrameEndUserInfoKey] CGRectValue];
+    printf("FRAME %.1f %.1f\n", f.origin.y, f.size.height); fflush(stdout);
+  }];
+  [page loadHTMLString:@"<meta name=viewport content='width=device-width'><body style='background:#111;color:#eee;padding-top:90px;font:16px sans-serif'><input id=s type=search autocomplete=off autocorrect=off spellcheck=false placeholder=Search><br><br><textarea id=t rows=1 autocomplete=off placeholder=talk></textarea><br><br><input id=p type=text>" baseURL:[NSURL URLWithString:@"https://northwind.example/"]];
+}
+- (UIView *)content {
+  for (UIView *v in page.scrollView.subviews) if ([NSStringFromClass(v.class) hasPrefix:@"WK"]) return v;
+  return nil;
+}
+- (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation {
+  UIView *content = [self content];
+  Class base = content.class;
+  SEL focus = sel_getUid("_elementDidFocus:userIsInteracting:blurPreviousNode:activityStateChanges:userObject:");
+  Method method = class_getInstanceMethod(base, focus);
+  IMP original = method_getImplementation(method);
+  method_setImplementation(method, imp_implementationWithBlock(^void(id me, void *a, BOOL b, BOOL c, BOOL d, id e) {
+    ((void (*)(id, SEL, void *, BOOL, BOOL, BOOL, id))original)(me, focus, a, YES, c, d, e);
+  }));
+  Class quiet = objc_allocateClassPair(base, "LabContent_SwizzleHelperWK", 0);
+  if (plain) class_addMethod(quiet, @selector(inputAccessoryView), (IMP)NoBar, "@@:");
+  class_addMethod(quiet, @selector(textInputMode), (IMP)ModeOf, "@@:");
+  objc_registerClassPair(quiet);
+  object_setClass(content, quiet);
+  steps = [NSProcessInfo.processInfo.environment[@"STEPS"] componentsSeparatedByString:@" "];
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:0]; });
+}
+- (void)run:(NSUInteger)at {
+  if (at >= steps.count) { printf("END\n"); fflush(stdout); return; }
+  NSArray *parts = [steps[at] componentsSeparatedByString:@":"];
+  NSString *what = parts[0], *arg = parts.count > 1 ? parts[1] : @"";
+  double wait = 2.2;
+  if ([what isEqual:@"apple"] || [what isEqual:@"ours"]) {
+    wantsOurs = [what isEqual:@"ours"];
+    if ([arg isEqual:@"note"]) [note becomeFirstResponder];
+    else { [[self content] becomeFirstResponder]; [page evaluateJavaScript:[NSString stringWithFormat:@"document.getElementById('%@').focus()", arg] completionHandler:nil]; }
+    wait = 3.5;
+  } else if ([what isEqual:@"blur"]) {
+    [page evaluateJavaScript:@"document.activeElement.blur()" completionHandler:nil];
+    [self.view endEditing:YES];
+  } else if ([what isEqual:@"text"]) {
+    [page evaluateJavaScript:[NSString stringWithFormat:@"document.execCommand('insertText',false,'%@')", @"Empty States ali "] completionHandler:nil];
+  } else if ([what isEqual:@"photos"]) {
+    PHPickerViewController *picker = [[PHPickerViewController alloc] initWithConfiguration:[PHPickerConfiguration new]];
+    picker.delegate = self;
+    [self presentViewController:picker animated:YES completion:nil];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self dismissViewControllerAnimated:YES completion:nil]; });
+    wait = 3.5;
+  }
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(wait * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    printf("SHOT %02lu-%s\n", (unsigned long)at, [steps[at] stringByReplacingOccurrencesOfString:@":" withString:@"-"].UTF8String);
+    [self tell];
+    fflush(stdout);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:at + 1]; });
+  });
+}
+- (void)picker:(PHPickerViewController *)picker didFinishPicking:(NSArray<PHPickerResult *> *)results {}
+- (void)tell {
+  NSArray *windows = [UIWindow performSelector:sel_getUid("allWindowsIncludingInternalWindows:onlyVisibleWindows:") withObject:@YES withObject:@NO];
+  for (UIWindow *window in windows) {
+    if (window == self.view.window) continue;
+    [self walk:window depth:0];
+  }
+}
+- (void)walk:(UIView *)view depth:(int)depth {
+  if (depth > 9) return;
+  CGRect f = [view convertRect:view.bounds toView:nil];
+  printf("  %*s%s y=%.1f h=%.1f hid=%d a=%.1f\n", depth, "", NSStringFromClass(view.class).UTF8String, f.origin.y, f.size.height, view.hidden, view.alpha);
+  for (UIView *child in view.subviews) [self walk:child depth:depth + 1];
+}
+@end
+
+@interface App : UIResponder <UIApplicationDelegate>
+@property(nonatomic, strong) UIWindow *window;
+@end
+@implementation App
+- (BOOL)application:(UIApplication *)app didFinishLaunchingWithOptions:(NSDictionary *)options {
+  plain = ![NSProcessInfo.processInfo.environment[@"BAR"] isEqual:@"1"];
+  return YES;
+}
+- (UISceneConfiguration *)application:(UIApplication *)app configurationForConnectingSceneSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
+  UISceneConfiguration *c = [[UISceneConfiguration alloc] initWithName:nil sessionRole:session.role];
+  c.delegateClass = NSClassFromString(@"Scene");
+  return c;
+}
+@end
+@interface Scene : UIResponder <UIWindowSceneDelegate>
+@property(nonatomic, strong) UIWindow *window;
+@end
+@implementation Scene
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
+  self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
+  self.window.rootViewController = [Root new];
+  [self.window makeKeyAndVisible];
+}
+@end
+int main(int argc, char **argv) {
+  @autoreleasepool { return UIApplicationMain(argc, argv, nil, @"App"); }
+}
