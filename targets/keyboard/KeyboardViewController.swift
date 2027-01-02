@@ -84,7 +84,7 @@ final class KeyboardViewController: UIInputViewController {
       chain.append(String(format: "%@ %.1f+%.1f", String(describing: type(of: now)), now.frame.minY, now.bounds.height))
       at = now.superview
     }
-    let text = "ROOM \(when) const=\(height?.constant ?? 0) safe=\(view.safeAreaInsets.top)/\(view.safeAreaInsets.bottom) screen=\(view.window?.screen.bounds.height ?? 0) modes=\(UITextInputMode.activeInputModes.count) primary=\(primaryLanguage ?? "-") auto=\(textDocumentProxy.autocorrectionType?.rawValue ?? -1) pred=\(textDocumentProxy.inlinePredictionType?.rawValue ?? -1) type=\(textDocumentProxy.keyboardType?.rawValue ?? -1) | " + chain.joined(separator: " < ")
+    let text = "ROOM \(when) const=\(height?.constant ?? 0) safe=\(view.safeAreaInsets.top)/\(view.safeAreaInsets.bottom) screen=\(view.window?.screen.bounds.height ?? 0) modes=\(UITextInputMode.activeInputModes.count) primary=\(primaryLanguage ?? "-") auto=\(textDocumentProxy.autocorrectionType?.rawValue ?? -1) type=\(textDocumentProxy.keyboardType?.rawValue ?? -1) | " + chain.joined(separator: " < ")
     Logger(subsystem: "northwind.lab", category: "room").notice("\(text, privacy: .public)")
   }
 
