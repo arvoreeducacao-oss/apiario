@@ -6,7 +6,6 @@ import android.os.Looper
 import android.os.SystemClock
 import androidx.annotation.StringRes
 import java.util.concurrent.Executors
-import kotlin.math.sin
 
 private const val SHORTEST_MS = 400L
 private const val BEAT_MS = 80L
@@ -54,7 +53,7 @@ class Dictation(
     get() = if (isDemo) SystemClock.elapsedRealtime() - demoStartedAt else ear.elapsedMs
 
   private val level: Float
-    get() = if (isDemo) 0.35f + 0.25f * sin(elapsedMs / 200f) else ear.level
+    get() = if (isDemo) 0f else ear.level
 
   private val beat = object : Runnable {
     override fun run() {

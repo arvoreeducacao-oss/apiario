@@ -176,7 +176,7 @@ private struct ListeningView: View {
       } else {
         wave
         if dictation.isDemo {
-          Text("Na demonstração, o microfone fica desligado.")
+          Text("Demonstração: o microfone está desligado, e o texto é um exemplo.")
             .font(.system(size: 15))
             .multilineTextAlignment(.center)
             .opacity(0.7)

@@ -110,10 +110,7 @@ final class Dictation: ObservableObject {
   private func pretend() async {
     let start = Date.now
     levels = [Double](repeating: 0, count: Self.bars)
-    await follow {
-      let time = Date.now.timeIntervalSince(start)
-      return (time, 0.35 + 0.25 * sin(time * 5))
-    }
+    await follow { (Date.now.timeIntervalSince(start), 0) }
   }
 
   private func follow(_ sound: () -> (time: TimeInterval, level: Double)) async {
