@@ -1,6 +1,8 @@
 import { type Ref, useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   type ScrollViewInstance,
@@ -125,7 +127,8 @@ export function DemoTool({ ref, tool, address, onReady, onBackground, onLeave }:
   };
 
   return (
-    <View
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
       onLayout={() => {
         onBackground(tool, colors.bar);
         onReady(tool);
@@ -202,7 +205,7 @@ export function DemoTool({ ref, tool, address, onReady, onBackground, onLeave }:
           onSend={send}
         />
       ) : null}
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
