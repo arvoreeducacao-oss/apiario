@@ -4,7 +4,7 @@ On the iPhone, the app brings a keyboard that types and also writes what the per
 
 ## The keyboard
 
-- It lives in `targets/keyboard`. The person adds it once in the settings of the iPhone, turns on full access and reaches it by the globe key. The setup is in Settings, Ditado, in `src/dictation/DictationPanel.tsx`.
+- It lives in `targets/keyboard`. The person adds it once in the settings of the iPhone, turns on full access and reaches it by the globe key. The setup is in Settings, Ditado, in `src/dictation/DictationPanel.tsx`. iOS does not tell the app that full access is on. The keyboard writes it down each time it opens, and the setup looks for it every second.
 - It looks like the keyboard of the iPhone. The measures in `KeyStyle.swift`, `KeyPopups.swift` and the table in `KeyGlyph` come from screenshots of iOS 26, at 402 and 440 points wide. Before iOS 26 the keys follow the older look: gray action keys and words on the space and return keys.
 - The keyboard of the system writes with SF Compact, which other apps cannot use. `KeyFace` narrows the system font, and gives it a little more weight, until each letter and sign matches.
 - iOS does not give a keyboard the touches that land on a transparent point. The whole keyboard has a background nobody can see, so the gaps between the keys and the gaps of the mark work too.

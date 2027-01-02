@@ -23,6 +23,6 @@ describe("what is still missing to dictate", () => {
       openAccess: false,
       signedIn: true,
     });
-    expect(steps[2]?.detail).toContain("abra o teclado uma vez");
+    expect(steps[2]?.detail).toContain("escolha ZumZum");
   });
 });

@@ -19,7 +19,7 @@ export function dictationSteps({ microphone, keyboard, openAccess }: DictationSt
       detail: openAccess
         ? "Permitido"
         : keyboard
-          ? "Ligue em Teclados e abra o teclado uma vez aqui embaixo"
+          ? "Com ele ligado, segure o globo aqui embaixo e escolha ZumZum"
           : "Ligue em Teclados, junto com o ZumZum",
       done: openAccess,
     },

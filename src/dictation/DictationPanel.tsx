@@ -25,6 +25,8 @@ import { dictationSteps } from "./steps";
 const CHECK =
   "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z";
 
+const LOOK_EVERY = 1000;
+
 const NOTHING: DictationState = {
   microphone: "undetermined",
   keyboard: false,
@@ -71,6 +73,14 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
     });
     return () => subscription.remove();
   }, [look]);
+
+  useEffect(() => {
+    if (ready) {
+      return;
+    }
+    const timer = setInterval(look, LOOK_EVERY);
+    return () => clearInterval(timer);
+  }, [look, ready]);
 
   return (
     <Panel
@@ -124,8 +134,6 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
             <TextInput
               accessibilityLabel="Texto para experimentar o ditado"
               multiline
-              onChangeText={look}
-              onFocus={look}
               placeholder="Segure o globo do teclado, escolha ZumZum e toque no símbolo dele, no canto de cima"
               placeholderTextColor={colors.textFaint}
               style={styles.field}
