@@ -13,7 +13,14 @@ struct KeyboardView: View {
         ListeningView(dictation: dictation)
       case .idle, .stuck:
         if typist.isPickingEmoji {
-          EmojiPad(typist: typist).id(typist.dark)
+          VStack(spacing: 0) {
+            if KeyStyle.isNewest { EmojiSearch(typist: typist) }
+            if typist.query == nil {
+              EmojiPad(typist: typist).id(typist.dark)
+            } else {
+              KeyPad(typist: typist, showsGlobe: showsGlobe, onGlobe: onGlobe)
+            }
+          }
         } else {
           VStack(spacing: 0) {
             bar

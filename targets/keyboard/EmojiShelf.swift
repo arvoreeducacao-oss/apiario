@@ -1,12 +1,14 @@
 import UIKit
 
 final class EmojiShelf: UICollectionViewLayout {
-  static let top: CGFloat = 25.5
+  static let top: CGFloat = KeyStyle.isNewest ? 4.1 : 25.5
   static let foot: CGFloat = 42
 
-  private static let column: CGFloat = 46
-  private static let fewest = 2
-  private static let side: CGFloat = 4.7
+  private static let column: CGFloat = KeyStyle.isNewest ? 54.8 : 46
+  private static let leastPitch: CGFloat = KeyStyle.isNewest ? 50 : 37
+  private static let rest: CGFloat = KeyStyle.isNewest ? 1.8 : 0
+  private static let fewest = KeyStyle.isNewest ? 1 : 2
+  private static let side: CGFloat = KeyStyle.isNewest ? 7.5 : 4.7
   private static let between: CGFloat = 14
   private static let titleSide: CGFloat = 12.3
 
@@ -32,8 +34,8 @@ final class EmojiShelf: UICollectionViewLayout {
     guard let view = collectionView, view.bounds.height > 0, view.bounds.size.height != size.height || cells.isEmpty else {
       return
     }
-    let room = view.bounds.height - Self.top
-    let rows = max(Int((room / 37).rounded(.down)), 1)
+    let room = view.bounds.height - Self.top - Self.rest
+    let rows = max(Int((room / Self.leastPitch).rounded(.down)), 1)
     let pitch = room / CGFloat(rows)
     var x = Self.side
     cells = []
@@ -62,7 +64,7 @@ final class EmojiShelf: UICollectionViewLayout {
 
   override func layoutAttributesForElements(in rect: CGRect) -> [UICollectionViewLayoutAttributes]? {
     shelves.indices.filter { shelves[$0].upperBound >= rect.minX && shelves[$0].lowerBound <= rect.maxX }.flatMap { section in
-      cells[section].filter { $0.frame.intersects(rect) } + [title(section)]
+      cells[section].filter { $0.frame.intersects(rect) } + (KeyStyle.isNewest ? [] : [title(section)])
     }
   }
 
@@ -74,7 +76,9 @@ final class EmojiShelf: UICollectionViewLayout {
     title(path.section)
   }
 
-  override func shouldInvalidateLayout(forBoundsChange bounds: CGRect) -> Bool { true }
+  override func shouldInvalidateLayout(forBoundsChange bounds: CGRect) -> Bool {
+    !KeyStyle.isNewest || bounds.size != collectionView?.bounds.size
+  }
 
   override func invalidationContext(forBoundsChange bounds: CGRect) -> UICollectionViewLayoutInvalidationContext {
     let context = super.invalidationContext(forBoundsChange: bounds)

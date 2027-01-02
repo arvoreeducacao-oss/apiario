@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import UIKit
 
@@ -14,6 +15,8 @@ final class KeyboardViewController: UIInputViewController {
     write: { [unowned self] in typist.write($0) }
   )
   private var height: NSLayoutConstraint?
+  private var emojiWatch: AnyCancellable?
+  private var extra: CGFloat = 0
   private var host: UIHostingController<KeyboardView>?
 
   override func loadView() {
@@ -46,6 +49,10 @@ final class KeyboardViewController: UIInputViewController {
     }
     self.host = host
     self.height = height
+    emojiWatch = typist.$isPickingEmoji.removeDuplicates().sink { [weak self] picks in
+      self?.extra = picks ? KeyStyle.emojiExtra : 0
+      self?.fit()
+    }
   }
 
   override func viewWillAppear(_ animated: Bool) {
@@ -62,13 +69,18 @@ final class KeyboardViewController: UIInputViewController {
 
   override func viewWillLayoutSubviews() {
     super.viewWillLayoutSubviews()
+    fit()
+  }
+
+  private func fit() {
     let isShort = traitCollection.verticalSizeClass == .compact
-    let next = KeyStyle.bar + KeyStyle.height(width: view.bounds.width, isShort: isShort)
+    let next = KeyStyle.bar + KeyStyle.height(width: view.bounds.width, isShort: isShort) + extra
     if height?.constant != next { height?.constant = next }
   }
 
   override func viewWillDisappear(_ animated: Bool) {
     super.viewWillDisappear(animated)
+    typist.leaveSearch()
     dictation.leave()
   }
 

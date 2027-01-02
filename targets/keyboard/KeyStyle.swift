@@ -22,6 +22,8 @@ struct KeyStyle {
     return false
   }()
 
+  static let emojiExtra: CGFloat = isNewest ? 52.5 : 0
+
   static func height(width: CGFloat, isShort: Bool) -> CGFloat {
     let pitch: CGFloat = isShort ? 40 : width >= 414 ? 56 : 54
     return 4 * pitch - between(isShort: isShort) + foot

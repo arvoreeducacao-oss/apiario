@@ -64,7 +64,7 @@ SOFTWARE.
 
 ## Unicode emoji data
 
-The emojis of the iPhone keyboard (`targets/keyboard/EmojiList.swift`) come from `emoji-test.txt` of Unicode 16.0.
+The emojis of the iPhone keyboard (`targets/keyboard/EmojiList.swift`) come from `emoji-test.txt` of Unicode 16.0. The words of its search (`targets/keyboard/EmojiWords.swift`) come from the Portuguese annotations of Unicode CLDR 48.
 
 ```text
 UNICODE LICENSE V3

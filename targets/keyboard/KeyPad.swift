@@ -271,7 +271,7 @@ struct KeyPad: UIViewRepresentable {
       plane: typist.plane,
       showsGlobe: showsGlobe,
       showsEmoji: typist.takesEmojis,
-      look: KeyLook(shift: typist.shift, enter: typist.enter, dark: typist.dark)
+      look: KeyLook(shift: typist.shift, enter: typist.query == nil ? typist.enter : .line, dark: typist.dark)
     )
   }
 }

@@ -5,7 +5,8 @@ final class EmojiPadView: UIView {
   private static let holdDelay = 0.35
   private static let repeatDelay = 0.4
   private static let repeatEvery = 0.08
-  private static let reach: CGFloat = 68
+  private static let reach: CGFloat = KeyStyle.isNewest ? 80.8 : 68
+  private static let ceiling: CGFloat = KeyStyle.isNewest ? 6 - EmojiSearch.height : 1
 
   var onEmoji: (String) -> Void = { _ in }
   var onLetters: () -> Void = {}
@@ -40,10 +41,10 @@ final class EmojiPadView: UIView {
   override func layoutSubviews() {
     super.layoutSubviews()
     let foot = bounds.height - EmojiShelf.foot
-    let middle = bounds.height - 21.3
+    let middle = bounds.height - (KeyStyle.isNewest ? 21.9 : 21.3)
     list.frame = CGRect(x: 0, y: 0, width: bounds.width, height: foot)
-    letters.frame = CGRect(x: 2.2, y: foot, width: 51, height: EmojiShelf.foot)
-    erase.frame = CGRect(x: bounds.width - 51, y: foot, width: 51, height: EmojiShelf.foot)
+    letters.frame = CGRect(x: KeyStyle.isNewest ? 5.6 : 2.2, y: KeyStyle.isNewest ? foot - 2 : foot, width: 51, height: EmojiShelf.foot)
+    erase.frame = CGRect(x: bounds.width - (KeyStyle.isNewest ? 53.6 : 51), y: foot, width: 51, height: EmojiShelf.foot)
     let step = (bounds.width - 2 * Self.reach) / CGFloat(max(tabs.count - 1, 1))
     for (index, tab) in tabs.enumerated() {
       tab.bounds = CGRect(x: 0, y: 0, width: step, height: EmojiShelf.foot)
@@ -75,23 +76,23 @@ final class EmojiPadView: UIView {
   private func fillFoot() {
     spot.bounds = CGRect(x: 0, y: 0, width: 30, height: 30)
     spot.layer.cornerRadius = 15
-    spot.backgroundColor = dark ? UIColor(white: 1, alpha: 0.22) : UIColor(red: 0.725, green: 0.749, blue: 0.784, alpha: 1)
+    spot.backgroundColor = dark ? UIColor(white: 1, alpha: KeyStyle.isNewest ? 0.127 : 0.22) : UIColor(red: 0.725, green: 0.749, blue: 0.784, alpha: 1)
     addSubview(spot)
     letters.setTitle("ABC", for: .normal)
-    letters.titleLabel?.font = .systemFont(ofSize: 15)
-    letters.tintColor = colors.ink
+    letters.titleLabel?.font = .systemFont(ofSize: KeyStyle.isNewest ? 14.5 : 15)
+    letters.tintColor = colors.ink.withAlphaComponent(KeyStyle.isNewest ? 0.85 : 1)
     letters.accessibilityLabel = "Letras"
     letters.addAction(UIAction { [weak self] _ in self?.onLetters() }, for: .touchUpInside)
     addSubview(letters)
-    erase.setImage(UIImage(systemName: "delete.left", withConfiguration: UIImage.SymbolConfiguration(pointSize: 16.5)), for: .normal)
-    erase.tintColor = colors.ink
+    erase.setImage(UIImage(systemName: "delete.left", withConfiguration: UIImage.SymbolConfiguration(pointSize: KeyStyle.isNewest ? 15.9 : 16.5)), for: .normal)
+    erase.tintColor = colors.ink.withAlphaComponent(KeyStyle.isNewest ? 0.72 : 1)
     erase.accessibilityLabel = "Apagar"
     erase.addAction(UIAction { [weak self] _ in self?.startErasing() }, for: .touchDown)
     erase.addAction(UIAction { [weak self] _ in self?.timer?.invalidate() }, for: [.touchUpInside, .touchUpOutside, .touchCancel])
     addSubview(erase)
     tabs = groups.enumerated().map { index, group in
       let tab = UIButton(type: .system)
-      tab.setImage(UIImage(systemName: group.symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 12.5)), for: .normal)
+      tab.setImage(group.image(dark: dark), for: .normal)
       tab.overrideUserInterfaceStyle = .light
       tab.accessibilityLabel = group.name
       tab.addAction(UIAction { [weak self] _ in self?.open(index) }, for: .touchUpInside)
@@ -110,7 +111,7 @@ final class EmojiPadView: UIView {
     let current = section ?? shelf.section(at: list.contentOffset.x)
     for (index, tab) in tabs.enumerated() {
       let isCurrent = index == current
-      tab.tintColor = colors.ink.withAlphaComponent(isCurrent ? 1 : 0.55)
+      tab.tintColor = colors.ink.withAlphaComponent(isCurrent || KeyStyle.isNewest ? 1 : 0.55)
       tab.accessibilityTraits = isCurrent ? [.button, .selected] : .button
       if isCurrent { spot.center = tab.center }
     }
@@ -152,7 +153,7 @@ final class EmojiPadView: UIView {
       return
     }
     let view = AlternatesView(
-      emoji.options, over: convert(cell.frame, from: list), width: bounds.width, ceiling: 1, dark: dark, size: 30
+      emoji.options, over: convert(cell.frame, from: list), width: bounds.width, ceiling: Self.ceiling, dark: dark, size: 30
     )
     addSubview(view)
     tones = (emoji, view)
@@ -214,7 +215,7 @@ private final class EmojiCell: UICollectionViewCell {
 
   override init(frame: CGRect) {
     super.init(frame: frame)
-    label.font = .systemFont(ofSize: 32)
+    label.font = .systemFont(ofSize: KeyStyle.isNewest ? 38 : 32)
     label.textAlignment = .center
     label.adjustsFontSizeToFitWidth = true
     label.frame = contentView.bounds

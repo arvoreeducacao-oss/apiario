@@ -23,6 +23,7 @@ final class Typist: ObservableObject {
   @Published private(set) var dark = false
   @Published private(set) var isPickingEmoji = false
   @Published private(set) var takesEmojis = true
+  @Published private(set) var query: String?
   @Published private(set) var written = ""
   @Published private(set) var suggestions: [Suggestion] = []
 
@@ -50,7 +51,42 @@ final class Typist: ObservableObject {
     settle()
   }
 
+  var found: [Emoji] {
+    let recent = emojis.recent
+    guard let query, !query.isEmpty else {
+      return recent.map { Emoji(Substring($0)) }
+    }
+    return EmojiFinder.find(query) { recent.firstIndex(of: emojis.shown($0)) }
+  }
+
+  func search() {
+    guard query == nil else {
+      return
+    }
+    plane = .letters
+    shift = .off
+    query = ""
+  }
+
+  func clearSearch() {
+    query = query?.isEmpty == false ? "" : nil
+    settle()
+  }
+
+  func leaveSearch() {
+    guard query != nil else {
+      return
+    }
+    query = nil
+    plane = .letters
+    settle()
+  }
+
   func press(_ key: Key) {
+    if let query {
+      look(for: query, adding: key)
+      return
+    }
     forget()
     let document = proxy()
     let undoable = fixed
@@ -97,6 +133,9 @@ final class Typist: ObservableObject {
   }
 
   func moveCursor(_ steps: Int) {
+    guard query == nil else {
+      return
+    }
     forget()
     proxy().adjustTextPosition(byCharacterOffset: steps)
   }
@@ -128,6 +167,21 @@ final class Typist: ObservableObject {
 
   func forget() {
     if !written.isEmpty { written = "" }
+  }
+
+  private func look(for text: String, adding key: Key) {
+    switch key {
+    case .letter(let letter):
+      query = text + (shift == .off ? letter : letter.uppercased())
+      if shift == .on { shift = .off }
+    case .space:
+      query = text + " "
+      plane = .letters
+    case .delete: query = String(text.dropLast())
+    case .shift: turnShift()
+    case .plane(let next): plane = next
+    case .enter, .emoji: leaveSearch()
+    }
   }
 
   private func type(_ letter: String, in document: UITextDocumentProxy, afterOwnSpace: Bool) {
@@ -176,6 +230,9 @@ final class Typist: ObservableObject {
   }
 
   private func settle() {
+    guard query == nil else {
+      return
+    }
     capitalize()
     suggest()
   }
