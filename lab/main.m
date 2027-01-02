@@ -8,7 +8,8 @@ static BOOL plain = YES;
 static id Mode(void) {
   for (UITextInputMode *mode in UITextInputMode.activeInputModes) {
     NSString *name = [mode valueForKey:@"identifier"];
-    if ([name containsString:@"northwind"] == wantsOurs && ![name containsString:@"emoji"]) return mode;
+    NSString *keys = NSProcessInfo.processInfo.environment[@"KEYS"] ?: @"northwind.lab.keyboard";
+    if (wantsOurs ? [name isEqual:keys] : ![name containsString:@"northwind"] && ![name containsString:@"emoji"]) return mode;
   }
   return nil;
 }
@@ -70,12 +71,12 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   if (at >= steps.count) { printf("END\n"); fflush(stdout); return; }
   NSArray *parts = [steps[at] componentsSeparatedByString:@":"];
   NSString *what = parts[0], *arg = parts.count > 1 ? parts[1] : @"";
-  double wait = 2.2;
+  double wait = 1.2;
   if ([what isEqual:@"apple"] || [what isEqual:@"ours"]) {
     wantsOurs = [what isEqual:@"ours"];
     if ([arg isEqual:@"note"]) [note becomeFirstResponder];
     else { [[self content] becomeFirstResponder]; [page evaluateJavaScript:[NSString stringWithFormat:@"document.getElementById('%@').focus()", arg] completionHandler:nil]; }
-    wait = 3.5;
+    wait = 2.4;
   } else if ([what isEqual:@"blur"]) {
     [page evaluateJavaScript:@"document.activeElement.blur()" completionHandler:nil];
     [self.view endEditing:YES];
@@ -90,10 +91,10 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   }
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(wait * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
     printf("SHOT %02lu-%s\n", (unsigned long)at, [steps[at] stringByReplacingOccurrencesOfString:@":" withString:@"-"].UTF8String);
-    [self tell];
+    if (NSProcessInfo.processInfo.environment[@"TREE"]) [self tell];
     [page evaluateJavaScript:@"[innerHeight, visualViewport.height, visualViewport.offsetTop, visualViewport.pageTop, scrollY].join(' ')" completionHandler:^(id value, NSError *error) { printf("PAGE %s\n", [value description].UTF8String); fflush(stdout); }];
     fflush(stdout);
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:at + 1]; });
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:at + 1]; });
   });
 }
 - (void)picker:(PHPickerViewController *)picker didFinishPicking:(NSArray<PHPickerResult *> *)results {}

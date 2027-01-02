@@ -13,4 +13,15 @@ cp targets/keyboard/assets/*.txt "$EXT/"
 xcrun --sdk iphonesimulator swiftc -O -wmo -target arm64-apple-ios16.4-simulator -application-extension -parse-as-library -module-name ApiarioKeyboard -emit-executable -Xlinker -e -Xlinker _NSExtensionMain -lobjc $(find targets/keyboard/ -name '*.swift') -o "$EXT/ApiarioKeyboard" &
 xcrun --sdk iphonesimulator clang -fobjc-arc -fmodules -Wno-everything -target arm64-apple-ios16.4-simulator -isysroot "$SDK" -framework UIKit -framework WebKit -framework PhotosUI lab/main.m -o "$APP/Lab" &
 wait %1; wait %2
-codesign -s - -f "$EXT"; codesign -s - -f "$APP"
+variant() {
+  local copy="$APP/PlugIns/$1.appex"; cp -R "$EXT" "$copy"
+  plist -c "Set :CFBundleIdentifier northwind.lab.$1" "$copy/Info.plist"; plist -c "Set :CFBundleDisplayName $1" "$copy/Info.plist"; shift
+  for e in "$@"; do plist -c "$e" "$copy/Info.plist"; done
+}
+A=":NSExtension:NSExtensionAttributes"
+variant many "Set $A:PrimaryLanguage mul"
+variant closed "Set $A:RequestsOpenAccess false"
+variant symbols "Set $A:IsASCIICapable false"
+variant mute "Add :LabMute bool true"
+variant fixed "Add :LabFixed bool true"
+for e in "$APP"/PlugIns/*.appex; do codesign -s - -f "$e"; done; codesign -s - -f "$APP"

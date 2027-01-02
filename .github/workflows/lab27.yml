@@ -6,49 +6,47 @@ permissions:
   contents: read
 jobs:
   look:
-    runs-on: xcode-27
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: xcode-27, system: iOS-27-2, phone: iPhone 18 Pro Max, name: "27" }
+          - { runner: macos-26, system: iOS-26, phone: iPhone 17 Pro Max, name: "26" }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Boot while it compiles
+      - name: Headers
         run: |
-          U=$(xcrun simctl list devices available -j | jq -r '.devices | to_entries | map(select(.key|test("iOS-27-2"))) | .[].value[] | select(.name=="iPhone 18 Pro Max") | .udid' | head -1)
+          H=$(xcrun --sdk iphonesimulator --show-sdk-path)/System/Library/Frameworks/UIKit.framework/Headers
+          mkdir -p shots; grep -v '^//' "$H/UIInputViewController.h" > shots/UIInputViewController.h; grep -rn "27" "$H/UIInputView.h" "$H/UITextInput.h" "$H/UITextInputTraits.h" > shots/new.txt || true
+      - name: Boot while it compiles
+        env:
+          SYSTEM: ${{ matrix.system }}
+          PHONE: ${{ matrix.phone }}
+        run: |
+          U=$(xcrun simctl list devices available -j | jq -r --arg s "$SYSTEM" --arg p "$PHONE" '.devices | to_entries | map(select(.key|test($s))) | .[].value[] | select(.name==$p) | .udid' | head -1)
           echo "U=$U" >> "$GITHUB_ENV"
           xcrun simctl boot "$U"
           bash lab/build.sh "$RUNNER_TEMP/out"
+          clang -fobjc-arc -Wno-everything -framework Foundation lab/hw.m -o "$RUNNER_TEMP/hw"
           xcrun simctl bootstatus "$U" -b | tail -1
-      - name: Turn the keyboard on
-        run: |
-          xcrun simctl install "$U" "$RUNNER_TEMP/out/Lab.app"
-          xcrun simctl spawn "$U" defaults write -g AppleKeyboards -array "pt_BR@sw=QWERTY;hw=Automatic" "northwind.lab.keyboard" "emoji@sw=Emoji"
-          xcrun simctl spawn "$U" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
-          xcrun simctl shutdown "$U"; xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b | tail -1
-          xcrun simctl ui "$U" appearance dark
-          xcrun simctl spawn "$U" pluginkit -e use -i northwind.lab.keyboard
-          xcrun simctl spawn "$U" pluginkit -m -p com.apple.keyboard-service
-          clang -fobjc-arc -Wno-everything -framework Foundation lab/hw.m -o "$RUNNER_TEMP/hw" && "$RUNNER_TEMP/hw" "$U" "$(xcode-select -p)" | tail -1
-          xcrun simctl spawn "$U" defaults read -g AppleKeyboards
+          "$RUNNER_TEMP/hw" "$U" "$(xcode-select -p)" | tail -1
+      - run: tar -czf "$RUNNER_TEMP/lab.tgz" -C "$RUNNER_TEMP/out" Lab.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-app-${{ matrix.name }}
+          path: ${{ runner.temp }}/lab.tgz
+          retention-days: 2
       - name: Look
         run: |
+          xcrun simctl install "$U" "$RUNNER_TEMP/out/Lab.app"
           xcrun simctl spawn "$U" log stream --style compact --predicate 'eventMessage CONTAINS "ROOM"' > shots-room.log & L=$!
-          sleep 2
-          bash lab/run.sh "$U" shots fresh "ours:s blur ours:t text blur ours:t"
-          bash lab/run.sh "$U" shots after "apple:s blur ours:s blur ours:t text blur ours:t photos ours:t blur ours:note apple:t"
-          bash lab/run.sh "$U" shots bar "ours:s blur ours:t" 1
-          bash lab/run.sh "$U" shots english "apple:t blur ours:t text:en"
+          bash lab/all.sh "$U"
           kill $L; cp shots-room.log shots/room.log
-          grep -h "^SHOT\|^FRAME" shots/*.log | head -80
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: shots
+          name: shots-${{ matrix.name }}
           path: shots
-          retention-days: 2
-      - run: tar -czf "$RUNNER_TEMP/lab.tgz" -C "$RUNNER_TEMP/out" Lab.app
-        if: always()
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: lab-app
-          path: ${{ runner.temp }}/lab.tgz
           retention-days: 2

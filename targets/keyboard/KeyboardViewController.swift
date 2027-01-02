@@ -22,13 +22,13 @@ final class KeyboardViewController: UIInputViewController {
 
   override func loadView() {
     let keys = ClickingInputView(frame: .zero, inputViewStyle: .keyboard)
-    keys.allowsSelfSizing = true
+    keys.allowsSelfSizing = Bundle.main.object(forInfoDictionaryKey: "LabFixed") == nil
     inputView = keys
   }
 
   override func viewDidLoad() {
     super.viewDidLoad()
-    hasDictationKey = true
+    hasDictationKey = Bundle.main.object(forInfoDictionaryKey: "LabMute") == nil
     let host = UIHostingController(rootView: content(showsGlobe: false))
     host.view.backgroundColor = Self.touchable
     host.safeAreaRegions = []
