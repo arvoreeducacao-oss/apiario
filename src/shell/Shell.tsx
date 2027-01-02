@@ -28,8 +28,7 @@ import { continuePages, pageToRemember } from "@/data/recents";
 import type { RecentPage } from "@/data/types";
 import { demoAddress } from "@/demo/content";
 import { DemoTool } from "@/demo/DemoTool";
-import { dictation } from "@/dictation/access";
-import { DictationPanel } from "@/dictation/DictationPanel";
+import { dictation, dictationPage } from "@/dictation/access";
 import { vibrateHold, vibrateSelection } from "@/feedback/haptics";
 import { type HomeGeometry, HomeScreen, type Notice } from "@/home/HomeScreen";
 import { slotOf } from "@/home/places";
@@ -157,7 +156,6 @@ export function Shell({
   const [panel, setPanel] = useState<"search" | "settings" | null>(null);
   const [arranging, setArranging] = useState(false);
   const [widgets, setWidgets] = useState<{ target: number | null } | null>(null);
-  const [dictating, setDictating] = useState(false);
   const [recordOpen, setRecordOpen] = useState(false);
   const [recordProblem, setRecordProblem] = useState<StartProblem>();
   const [recordMeeting, setRecordMeeting] = useState<RecordedMeeting>();
@@ -171,7 +169,6 @@ export function Shell({
   const panelHandle = useRef<PanelHandle>(null);
   const arrangeHandle = useRef<PanelHandle>(null);
   const widgetsHandle = useRef<PanelHandle>(null);
-  const dictationHandle = useRef<PanelHandle>(null);
   const recordHandle = useRef<PanelHandle>(null);
   const move = useRef(0);
   const closing = useRef(false);
@@ -198,7 +195,7 @@ export function Shell({
   const cells = useMemo(() => menuCells(places), [places]);
   const offsets = useMemo(() => cells.map(({ offset }) => offset), [cells]);
   const homePages = useMemo(() => continuePages(recentPages), [recentPages]);
-  const overHome = arranging || widgets !== null || dictating;
+  const overHome = arranging || widgets !== null;
   const drawsRecording = pageRecords && front === "zumzum";
 
   useWidgetState(places, recordings);
@@ -219,8 +216,6 @@ export function Shell({
   const openArrange = useCallback(() => setArranging(true), []);
 
   const openWidgets = useCallback(() => setWidgets({ target: null }), []);
-
-  const openDictation = useCallback(() => setDictating(true), []);
 
   const openRecorder = useCallback(() => {
     setRecordProblem(undefined);
@@ -259,7 +254,6 @@ export function Shell({
     setPanel(null);
     setArranging(false);
     setWidgets(null);
-    setDictating(false);
   }, []);
 
   const openTool = useCallback(
@@ -331,6 +325,8 @@ export function Shell({
 
   const openPage = (tool: ToolId, url: string | null) =>
     openTool(tool, { x: width / 2, y: height / 2, width: CELL.width }, url);
+
+  const openDictation = () => openPage("zumzum", dictationPage());
 
   const openDemoRecorder = () => openPage("zumzum", demoAddress("zumzum", "record"));
 
@@ -542,10 +538,6 @@ export function Shell({
         closeMenu();
         return true;
       }
-      if (dictating && !front) {
-        dictationHandle.current?.close();
-        return true;
-      }
       if (widgets && !front) {
         widgetsHandle.current?.close();
         return true;
@@ -571,7 +563,6 @@ export function Shell({
     arranging,
     closeMenu,
     closeTool,
-    dictating,
     front,
     locked,
     menuOpen,
@@ -782,9 +773,6 @@ export function Shell({
           onAskPolen={() => openPage("polen", askPolen(false))}
           onClosed={() => setWidgets(null)}
         />
-      ) : null}
-      {dictating ? (
-        <DictationPanel ref={dictationHandle} onClosed={() => setDictating(false)} />
       ) : null}
       <GestureDetector gesture={hold}>
         <View
