@@ -90,6 +90,7 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(wait * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
     printf("SHOT %02lu-%s\n", (unsigned long)at, [steps[at] stringByReplacingOccurrencesOfString:@":" withString:@"-"].UTF8String);
     [self tell];
+    [page evaluateJavaScript:@"[innerHeight, visualViewport.height, visualViewport.offsetTop, visualViewport.pageTop, scrollY].join(' ')" completionHandler:^(id value, NSError *error) { printf("PAGE %s\n", [value description].UTF8String); fflush(stdout); }];
     fflush(stdout);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ [self run:at + 1]; });
   });
