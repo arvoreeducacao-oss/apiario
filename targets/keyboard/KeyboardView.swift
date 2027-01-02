@@ -9,7 +9,7 @@ struct KeyboardView: View {
   var body: some View {
     Group {
       switch dictation.step {
-      case .listening, .writing:
+      case .opening, .listening, .writing:
         ListeningView(dictation: dictation)
       case .idle, .stuck:
         if typist.isPickingEmoji {
@@ -28,19 +28,6 @@ struct KeyboardView: View {
 
   private var bar: some View {
     HStack(spacing: 0) {
-      Button {
-        typist.forget()
-        dictation.leave()
-        dictation.start()
-      } label: {
-        DictationMark()
-          .opacity(typist.dark ? 0.64 : 0.76)
-          .frame(width: 18, height: 18)
-          .frame(width: 54, height: 48)
-          .contentShape(Rectangle())
-      }
-      .accessibilityLabel("Ditar")
-      line
       if case .stuck(let reason, let again) = dictation.step {
         problem(reason, again: again)
       } else if !typist.written.isEmpty {
@@ -59,6 +46,19 @@ struct KeyboardView: View {
           }
         }
       }
+      line
+      Button {
+        typist.forget()
+        dictation.leave()
+        dictation.start()
+      } label: {
+        DictationMark()
+          .opacity(typist.dark ? 0.64 : 0.76)
+          .frame(width: 18, height: 18)
+          .frame(width: 54, height: 48)
+          .contentShape(Rectangle())
+      }
+      .accessibilityLabel("Ditar")
     }
     .buttonStyle(.plain)
     .frame(height: 48)
@@ -137,11 +137,11 @@ private struct ListeningView: View {
         Text(isWriting ? "Escrevendo…" : clock)
           .font(.system(size: 17, weight: .semibold))
           .monospacedDigit()
-          .accessibilityLabel(isWriting ? "Escrevendo" : "Ouvindo")
+          .accessibilityLabel(isWriting ? "Escrevendo" : isOpening ? "Abrindo o microfone" : "Ouvindo")
         Spacer()
         round("checkmark", saying: "Pronto", filled: true, action: dictation.confirm)
-          .opacity(isWriting ? 0 : 1)
-          .disabled(isWriting)
+          .opacity(isWriting ? 0 : isOpening ? 0.4 : 1)
+          .disabled(isWriting || isOpening)
           .accessibilityHidden(isWriting)
       }
       .padding(16)
@@ -155,6 +155,8 @@ private struct ListeningView: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
+
+  private var isOpening: Bool { dictation.step == .opening }
 
   private var isWriting: Bool { dictation.step == .writing }
 

@@ -17,6 +17,11 @@ struct KeyStyle {
     return KeyStyle(side: 3, corner: 5, isGlass: false)
   }()
 
+  static let isNewest: Bool = {
+    if #available(iOS 27, *) { return true }
+    return false
+  }()
+
   static func height(width: CGFloat, isShort: Bool) -> CGFloat {
     let pitch: CGFloat = isShort ? 40 : width >= 414 ? 56 : 54
     return 4 * pitch - between(isShort: isShort) + foot

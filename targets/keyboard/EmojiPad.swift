@@ -56,6 +56,9 @@ final class EmojiPadView: UIView {
     list.backgroundColor = .clear
     list.showsHorizontalScrollIndicator = false
     list.contentInsetAdjustmentBehavior = .never
+    if #available(iOS 26, *) {
+      for edge in [list.topEdgeEffect, list.leftEdgeEffect, list.bottomEdgeEffect, list.rightEdgeEffect] { edge.isHidden = true }
+    }
     list.dataSource = self
     list.delegate = self
     list.register(EmojiCell.self, forCellWithReuseIdentifier: EmojiCell.id)

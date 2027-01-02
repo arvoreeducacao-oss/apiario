@@ -34,6 +34,34 @@ SOFTWARE.
 
 The Figtree font is copied into the iPhone widgets under the SIL Open Font License 1.1. The notice and the license text are in `targets/widgets/fonts/OFL.txt`.
 
+## ios-keyboard-dictation
+
+The way the iPhone keyboard records, through a web page (`targets/keyboard/EarPage.swift` and `Ear.swift`), follows [ios-keyboard-dictation](https://github.com/stephancill/ios-keyboard-dictation).
+
+```text
+MIT License
+
+Copyright (c) 2026 Stephan Cilliers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Unicode emoji data
 
 The emojis of the iPhone keyboard (`targets/keyboard/EmojiList.swift`) come from `emoji-test.txt` of Unicode 16.0.

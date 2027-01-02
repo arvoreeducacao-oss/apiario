@@ -7,6 +7,7 @@ import UIKit
 final class Dictation: ObservableObject {
   enum Step: Equatable {
     case idle
+    case opening
     case listening
     case writing
     case stuck(String, again: Bool)
@@ -70,6 +71,13 @@ final class Dictation: ObservableObject {
     step = .idle
   }
 
+  func settle(in view: UIView) {
+    guard hasOpenAccess() else {
+      return
+    }
+    ear.settle(in: view)
+  }
+
   private func listen() async {
     let allowed = Ear.permission == .undetermined ? await Ear.ask() : Ear.permission == .granted
     guard !Task.isCancelled else {
@@ -79,14 +87,19 @@ final class Dictation: ObservableObject {
       step = .stuck("Libere o microfone do Apiário nos Ajustes do iPhone.", again: false)
       return
     }
-    do {
-      try ear.open { [weak self] in self?.confirm() }
-    } catch {
-      step = .stuck("O iPhone não deixou o teclado ouvir você (\((error as NSError).code)).", again: false)
-      return
-    }
     seconds = 0
     levels = [Double](repeating: 0, count: Self.bars)
+    step = .opening
+    do {
+      try await ear.open { [weak self] in self?.confirm() }
+    } catch is CancellationError {
+      return
+    } catch {
+      _ = ear.close()
+      let code = (error as? Ear.Refusal)?.code ?? String((error as NSError).code)
+      step = .stuck("O iPhone não deixou o teclado ouvir você (\(code)).", again: false)
+      return
+    }
     step = .listening
     UIImpactFeedbackGenerator(style: .light).impactOccurred()
     while !Task.isCancelled, step == .listening {

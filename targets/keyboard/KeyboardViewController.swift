@@ -55,6 +55,11 @@ final class KeyboardViewController: UIInputViewController {
     typist.refresh(style: traitCollection.userInterfaceStyle)
   }
 
+  override func viewDidAppear(_ animated: Bool) {
+    super.viewDidAppear(animated)
+    dictation.settle(in: view)
+  }
+
   override func viewWillLayoutSubviews() {
     super.viewWillLayoutSubviews()
     let isShort = traitCollection.verticalSizeClass == .compact

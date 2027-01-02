@@ -118,14 +118,20 @@ final class KeyCap: UIView {
       draw(symbol, saying: look.shift == .locked ? "Maiúsculas ligadas" : "Maiúscula")
       if look.shift != .off { rest = colors.letter }
     case .delete: draw("delete.left", saying: "Apagar")
-    case .emoji: draw("face.smiling", saying: "Emojis")
+    case .emoji:
+      if KeyStyle.isNewest {
+        image.image = Grin.image(size: 19, dark: look.dark)
+        accessibilityLabel = "Emojis"
+      } else {
+        draw("face.smiling", saying: "Emojis")
+      }
     case .space:
       if !style.isGlass { write(KeyGlyph(word: "espaço", size: 16), saying: "Espaço") }
       accessibilityLabel = "Espaço"
     case .enter: showEnter(look.enter, colors: colors)
     case .plane(.letters): write(KeyGlyph(word: "ABC"), saying: "Letras")
     case .plane(.numbers):
-      write(KeyGlyph(word: "123", size: bounds.width < 60 && style.isGlass ? 15 : 18), saying: "Números")
+      write(KeyGlyph(word: "123", size: bounds.width < 60 && style.isGlass && !KeyStyle.isNewest ? 15 : 18), saying: "Números")
     case .plane(.symbols): write(KeyGlyph(word: "#+=", size: 13), saying: "Símbolos")
     }
     highlight(false)
