@@ -12,7 +12,7 @@ import { type Clock, Pill, Sheet } from "./GuidePieces";
 const LANDS = 2.76;
 const TOUCHES: readonly Touch[] = [
   { at: 0.3, x: 179, y: 262, holds: 0.4 },
-  { at: 1.4, x: 238, y: 314 },
+  { at: 1.4, x: 244, y: 321 },
   { at: 2.14, x: 179, y: 181 },
   { at: 2.64, x: 262, y: 186 },
   { at: 3.62, x: 312, y: 306 },
