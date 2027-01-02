@@ -20,6 +20,7 @@ import { colors, fonts } from "@/theme/theme";
 
 import type { DictationState } from "../../modules/dictation";
 import { allowDictation, dictation } from "./access";
+import { KeyboardGuide } from "./KeyboardGuide";
 import { dictationSteps } from "./steps";
 
 const CHECK =
@@ -131,10 +132,11 @@ export function DictationPanel({ ref, onClosed }: DictationPanelProps) {
         )}
         {state.keyboard ? (
           <SettingGroup title="Experimente">
+            <KeyboardGuide />
             <TextInput
               accessibilityLabel="Texto para experimentar o ditado"
               multiline
-              placeholder="Segure o globo do teclado, escolha ZumZum e toque no símbolo dele, no canto de cima"
+              placeholder="Toque aqui para abrir o teclado"
               placeholderTextColor={colors.textFaint}
               style={styles.field}
             />
