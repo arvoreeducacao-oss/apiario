@@ -3,11 +3,14 @@ package app.apiario.dictation
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.annotation.StringRes
 import java.util.concurrent.Executors
+import kotlin.math.sin
 
 private const val SHORTEST_MS = 400L
 private const val BEAT_MS = 80L
+private const val SAMPLE_MS = 900L
 
 sealed interface Step {
   data object Idle : Step
@@ -32,6 +35,10 @@ class Dictation(
   private val ear = Ear(context)
   private var heardMs = 0L
   private var turn = 0
+  private var demoStartedAt = 0L
+
+  var isDemo = false
+    private set
 
   var step: Step = Step.Idle
     private set(next) {
@@ -39,27 +46,36 @@ class Dictation(
       onStep(next)
     }
 
-  val hasBarelyStarted: Boolean get() = step == Step.Listening && ear.elapsedMs < SHORTEST_MS
+  val hasBarelyStarted: Boolean get() = step == Step.Listening && elapsedMs < SHORTEST_MS
 
   val canSendAgain: Boolean get() = (step as? Step.Told)?.again == true
+
+  private val elapsedMs: Long
+    get() = if (isDemo) SystemClock.elapsedRealtime() - demoStartedAt else ear.elapsedMs
+
+  private val level: Float
+    get() = if (isDemo) 0.35f + 0.25f * sin(elapsedMs / 200f) else ear.level
 
   private val beat = object : Runnable {
     override fun run() {
       if (step != Step.Listening) return
-      onBeat(ear.elapsedMs, ear.level)
+      onBeat(elapsedMs, level)
       main.postDelayed(this, BEAT_MS)
     }
   }
 
   fun start() {
+    val isSignedIn = DictationStore.read(context) != null
+    isDemo = !isSignedIn && DictationStore.isDemo(context)
     when {
-      DictationStore.read(context) == null -> tell(R.string.dictation_sign_in)
+      isDemo -> {
+        demoStartedAt = SystemClock.elapsedRealtime()
+        listen()
+      }
+      !isSignedIn -> tell(R.string.dictation_sign_in)
       !Ear.isAllowed(context) -> tell(R.string.dictation_microphone)
       !ear.open(onEnd = ::confirm) -> tell(R.string.dictation_busy)
-      else -> {
-        step = Step.Listening
-        main.post(beat)
-      }
+      else -> listen()
     }
   }
 
@@ -69,15 +85,21 @@ class Dictation(
 
   fun confirm() {
     if (step != Step.Listening) return
-    heardMs = ear.close()
+    heardMs = if (isDemo) elapsedMs else ear.close()
     if (heardMs < SHORTEST_MS) leave() else send()
   }
 
   fun send() {
-    val access = DictationStore.read(context) ?: return tell(R.string.dictation_sign_in)
+    val access = DictationStore.read(context)
+    if (access == null && !isDemo) return tell(R.string.dictation_sign_in)
     turn += 1
     val mine = turn
     step = Step.Writing
+    if (access == null) {
+      val sample = Written.Text(context.getString(R.string.dictation_sample))
+      main.postDelayed({ if (mine == turn) take(sample) }, SAMPLE_MS)
+      return
+    }
     worker.execute {
       val written = Scribe(access).write(ear.file, heardMs)
       main.post { if (mine == turn) take(written) }
@@ -95,6 +117,11 @@ class Dictation(
     leave()
     main.removeCallbacksAndMessages(null)
     worker.shutdownNow()
+  }
+
+  private fun listen() {
+    step = Step.Listening
+    main.post(beat)
   }
 
   private fun take(written: Written) {

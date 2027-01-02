@@ -9,7 +9,9 @@ import {
   View,
 } from "react-native";
 
+import { openKeyboardSettings } from "@/dictation/access";
 import { BackIcon } from "@/panels/icons";
+import { RoundButton } from "@/panels/RoundButton";
 import { colors, fonts } from "@/theme/theme";
 import { ToolIcon } from "@/tools/ToolIcon";
 import type { ToolId } from "@/tools/tools";
@@ -112,6 +114,12 @@ export function DemoTool({ ref, tool, address, onReady, onBackground, onLeave }:
           <DemoRecorder
             onDone={() => setPath((steps) => [...steps.slice(0, -1), block.opens])}
           />
+        );
+      case "keyboards":
+        return (
+          <View style={styles.action}>
+            <RoundButton label={block.label} kind="main" onPress={openKeyboardSettings} />
+          </View>
         );
     }
   };
@@ -233,5 +241,6 @@ const styles = StyleSheet.create({
   leaveText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
   pressed: { backgroundColor: "rgba(255, 255, 255, 0.2)" },
   content: { flexGrow: 1, gap: 24, paddingHorizontal: 16, paddingVertical: 20 },
+  action: { flexDirection: "row" },
   text: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: colors.text },
 });

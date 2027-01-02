@@ -12,6 +12,7 @@ type DictationModule = {
   allowMicrophone: () => Promise<boolean>;
   save: (site: string, token: string) => void;
   clear: () => void;
+  showDemo: (on: boolean) => void;
   openKeyboards?: () => void;
 };
 

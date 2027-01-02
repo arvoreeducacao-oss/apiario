@@ -9,15 +9,28 @@ struct DictationAccess: Codable {
 enum DictationStore {
   static let access = SharedSecret<DictationAccess>(name: "access")
   private static let openAccess = SharedSecret<Bool>(name: "open-access")
+  private static let demo = SharedSecret<Bool>(name: "demo")
 
   static var hasOpenAccess: Bool {
     get { openAccess.read() ?? false }
     set { try? openAccess.save(newValue) }
   }
 
+  static var isDemo: Bool {
+    get { demo.read() ?? false }
+    set {
+      if newValue {
+        try? demo.save(true)
+      } else {
+        demo.clear()
+      }
+    }
+  }
+
   static func forget() {
     access.clear()
     openAccess.clear()
+    demo.clear()
   }
 }
 

@@ -18,11 +18,23 @@ export function renewDictation(token: string): void {
   }
 }
 
-export function openDictationSettings(): void {
-  const state = dictation?.state();
-  if (dictation?.openKeyboards && state?.microphone === "granted" && !state.keyboard) {
+function openAppSettings(): void {
+  void Linking.openSettings().catch(() => undefined);
+}
+
+export function openKeyboardSettings(): void {
+  if (dictation?.openKeyboards) {
     dictation.openKeyboards();
   } else {
-    void Linking.openSettings().catch(() => undefined);
+    openAppSettings();
+  }
+}
+
+export function openDictationSettings(): void {
+  const state = dictation?.state();
+  if (state?.microphone === "granted" && !state.keyboard) {
+    openKeyboardSettings();
+  } else {
+    openAppSettings();
   }
 }

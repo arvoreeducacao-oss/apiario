@@ -38,6 +38,7 @@ class VoiceBoard(
   private val waves = Waves(context, ink, wide = dp(200), tall = dp(72))
   private val clock = words(17f)
   private val note = words(16f)
+  private val demo = words(14f)
   private val spinner = ProgressBar(context)
   private val confirm = pill(R.drawable.dictation_check, R.string.dictation_confirm, CONFIRM_DP, ink, surface, onConfirm)
   private val again = words(16f)
@@ -48,6 +49,8 @@ class VoiceBoard(
     clock.importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     spinner.indeterminateTintList = ColorStateList.valueOf(soft)
     note.accessibilityLiveRegion = ACCESSIBILITY_LIVE_REGION_POLITE
+    demo.setText(R.string.dictation_demo)
+    demo.setTextColor(soft)
     again.run {
       setText(R.string.dictation_again)
       setTextColor(surface)
@@ -60,6 +63,7 @@ class VoiceBoard(
     addView(waves, spot(Gravity.TOP or Gravity.CENTER_HORIZONTAL, top = (middle - dp(72)) / 2))
     addView(spinner, spot(Gravity.TOP or Gravity.CENTER_HORIZONTAL, top = middle / 2 - dp(34), size = dp(32)))
     addView(note, spot(Gravity.TOP or Gravity.CENTER_HORIZONTAL, top = middle / 2 + dp(8), side = dp(32)))
+    addView(demo, spot(Gravity.TOP or Gravity.CENTER_HORIZONTAL, top = (middle + dp(72)) / 2 + dp(4), side = dp(24)))
     addView(clock, spot(Gravity.TOP or Gravity.CENTER_HORIZONTAL, top = dp(TALL_DP - KEY_DP), side = dp(KEY_DP + SIDE_DP)))
     addView(cancel, LayoutParams(dp(KEY_DP), dp(KEY_DP), Gravity.TOP or Gravity.START).at(start = dp(SIDE_DP)))
     addView(confirm, LayoutParams(dp(CONFIRM_DP), dp(KEY_DP), Gravity.TOP or Gravity.END).at(end = dp(SIDE_DP)))
@@ -77,10 +81,11 @@ class VoiceBoard(
     requestApplyInsets()
   }
 
-  fun show(step: Step) {
+  fun show(step: Step, isDemo: Boolean = false) {
     val told = step as? Step.Told
     waves.isVisible = step == Step.Listening
     clock.isVisible = step == Step.Listening
+    demo.isVisible = step == Step.Listening && isDemo
     spinner.isVisible = step == Step.Writing
     confirm.isVisible = step == Step.Listening
     again.isVisible = told?.isFinal == false

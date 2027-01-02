@@ -175,6 +175,14 @@ private struct ListeningView: View {
         ProgressView().controlSize(.large)
       } else {
         wave
+        if dictation.isDemo {
+          Text("Na demonstração, o microfone fica desligado.")
+            .font(.system(size: 15))
+            .multilineTextAlignment(.center)
+            .opacity(0.7)
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+        }
       }
       Spacer()
     }

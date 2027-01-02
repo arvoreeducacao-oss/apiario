@@ -204,6 +204,8 @@ export function Shell({
   useWidgetState(places, recordings);
   useWidgetPhone(person !== null, demo);
 
+  useEffect(() => dictation?.showDemo(demo), [demo]);
+
   const homeAddress = useCallback(
     (tool: ToolId) => (tool === "hive" ? hiveAddress : TOOLS[tool].url),
     [hiveAddress],
@@ -330,7 +332,8 @@ export function Shell({
   const openPage = (tool: ToolId, url: string | null) =>
     openTool(tool, { x: width / 2, y: height / 2, width: CELL.width }, url);
 
-  const openDictation = () => openPage("zumzum", dictationPage());
+  const openDictation = () =>
+    openPage("zumzum", demo ? demoAddress("zumzum", "dictation") : dictationPage());
 
   const openDemoRecorder = () => openPage("zumzum", demoAddress("zumzum", "record"));
 
@@ -767,7 +770,7 @@ export function Shell({
             }}
             onArrange={openArrange}
             onWidgets={homeWidgets ? openWidgets : undefined}
-            onDictation={dictation && person && !demo ? openDictation : undefined}
+            onDictation={dictation && (person || demo) ? openDictation : undefined}
             onClosed={closePanel}
           />
         ) : null}
