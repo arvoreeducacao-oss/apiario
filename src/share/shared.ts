@@ -98,6 +98,11 @@ export function partScript(event: string, part: Part): string {
   return `window.dispatchEvent(new CustomEvent("${event}",{detail:${JSON.stringify(part)}}));true;`;
 }
 
+export function filesWaiting(tool: ToolId): number {
+  const batch = shareInbox?.waiting();
+  return batch && toolOf(batch) === tool ? batch.files.length : 0;
+}
+
 let turn = 0;
 
 export async function giveShared(
