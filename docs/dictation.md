@@ -21,7 +21,7 @@ The setup is a page of the notes tool, because the dictation is hers. Settings, 
 - `VoiceKeyboard`, in `modules/dictation/android`, is an input method with only a voice. The person turns it on once in the settings of the phone, and reaches it by the button of keyboards that Android puts below the keyboard.
 - It starts to listen as soon as its board is on the screen, and not before, because Android gives the microphone only to a keyboard the person can see. The board, in `VoiceBoard.kt`, has the sound, the time, a button to go back and one to write.
 - After the text goes in, or when the person goes back, the keyboard they had before returns by itself.
-- It does not listen on a password, in `SecretInput.kt`. When the field closes before the text arrives, the text goes to the clipboard.
+- It does not listen on a password, in `SecretInput.kt`. When the field does not take the text, it goes to the clipboard.
 - The microphone closes with the board, and the audio file is erased when the text arrives, when the person goes back and when the board closes.
 - It reads one character, the one before the cursor, to know if the text needs a space. It keeps nothing and sends only the audio.
 - There is no accessibility service. A microphone that floats above every keyboard would need one, and Google Play asks for a declaration to let an app use it.
