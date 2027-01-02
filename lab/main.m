@@ -2,6 +2,7 @@
 #import <WebKit/WebKit.h>
 #import <PhotosUI/PhotosUI.h>
 #import <objc/runtime.h>
+#import <objc/message.h>
 
 static BOOL wantsOurs = NO;
 static BOOL plain = YES;
@@ -36,6 +37,8 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   self.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
   page = [[WKWebView alloc] initWithFrame:self.view.bounds];
   page.navigationDelegate = self;
+  SEL set = sel_getUid("_setInputDelegate:");
+  if ([page respondsToSelector:set]) ((void (*)(id, SEL, id))objc_msgSend)(page, set, self);
   page.scrollView.contentInsetAdjustmentBehavior = UIScrollViewContentInsetAdjustmentNever;
   [self.view addSubview:page];
   note = [[Note alloc] initWithFrame:CGRectMake(20, 400, 300, 60)];
@@ -52,6 +55,7 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   }];
   [page loadHTMLString:@"<meta name=viewport content='width=device-width'><body style='background:#111;color:#eee;padding-top:90px;font:16px sans-serif'><input id=s type=search autocomplete=off autocorrect=off spellcheck=false placeholder=Search><br><br><textarea id=t rows=1 autocomplete=off placeholder=talk></textarea><br><br><input id=p type=text>" baseURL:[NSURL URLWithString:@"https://northwind.example/"]];
 }
+- (NSInteger)_webView:(WKWebView *)webView decidePolicyForFocusedElement:(id)element { printf("FOCUS\n"); return 1; }
 - (UIView *)content {
   for (UIView *v in page.scrollView.subviews) if ([NSStringFromClass(v.class) hasPrefix:@"WK"]) return v;
   return nil;
@@ -61,10 +65,13 @@ static id ModeOf(id me, SEL at) { return Mode(); }
   Class base = content.class;
   SEL focus = sel_getUid("_elementDidFocus:userIsInteracting:blurPreviousNode:activityStateChanges:userObject:");
   Method method = class_getInstanceMethod(base, focus);
+  printf("SWIZZLE %d\n", method != NULL);
+  if (method) {
   IMP original = method_getImplementation(method);
   method_setImplementation(method, imp_implementationWithBlock(^void(id me, void *a, BOOL b, BOOL c, BOOL d, id e) {
     ((void (*)(id, SEL, void *, BOOL, BOOL, BOOL, id))original)(me, focus, a, YES, c, d, e);
   }));
+  }
   Class quiet = objc_allocateClassPair(base, "LabContent_SwizzleHelperWK", 0);
   if (plain) class_addMethod(quiet, @selector(inputAccessoryView), (IMP)NoBar, "@@:");
   class_addMethod(quiet, @selector(textInputMode), (IMP)ModeOf, "@@:");
