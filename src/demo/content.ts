@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+
 import type { RecentPage } from "@/data/types";
 import { isTool, TOOL_ORDER, type ToolId, TOOLS } from "@/tools/tools";
 
@@ -21,7 +23,8 @@ export type DemoBlock =
   | { kind: "list"; title?: string; rows: readonly DemoRow[] }
   | { kind: "messages"; messages: readonly DemoMessage[] }
   | { kind: "question"; text: string; answers: readonly DemoAnswer[] }
-  | { kind: "recorder"; opens: string };
+  | { kind: "recorder"; opens: string }
+  | { kind: "keyboards"; label: string };
 
 export type DemoScreen = {
   title: string;
@@ -235,6 +238,37 @@ const POLEN: DemoTool = {
   },
 };
 
+const KEYBOARD: { rows: readonly DemoRow[]; settings: string } =
+  Platform.OS === "android"
+    ? {
+        rows: [
+          {
+            title: "Ditado do ZumZum",
+            detail: "Nas Configurações, ligue o Ditado do ZumZum na lista de teclados.",
+          },
+          {
+            title: "Experimente",
+            detail: "Toque no campo abaixo e troque para o Ditado do ZumZum no botão de teclados.",
+          },
+        ],
+        settings: "Abrir as Configurações",
+      }
+    : {
+        rows: [
+          {
+            title: "Teclado do ZumZum",
+            detail: "Nos Ajustes, toque em Teclados e ligue o ZumZum.",
+          },
+          { title: "Acesso Total", detail: "Fica em Teclados, logo abaixo do ZumZum." },
+          {
+            title: "Experimente",
+            detail:
+              "Toque no campo abaixo, troque para o ZumZum no globo e toque no símbolo na direita da barra.",
+          },
+        ],
+        settings: "Abrir os Ajustes",
+      };
+
 const ZUMZUM: DemoTool = {
   home: "meetings",
   screens: {
@@ -245,6 +279,7 @@ const ZUMZUM: DemoTool = {
           kind: "list",
           rows: [
             { title: "Gravar reunião", detail: "Grave uma conversa presencial", opens: "record" },
+            { title: "Ditado", detail: "Escreva com a voz em qualquer app", opens: "dictation" },
             {
               title: "Reunião de produto",
               detail: "Ontem, 42 minutos",
@@ -264,6 +299,19 @@ const ZUMZUM: DemoTool = {
     record: {
       title: "Gravar reunião",
       blocks: [{ kind: "recorder", opens: "recorded" }],
+    },
+    dictation: {
+      title: "Ditado",
+      blocks: [
+        { kind: "text", text: "O teclado do ZumZum escreve o que você fala, em qualquer app." },
+        { kind: "list", title: "Para usar", rows: KEYBOARD.rows },
+        { kind: "keyboards", label: KEYBOARD.settings },
+      ],
+      composer: {
+        placeholder: "Dite aqui",
+        from: "ZumZum",
+        reply: "Com a sua conta, cada ditado fica guardado aqui, e só você vê.",
+      },
     },
     recorded: {
       title: "Reunião gravada",

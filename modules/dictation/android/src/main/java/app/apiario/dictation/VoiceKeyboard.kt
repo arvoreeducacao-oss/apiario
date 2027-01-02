@@ -115,7 +115,7 @@ class VoiceKeyboard : InputMethodService() {
   }
 
   private fun turn(step: Step) {
-    board?.show(step)
+    board?.show(step, isDemo = dictation?.isDemo == true)
   }
 
   private fun write(text: String): Boolean {

@@ -30,6 +30,10 @@ public final class DictationModule: Module {
     Function("clear") {
       DictationStore.access.clear()
     }
+
+    Function("showDemo") { (on: Bool) in
+      DictationStore.isDemo = on
+    }
   }
 
   private static func forgetFormerInstall() {

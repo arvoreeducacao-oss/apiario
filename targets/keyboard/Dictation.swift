@@ -14,11 +14,13 @@ final class Dictation: ObservableObject {
   }
 
   private static let shortest: TimeInterval = 0.4
+  private static let sample = "Este texto é um exemplo da demonstração. Com a sua conta, aqui entra o que você falou."
   static let bars = 12
 
   @Published private(set) var step = Step.idle
   @Published private(set) var seconds: TimeInterval = 0
   @Published private(set) var levels = [Double](repeating: 0, count: bars)
+  private(set) var isDemo = false
 
   private let ear = Ear()
   private let hasOpenAccess: () -> Bool
@@ -36,12 +38,14 @@ final class Dictation: ObservableObject {
       step = .stuck("Ligue o Acesso Total deste teclado nos Ajustes do iPhone.", again: false)
       return
     }
-    guard DictationStore.access.read() != nil else {
+    let isSignedIn = DictationStore.access.read() != nil
+    isDemo = !isSignedIn && DictationStore.isDemo
+    guard isSignedIn || isDemo else {
       step = .stuck("Abra o Apiário e ligue o ditado nas Configurações.", again: false)
       return
     }
     work?.cancel()
-    work = Task { await listen() }
+    work = Task { await isDemo ? pretend() : listen() }
   }
 
   func confirm() {
@@ -49,7 +53,7 @@ final class Dictation: ObservableObject {
       return
     }
     work?.cancel()
-    heard = ear.close()
+    heard = isDemo ? seconds : ear.close()
     guard heard >= Self.shortest else {
       leave()
       return
@@ -60,7 +64,7 @@ final class Dictation: ObservableObject {
   func send() {
     step = .writing
     work?.cancel()
-    work = Task { await transcribe() }
+    work = Task { await isDemo ? writeSample() : transcribe() }
   }
 
   func leave() {
@@ -100,13 +104,33 @@ final class Dictation: ObservableObject {
       step = .stuck("O iPhone não deixou o teclado ouvir você (\(code)).", again: false)
       return
     }
+    await follow { (ear.seconds, ear.level) }
+  }
+
+  private func pretend() async {
+    let start = Date.now
+    levels = [Double](repeating: 0, count: Self.bars)
+    await follow { (Date.now.timeIntervalSince(start), 0) }
+  }
+
+  private func follow(_ sound: () -> (time: TimeInterval, level: Double)) async {
     step = .listening
     UIImpactFeedbackGenerator(style: .light).impactOccurred()
     while !Task.isCancelled, step == .listening {
-      seconds = ear.seconds
-      levels = Array(levels.dropFirst()) + [ear.level]
+      let now = sound()
+      seconds = now.time
+      levels = Array(levels.dropFirst()) + [now.level]
       try? await Task.sleep(nanoseconds: 80_000_000)
     }
+  }
+
+  private func writeSample() async {
+    try? await Task.sleep(nanoseconds: 900_000_000)
+    guard !Task.isCancelled else {
+      return
+    }
+    step = .idle
+    write(Self.sample)
   }
 
   private func transcribe() async {

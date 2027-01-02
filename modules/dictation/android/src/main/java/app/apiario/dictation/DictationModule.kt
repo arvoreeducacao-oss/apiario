@@ -44,6 +44,8 @@ class DictationModule : Module() {
 
     Function("clear") { DictationStore.clear(context) }
 
+    Function("showDemo") { on: Boolean -> DictationStore.showDemo(context, on) }
+
     Function("openKeyboards") {
       context.startActivity(
         Intent(Settings.ACTION_INPUT_METHOD_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),

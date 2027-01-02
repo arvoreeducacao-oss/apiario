@@ -1,10 +1,21 @@
 import { Linking } from "react-native";
 
 import { dictation } from "../../modules/dictation";
-import { allowDictation, openDictationSettings, renewDictation } from "./access";
+import {
+  allowDictation,
+  openDictationSettings,
+  openKeyboardSettings,
+  renewDictation,
+} from "./access";
 
 jest.mock("../../modules/dictation", () => ({
-  dictation: { state: jest.fn(), save: jest.fn(), clear: jest.fn(), openKeyboards: jest.fn() },
+  dictation: {
+    state: jest.fn(),
+    save: jest.fn(),
+    clear: jest.fn(),
+    showDemo: jest.fn(),
+    openKeyboards: jest.fn(),
+  },
 }));
 
 const keyboard = dictation as jest.Mocked<Required<NonNullable<typeof dictation>>>;
@@ -51,5 +62,11 @@ describe("the settings the setup opens", () => {
     openDictationSettings();
     expect(openSettings).toHaveBeenCalled();
     expect(keyboard.openKeyboards).not.toHaveBeenCalled();
+  });
+
+  it("are the keyboards of the phone in the demo, which needs no microphone", () => {
+    openKeyboardSettings();
+    expect(keyboard.openKeyboards).toHaveBeenCalled();
+    expect(openSettings).not.toHaveBeenCalled();
   });
 });

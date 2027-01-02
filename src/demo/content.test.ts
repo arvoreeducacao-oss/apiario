@@ -37,6 +37,10 @@ test("a recent page of the demo opens its screen with the way back", () => {
   }
 });
 
+test("the dictation of the demo opens with the way back", () => {
+  expect(demoPath("zumzum", demoAddress("zumzum", "dictation"))).toEqual(["meetings", "dictation"]);
+});
+
 test("any other address opens the first screen", () => {
   expect(demoPath("polen", null)).toEqual(["chats"]);
   expect(demoPath("polen", "https://polen.northwind.example/")).toEqual(["chats"]);

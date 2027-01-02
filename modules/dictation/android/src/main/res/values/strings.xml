@@ -13,5 +13,7 @@
   <string name="dictation_offline">O texto não chegou. Confira a internet.</string>
   <string name="dictation_language">Português, por voz</string>
   <string name="dictation_secret">O ditado não escreve em campo de senha.</string>
+  <string name="dictation_demo">Demonstração: o microfone está desligado, e o texto é um exemplo.</string>
+  <string name="dictation_sample">Este texto é um exemplo da demonstração. Com a sua conta, aqui entra o que você falou.</string>
   <string name="dictation_back">Voltar ao teclado</string>
 </resources>

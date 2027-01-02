@@ -1,6 +1,8 @@
 import { type Ref, useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   type ScrollViewInstance,
@@ -9,7 +11,9 @@ import {
   View,
 } from "react-native";
 
+import { openKeyboardSettings } from "@/dictation/access";
 import { BackIcon } from "@/panels/icons";
+import { RoundButton } from "@/panels/RoundButton";
 import { colors, fonts } from "@/theme/theme";
 import { ToolIcon } from "@/tools/ToolIcon";
 import type { ToolId } from "@/tools/tools";
@@ -113,11 +117,18 @@ export function DemoTool({ ref, tool, address, onReady, onBackground, onLeave }:
             onDone={() => setPath((steps) => [...steps.slice(0, -1), block.opens])}
           />
         );
+      case "keyboards":
+        return (
+          <View style={styles.action}>
+            <RoundButton label={block.label} kind="main" onPress={openKeyboardSettings} />
+          </View>
+        );
     }
   };
 
   return (
-    <View
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
       onLayout={() => {
         onBackground(tool, colors.bar);
         onReady(tool);
@@ -194,7 +205,7 @@ export function DemoTool({ ref, tool, address, onReady, onBackground, onLeave }:
           onSend={send}
         />
       ) : null}
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -233,5 +244,6 @@ const styles = StyleSheet.create({
   leaveText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.text },
   pressed: { backgroundColor: "rgba(255, 255, 255, 0.2)" },
   content: { flexGrow: 1, gap: 24, paddingHorizontal: 16, paddingVertical: 20 },
+  action: { flexDirection: "row" },
   text: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 24, color: colors.text },
 });
